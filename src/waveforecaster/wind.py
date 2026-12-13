@@ -14,6 +14,7 @@ import requests
 GRIDPOINTS = {
     "46267": "SEW/91,102",  # Port Angeles / Elwha / Crescent
     "46087": "SEW/61,118",  # Neah Bay, across the strait from Sombrio and Jordan River
+    "46211": "SEW/61,47",   # Westport
 }
 MPH_TO_KT = 0.868976
 STRONG_KT = 10.0

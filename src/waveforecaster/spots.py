@@ -33,6 +33,9 @@ class Spot:
     swell_dir_range: tuple[float, float] | None = None  # degrees, [lo, hi)
     tide_notes: bool = False        # beach break: high tide = bigger, but closes out when big
     big_height_m: float | None = None
+    max_energy_kj: float | None = None          # above this it's too much for the spot
+    big_tide_swing_m: float | None = None       # daily tide range that makes it bad
+    offshore_dir_range: tuple[float, float] | None = None  # wind FROM these degrees is offshore
     notes: list[str] = field(default_factory=list)
 
     def has_waves(self, height, period, direction=None) -> np.ndarray:
@@ -89,6 +92,21 @@ SPOTS: dict[str, Spot] = {
         notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
                "first guess, tuned from session logs)."],
     ),
+    "westport": Spot(
+        key="westport",
+        name="Westport (the jetty)",
+        station="46211",
+        kind="jetty",
+        min_height_m=0.9,
+        good_height_m=1.2,
+        min_period_s=8.0,
+        max_energy_kj=500,
+        big_tide_swing_m=3.0,
+        offshore_dir_range=(45, 135),
+        notes=["Open coast. Offshore (east) wind with long-period swell is amazing, especially "
+               "at high tide, at any size that isn't huge. Over ~500 kJ of energy is too much; "
+               "big tide swings make it bad."],
+    ),
 }
 
 
@@ -128,3 +146,29 @@ def period_note(period_s: float | None) -> str | None:
     if period_s is not None and not np.isnan(period_s) and period_s >= LONG_PERIOD_S:
         return "very long period (15 s+): watch out, it's not always good"
     return None
+
+
+def energy_kj(height_m: float, period_s: float) -> float:
+    """Deep-water wave energy per metre of crest over one wave period,
+    E = rho g^2 H^2 T^2 / (64 pi) ~= 0.49 H^2 T^2 kJ. A rough match for the kJ
+    numbers surf apps show."""
+    return 0.49 * height_m ** 2 * period_s ** 2
+
+
+def spot_notes(spot: Spot, height_m: float, period_s: float,
+               tide_range_m: float | None = None, wind_kt: float | None = None,
+               wind_dir: float | None = None, tide_m: float | None = None) -> list[str]:
+    notes = []
+    if spot.max_energy_kj and not np.isnan(period_s):
+        e = energy_kj(height_m, period_s)
+        if e > spot.max_energy_kj:
+            notes.append(f"too much energy (~{e:.0f} kJ)")
+    if spot.big_tide_swing_m and tide_range_m is not None and tide_range_m >= spot.big_tide_swing_m:
+        notes.append(f"big tide swing ({tide_range_m * 3.28084:.0f} ft) can make it bad")
+    if (spot.offshore_dir_range and wind_kt is not None and wind_dir is not None
+            and spot.offshore_dir_range[0] <= wind_dir <= spot.offshore_dir_range[1]
+            and wind_kt >= 3 and not np.isnan(period_s) and period_s >= 12
+            and (not spot.max_energy_kj or energy_kj(height_m, period_s) <= spot.max_energy_kj)):
+        hi = tide_m is not None and tide_m >= 2.0
+        notes.append("offshore wind + long period: could be amazing" + (" (high tide)" if hi else ""))
+    return notes

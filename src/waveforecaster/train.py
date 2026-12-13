@@ -34,13 +34,14 @@ REPORTS_DIR = REPO_ROOT / "reports"
 QUANTILES = [0.1, 0.5, 0.9]
 
 PARAMS = dict(
-    n_estimators=2000,
-    learning_rate=0.03,
+    n_estimators=1000,
+    learning_rate=0.05,
     max_depth=6,
     min_child_weight=5,
     subsample=0.8,
     colsample_bytree=0.8,
-    early_stopping_rounds=100,
+    early_stopping_rounds=50,
+    tree_method="hist",
     n_jobs=-1,
 )
 
@@ -63,7 +64,7 @@ def climatology(train: pd.DataFrame, target: str, index: pd.DatetimeIndex) -> np
     return table.reindex(keys).to_numpy()
 
 
-BIG_M = {"46267": 1.0, "46087": 2.4}  # "big day" threshold per buoy
+BIG_M = {"46267": 1.0, "46087": 2.4, "46211": 3.0}  # "big day" threshold per buoy
 
 
 def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_STATION) -> dict:
@@ -120,7 +121,8 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             def label(d):
                 return spot.has_waves(d[y_col], d[f"y_period_{hz}h"], d[f"y_dir_{hz}h"]).astype(int)
             ytr, yte = label(ptrain), label(ptest)
-            clf = xgb.XGBClassifier(n_estimators=400, learning_rate=0.05, max_depth=5, n_jobs=-1)
+            clf = xgb.XGBClassifier(n_estimators=200, learning_rate=0.08, max_depth=5,
+                                    tree_method="hist", n_jobs=-1)
             clf.fit(ptrain[feats], ytr)
             prob = clf.predict_proba(ptest[feats])[:, 1]
             # Baseline: "same as now" (does the spot have waves at forecast time?)
@@ -135,7 +137,7 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             spot_models[spot.key] = clf
 
         # Dominant period forecast (median), shown in the forecast output.
-        per_model = xgb.XGBRegressor(objective="reg:absoluteerror", n_estimators=400,
+        per_model = xgb.XGBRegressor(objective="reg:absoluteerror", n_estimators=200,
                                      learning_rate=0.05, max_depth=5, n_jobs=-1)
         per_model.fit(ptrain[feats], ptrain[f"y_period_{hz}h"])
 
@@ -212,8 +214,19 @@ def _plots(results: dict, preds: dict) -> None:
 
 
 def main() -> None:
+    from . import outlook
+    from .features import load_all_observations, to_hourly
+
+    from .config import OUTLOOK_POINTS
+
     for target in TARGETS:
-        run(target=target)
+        om = outlook.hindcast(point=OUTLOOK_POINTS[target])
+        results = run(target=target)
+        # 15-day outlook: learn ECMWF offshore forecast -> this buoy's reading.
+        results["outlook"] = outlook.train(target, to_hourly(load_all_observations(target)),
+                                           MODELS_DIR / target, om)
+        print(f"[{target}] outlook", results["outlook"])
+        (REPORTS_DIR / f"metrics_{target}.json").write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":

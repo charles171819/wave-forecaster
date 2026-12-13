@@ -16,10 +16,10 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from . import tides, wind
-from .config import REPO_ROOT, STATIONS, TARGET_STATION, TARGETS
+from . import outlook, tides, wind
+from .config import OUTLOOK_POINTS, REPO_ROOT, STATIONS, TARGET_STATION, TARGETS, TIDE_STATIONS
 from .features import HORIZONS, build_dataset, to_hourly
-from .spots import SPOTS, period_note, size_label, spots_for, tide_note
+from .spots import SPOTS, energy_kj, period_note, size_label, spot_notes, spots_for, tide_note
 from .storage import load_station
 
 log = logging.getLogger("waveforecaster.forecast")
@@ -59,12 +59,19 @@ def predict(station: str, row: pd.Series) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def too_big(spot, height_m: float, period_s: float, size: str) -> str:
+    if spot.max_energy_kj and not np.isnan(period_s) and energy_kj(height_m, period_s) > spot.max_energy_kj:
+        return "too big"
+    return size
+
+
 def status(p: float) -> str:
     return "waves" if p >= WAVES_P else "maybe" if p >= MAYBE_P else "flat"
 
 
 def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
-                  winds: pd.DataFrame | None = None) -> dict:
+                  winds: pd.DataFrame | None = None, om: pd.DataFrame | None = None,
+                  tide_range: dict | None = None) -> dict:
     feats_row, row, now_hour = latest_features(hourly, station)
     spots = spots_for(station)
     preds = predict(station, feats_row)
@@ -83,6 +90,7 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         w = winds.loc[t] if winds is not None and t in winds.index else None
         wind_kt = None if w is None else float(w["wind_kt"])
         wind_dir = None if w is None or pd.isna(w["wind_dir_deg"]) else float(w["wind_dir_deg"])
+        t_range = (tide_range or {}).get(t.tz_convert(LOCAL_TZ).date())
         rec = {"time_utc": t.strftime("%Y-%m-%dT%H:%MZ"),
                "wave_m": round(g["mid"], 2), "wave_lo_m": round(g["lo"], 2),
                "wave_hi_m": round(g["hi"], 2), "period_s": round(g["period"], 1),
@@ -96,14 +104,19 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
             rec["spots"][spot.key] = {
                 "p_waves": round(p, 2), "status": st,
                 # If waves are likely but the median size is under the threshold, call it small.
-                "size": (lambda z: "small" if z == "flat" and st == "waves" else z)(
-                    size_label(g["mid"], spot, g["period"])),
+                "size": too_big(spot, g["mid"], g["period"],
+                                (lambda z: "small" if z == "flat" and st == "waves" else z)(
+                                    size_label(g["mid"], spot, g["period"]))),
                 "note": "; ".join(n for n in (tide_note(spot, g["mid"], tide_m),
                                               period_note(g["period"]),
-                                              wind.wind_note(wind_kt, wind_dir)) if n) or None
+                                              wind.wind_note(wind_kt, wind_dir),
+                                              *spot_notes(spot, g["mid"], g["period"], t_range,
+                                                          wind_kt, wind_dir, tide_m)) if n) or None
                         if p >= MAYBE_P else None,
             }
         hours.append(rec)
+
+    daily = daily_outlook(station, spots, om) if om is not None else []
 
     recent = hourly[station]["wave_height_m"].loc[now_hour - pd.Timedelta(hours=48):now_hour].dropna()
     metrics = json.loads((REPO_ROOT / "reports" / f"metrics_{station}.json").read_text())["horizons"]
@@ -118,28 +131,71 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         "thresholds_ft": sorted({round(s.min_height_m * M_TO_FT) for s in spots}
                                 | {round(s.good_height_m * M_TO_FT) for s in spots}),
         "metrics_24h": metrics["24h"],
+        "outlook": daily,
     }
+
+
+def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
+    """Per local day: best daylight buoy reading from the ECMWF-based outlook."""
+    pred = outlook.predict(station, MODELS_DIR / station, om).astype(float)
+    pred.index = pred.index.tz_convert(LOCAL_TZ)
+    day = pred.between_time("07:00", "17:00")  # roughly daylight in winter
+    today = pd.Timestamp.now(tz=LOCAL_TZ).date()
+    out = []
+    for d, g in day.groupby(day.index.date):
+        if d < today:
+            continue
+        best = g.loc[g["mid"].idxmax()]
+        rec = {"date": str(d), "wave_m": round(float(best["mid"]), 2),
+               "wave_lo_m": round(float(best["lo"]), 2), "wave_hi_m": round(float(best["hi"]), 2),
+               "period_s": round(float(best["period"]), 1),
+               "best_hour_local": best.name.strftime("%-I %p").lower(), "spots": {}}
+        for s in spots:
+            likely = bool(s.has_waves(best["mid"], best["period"], 300))
+            possible = bool(s.has_waves(best["hi"], best["period"], 300))
+            st = "waves" if likely else "maybe" if possible else "flat"
+            size = size_label(best["mid"], s, best["period"])
+            rec["spots"][s.key] = {"status": st,
+                                   "size": too_big(s, best["mid"], best["period"],
+                                                   "small" if st == "waves" and size == "flat" else size),
+                                   "note": "; ".join(n for n in (period_note(best["period"]),
+                                       *spot_notes(s, best["mid"], best["period"])) if n) or None}
+        out.append(rec)
+    return out
 
 
 def build() -> dict:
     hourly = {s: to_hourly(load_station(s)) for s in STATIONS}
     start = pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=12)
-    try:
-        tide = tides.hourly(start, hours=72)
-        hilo = tides.high_low(start + pd.Timedelta(hours=12), hours=56)
-    except Exception:  # noqa: BLE001 - forecast still useful without tides
-        log.exception("tide fetch failed")
-        tide, hilo = None, pd.DataFrame()
+    tides_by, hilo_by, range_by = {}, {}, {}
+    for target, tstation in TIDE_STATIONS.items():
+        try:
+            tides_by[target] = tides.hourly(start, hours=72, station=tstation)
+            hl = tides.high_low(start - pd.Timedelta(hours=12), hours=84, station=tstation)
+            day = hl["time_utc"].dt.tz_convert(LOCAL_TZ).dt.date
+            range_by[target] = hl.groupby(day)["height_m"].agg(lambda x: x.max() - x.min()).to_dict()
+            hilo_by[target] = hl[hl["time_utc"] >= start + pd.Timedelta(hours=12)]
+        except Exception:  # noqa: BLE001 - forecast still useful without tides
+            log.exception("tide fetch failed for %s", tstation)
+    om_by = {}
+    for point in set(OUTLOOK_POINTS.values()):
+        try:
+            om_by[point] = outlook.forecast(point)
+        except Exception:  # noqa: BLE001
+            log.exception("ECMWF outlook fetch failed for %s", point)
     buoys = {}
     for station in TARGETS:
-        # Port Angeles tides only matter for the spots near it.
         try:
             winds = wind.hourly(station)
         except Exception:  # noqa: BLE001
             log.exception("wind fetch failed for %s", station)
             winds = None
-        buoys[station] = buoy_forecast(station, hourly, tide if station == TARGET_STATION else None,
-                                       winds)
+        buoys[station] = buoy_forecast(station, hourly, tides_by.get(station), winds,
+                                       om_by.get(OUTLOOK_POINTS[station]), range_by.get(station))
+        hl = hilo_by.get(station)
+        buoys[station]["tides"] = [] if hl is None else [
+            {"time_utc": r.time_utc.strftime("%Y-%m-%dT%H:%MZ"), "height_m": r.height_m, "type": r.type}
+            for r in hl.itertuples()]
     return {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "order": TARGETS,
@@ -149,8 +205,6 @@ def build() -> dict:
                       "good_ft": round(s.good_height_m * M_TO_FT),
                       "min_period_s": s.min_period_s}
                   for k, s in SPOTS.items()},
-        "tides": [{"time_utc": r.time_utc.strftime("%Y-%m-%dT%H:%MZ"), "height_m": r.height_m,
-                   "type": r.type} for r in hilo.itertuples()] if not hilo.empty else [],
     }
 
 

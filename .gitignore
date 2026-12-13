@@ -6,3 +6,5 @@ data/*.sqlite
 .DS_Store
 data/cache/
 models/**/xgb_*.json
+models/**/outlook_*.json
+!models/**/outlook_features.json

@@ -53,6 +53,24 @@ accuracy, so the page shows probabilities ("Maybe") rather than a hard call.
 ![Forecast error by horizon](reports/mae_by_horizon.png)
 ![24 h forecast vs observed](reports/forecast_vs_observed_24h.png)
 
+### 15-day outlook
+
+Buoys only see about two days ahead, so days 3–15 come from the ECMWF ocean wave
+model (via Open-Meteo), with a learned mapping from its offshore numbers to what
+each buoy actually reads (trained on the ECMWF hindcast from Mar 2024, tested on 2026):
+
+| Buoy | Raw ECMWF height error | Scaled raw error | Learned mapping error | Correlation |
+|---|---|---|---|---|
+| 46267 Angeles Point | 1.36 m | 0.31 m | **0.18 m** | 0.65 |
+| 46087 Neah Bay | 0.30 m | 0.25 m | **0.20 m** | 0.95 |
+| 46211 Grays Harbor | 0.19 m | 0.16 m | **0.15 m** | 0.98 |
+
+On the open coast (Westport) the offshore model is already close. Inside the
+strait the raw offshore number is off by more than a metre on average: the strait
+filters out most swell. That gap is exactly what generic surf apps get wrong
+here, and what the learned mapping fixes. These scores use ECMWF's analysis, so
+real 10-day forecasts carry ECMWF's own error on top.
+
 **A finding from the data:** in summer the buoy reads about as high as in winter,
 yet local spots are flat all summer. The difference is wave period. Summer
 readings are ~8 s wind chop from afternoon westerlies, while winter brings ~11 s
@@ -68,7 +86,7 @@ Swell shows up there before it reaches the strait.
 swell that has already formed, so longer-range forecasts need weather-model
 inputs (forecast wind and offshore swell). That's the next modeling step.
 
-Full numbers: [`reports/metrics_46267.json`](reports/metrics_46267.json) and [`reports/metrics_46087.json`](reports/metrics_46087.json).
+Full numbers: `reports/metrics_<buoy>.json` ([46267](reports/metrics_46267.json), [46087](reports/metrics_46087.json), [46211](reports/metrics_46211.json)).
 
 ## How it works
 
@@ -88,6 +106,7 @@ NOAA tides + NWS wind forecasts ───► spot rules (spots.py) ◄───�
 | Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 9 s period, swell from 270°+ |
 | Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 9 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
+| Westport (the jetty) | jetty | 46211 | ≥ 3 ft, ≥ 8 s; "too big" over ~500 kJ; notes for big tide swings and offshore wind + long period |
 | Sombrio | beach | 46087 | ≥ 5 ft, ≥ 8 s period (first guess; short period stays "small") |
 
 Rules live in [`spots.py`](src/waveforecaster/spots.py) and are checked against a
@@ -101,6 +120,7 @@ session log ([`data/sessions.csv`](data/sessions.csv)).
 | 46087 | Neah Bay, WA | Strait entrance: swell arrives here first |
 | 46088 | New Dungeness, WA | Eastern strait: local wind-wave signal |
 | 46041 | Cape Elizabeth, WA | Outer coast: open-ocean swell |
+| **46211** | Grays Harbor, WA | Forecast target for Westport |
 
 Swell reaching the target passes the outer-coast buoys hours earlier, so they
 act as leading indicators for the model.
@@ -142,6 +162,9 @@ python -m waveforecaster.train
 - [x] **Spot ratings + live page.** "Waves / Maybe / Flat" per spot for the next
       48 h, with tide notes, hosted on GitHub Pages and updated hourly.
 - [x] **More spots.** Jordan River and Sombrio (Vancouver Island) forecast from the Neah Bay buoy.
+- [x] **15-day outlook** from the ECMWF wave model, mapped to each buoy.
+- [x] **Westport** (Grays Harbor buoy 46211).
+- [ ] **SoCal spots.**
 - [ ] **Phase 2b: Better big-day forecasts.** Add weather-model forecast inputs
       (wind, offshore swell), try an LSTM, and add uncertainty ranges.
 - [ ] **Learn from session logs.** Replace hand-set thresholds with a model trained

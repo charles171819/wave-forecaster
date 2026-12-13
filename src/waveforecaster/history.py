@@ -79,6 +79,12 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     for station in args.stations:
         download(station, args.start_year)
+    from . import outlook
+
+    from .config import OUTLOOK_POINTS
+
+    for point in set(OUTLOOK_POINTS.values()):
+        outlook.hindcast(refresh=True, point=point)  # ECMWF wave hindcast for the outlook
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@
     --surface-0: #f6f7f9; --surface-1: #ffffff; --line: #e3e5e8;
     --text-primary: #191919; --text-secondary: #666666;
     --series-1: #257de0; --band: #cce3fd; --observed: #191919;
-    --good: #0aac23; --good-small: #8fdc9a; --warning: #fbb315; --flat: #d5d8dd;
+    --good: #0aac23; --good-small: #8fdc9a; --serious: #f18a59; --warning: #fbb315; --flat: #d5d8dd;
     --good-ink: #006c10; --warning-ink: #8a5a00;
   }
   @media (prefers-color-scheme: dark) {
@@ -45,10 +45,19 @@
   .note { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
   .strip { display: grid; grid-template-columns: repeat(49, 1fr); gap: 2px; margin-top: 10px; }
   .cell { height: 26px; border-radius: 3px; background: var(--flat); position: relative; cursor: pointer; }
-  .cell.waves { background: var(--good); } .cell.waves.small { background: var(--good-small); } .cell.maybe { background: var(--warning); }
+  .cell.waves { background: var(--good); } .cell.waves.small { background: var(--good-small); }
+  .cell.waves.toobig, .day.waves.toobig i { background: var(--serious); } .cell.maybe { background: var(--warning); }
   .cell.now { outline: 2px solid var(--text-primary); outline-offset: 1px; }
   .ticks { display: grid; grid-template-columns: repeat(49, 1fr); font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
   .ticks span { white-space: nowrap; overflow: visible; }
+  .outlook { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
+  .day { flex: 0 0 auto; min-width: 46px; text-align: center; border-radius: 8px; padding: 5px 2px;
+         background: var(--surface-0); border: 1px solid var(--line); font-size: 11px; color: var(--text-secondary); }
+  .day b { display: block; font-size: 13px; color: var(--text-primary); }
+  .day i { display: block; height: 6px; border-radius: 3px; margin: 4px 6px 0; background: var(--flat); }
+  .day.waves i { background: var(--good); } .day.waves.small i { background: var(--good-small); }
+  .day.maybe i { background: var(--warning); }
+  h3 { font-size: 13px; margin: 14px 0 0; color: var(--text-secondary); font-weight: 600; }
   .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .detail { font-size: 13px; min-height: 20px; margin-top: 6px; }
@@ -112,11 +121,11 @@ function spotCard(data, key) {
   // One line per kind of note, with when it first shows up.
   const seen = new Map();
   hours.forEach(h => (h.spots[key].note || "").split("; ").filter(Boolean).forEach(n => {
-    const kind = n.replace(/ \(\d+ kt\)/, "");
+    const kind = n.replace(/\s*\(~?[\d.]+ (kt|kJ|ft)\)/g, "");
     if (!seen.has(kind)) seen.set(kind, `${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${n}`);
   }));
   const notes = [...seen.values()];
-  const cells = hours.map((h, i) => `<div class="cell ${h.spots[key].status}${h.spots[key].size === "small" ? " small" : ""}${i === 0 ? " now" : ""}" data-i="${i}" title="${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${LABEL[h.spots[key].status]}${h.spots[key].status === "waves" ? ", " + h.spots[key].size : ""}"></div>`).join("");
+  const cells = hours.map((h, i) => `<div class="cell ${h.spots[key].status}${h.spots[key].size === "small" ? " small" : ""}${h.spots[key].size === "too big" ? " toobig" : ""}${i === 0 ? " now" : ""}" data-i="${i}" title="${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${LABEL[h.spots[key].status]}${h.spots[key].status === "waves" ? ", " + h.spots[key].size : ""}"></div>`).join("");
   const ticks = hours.map((h, i) => {
     const hr = Number(fmt(h.time_utc, { hour: "numeric", hour12: false }));
     return `<span>${hr === 0 ? dayLabel(h.time_utc) : (hr % 6 === 0 ? hourLabel(h.time_utc) : "")}</span>`;
@@ -127,11 +136,29 @@ function spotCard(data, key) {
     <div class="next">${next}</div>
     <div class="strip">${cells}</div>
     <div class="ticks">${ticks}</div>
-    <div class="legend"><span><i style="background:var(--good)"></i>Waves</span><span><i style="background:var(--good-small)"></i>Waves, small</span><span><i style="background:var(--warning)"></i>Maybe</span><span><i style="background:var(--flat)"></i>Flat</span><span>Tap an hour for details</span></div>
+    <div class="legend"><span><i style="background:var(--good)"></i>Waves</span><span><i style="background:var(--good-small)"></i>Waves, small</span>${s.station === "46211" ? `<span><i style="background:var(--serious)"></i>Too big</span>` : ""}<span><i style="background:var(--warning)"></i>Maybe</span><span><i style="background:var(--flat)"></i>Flat</span><span>Tap an hour for details</span></div>
     <div class="detail" id="detail-${key}"></div>
+    ${outlookRow(data, key)}
     ${notes.map(n => `<div class="note">⚠️ ${n}</div>`).join("")}
     <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.</div>
   </div>`;
+}
+
+function outlookRow(data, key) {
+  const b = data.buoys[data.spots[key].station];
+  if (!b.outlook || !b.outlook.length) return "";
+  // Days 0-1 come from the buoy model above; the outlook covers the days after.
+  const cutoff = new Date(b.hours[b.hours.length - 1].time_utc);
+  const days = b.outlook.filter(d => new Date(d.date + "T12:00:00") > cutoff);
+  if (!days.length) return "";
+  const chips = days.map(d => {
+    const sp = d.spots[key], dt = new Date(d.date + "T12:00:00");
+    const lab = dt.toLocaleDateString("en-US", { weekday: "short" });
+    const num = dt.getDate();
+    return `<div class="day ${sp.status}${sp.size === "small" ? " small" : ""}${sp.size === "too big" ? " toobig" : ""}" title="${lab} ${num}: ${LABEL[sp.status]}${sp.status !== "flat" ? ", " + sp.size : ""} · best ~${d.best_hour_local}${sp.note ? " · " + sp.note : ""}">` +
+      `${lab}<b>${num}</b>${(d.wave_m * FT).toFixed(0)} ft<br>${d.period_s.toFixed(0)} s<i></i></div>`;
+  }).join("");
+  return `<h3>Outlook, days 3–15 (ECMWF wave model, less certain)</h3><div class="outlook">${chips}</div>`;
 }
 
 function showDetail(data, key, i) {
@@ -215,8 +242,9 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
     html += `<div class="card"><h2>Wave height at buoy ${b.station} (ft)</h2>` +
       `<div class="chart-wrap"><svg id="chart-${b.station}" role="img" aria-label="Observed and forecast wave height at buoy ${b.station}"></svg><div class="tip" id="tip-${b.station}"></div></div>` +
       `<div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% likely range</span><span>Dashed: spot thresholds</span></div></div>`;
-    if (b.hours[0].tide_m != null && data.tides.length) {
-      html += `<div class="card"><h2>Tides, Port Angeles</h2><table>` + data.tides.map(t =>
+    if (b.tides && b.tides.length) {
+      const place = b.station === "46211" ? "Westport" : "Port Angeles";
+      html += `<div class="card"><h2>Tides, ${place}</h2><table>` + b.tides.map(t =>
         `<tr><td>${t.type === "high" ? "High" : "Low"} · ${dayLabel(t.time_utc)} ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" })}</td><td>${(t.height_m * FT).toFixed(1)} ft</td></tr>`).join("") + `</table></div>`;
     }
   });

@@ -9,11 +9,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .config import STATIONS, TARGET_STATION
+from .config import INPUTS, STATIONS, TARGET_STATION
 from .history import load_history
 from .storage import load_station
 
-HORIZONS = [3, 6, 9, 12, 18, 24, 30, 36, 42, 48]  # hours ahead
+HORIZONS = [3, 6, 12, 18, 24, 36, 48]  # hours ahead (interpolated in between)
 REPORT_HORIZONS = [6, 12, 24, 48]  # the ones shown in the README table
 LAGS = [1, 3, 6, 12, 24]
 
@@ -73,11 +73,11 @@ def build_dataset(hourly: dict[str, pd.DataFrame] | None = None,
 
     Columns starting `t_` describe the target buoy; `s<id>_` the other buoys."""
     if hourly is None:
-        hourly = {s: to_hourly(load_all_observations(s)) for s in STATIONS}
+        hourly = {s: to_hourly(load_all_observations(s)) for s in INPUTS[target_station]}
     target = hourly[target_station]
     parts = [_station_features(target, "t", detailed=True)]
     for station, h in hourly.items():
-        if station != target_station:
+        if station != target_station and station in INPUTS.get(target_station, hourly):
             parts.append(_station_features(h.reindex(target.index), f"s{station}", detailed=False))
     X = pd.concat(parts, axis=1)
 
