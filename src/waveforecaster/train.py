@@ -1,6 +1,8 @@
 """Train and evaluate wave-height forecasts for each horizon.
 
-Compares an XGBoost model against two simple baselines on a held-out test
+The model is a quantile regressor: for each hour it predicts the 10th, 50th and
+90th percentile of future wave height, which gives an uncertainty range and a
+probability that waves clear a spot's minimum size. Compares the median forecast against two simple baselines on a held-out test
 period the model never sees during training:
 
   * persistence: "in h hours the waves will be the same as now"
@@ -20,12 +22,15 @@ import xgboost as xgb
 from sklearn.metrics import mean_absolute_error, mean_squared_error, roc_auc_score
 
 from .config import REPO_ROOT
-from .features import HORIZONS, build_dataset, feature_columns
+from .spots import SPOTS
+from .features import HORIZONS, REPORT_HORIZONS, build_dataset, feature_columns
 
 TEST_START = pd.Timestamp("2025-01-01", tz="UTC")
 VALID_DAYS = 180  # last part of the training period, used for early stopping
 MODELS_DIR = REPO_ROOT / "models"
 REPORTS_DIR = REPO_ROOT / "reports"
+
+QUANTILES = [0.1, 0.5, 0.9]
 
 PARAMS = dict(
     n_estimators=2000,
@@ -71,12 +76,15 @@ def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
         valid_start = train.index.max() - pd.Timedelta(days=VALID_DAYS)
         fit, valid = train[train.index < valid_start], train[train.index >= valid_start]
 
-        model = xgb.XGBRegressor(objective="reg:absoluteerror", **PARAMS)
+        model = xgb.XGBRegressor(
+            objective="reg:quantileerror", quantile_alpha=np.array(QUANTILES), **PARAMS
+        )
         model.fit(fit[feats], fit[y_col], eval_set=[(valid[feats], valid[y_col])], verbose=False)
 
         y = test[y_col].to_numpy()
         now = test["t_wvht"].to_numpy()
-        pred = np.clip(model.predict(test[feats]), 0, None)
+        q = np.sort(np.clip(model.predict(test[feats]), 0, None), axis=1)  # fix any crossing
+        pred = q[:, 1]
         clim = climatology(train, y_col, test.index)
 
         mae_m, mae_p, mae_c = (mean_absolute_error(y, p) for p in (pred, now, clim))
@@ -88,34 +96,58 @@ def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
             "mae_improvement_vs_persistence_pct": round(100 * (1 - mae_m / mae_p), 1),
             "trend_accuracy_model": round(trend_accuracy(now, y, pred), 3),
             "trend_accuracy_persistence_note": "persistence cannot call a trend",
+            # Share of real outcomes inside the 10-90% range (ideal: 0.80).
+            "interval_80_coverage": round(float(((y >= q[:, 0]) & (y <= q[:, 2])).mean()), 3),
+            "interval_80_mean_width_m": round(float((q[:, 2] - q[:, 0]).mean()), 3),
         }
         big = y >= 1.0  # bigger days, the ones surfers care about most
         r["n_test_big"] = int(big.sum())
         r["mae_model_big"] = round(mean_absolute_error(y[big], pred[big]), 3)
         r["mae_persistence_big"] = round(mean_absolute_error(y[big], now[big]), 3)
 
-        # Will the swell be in the spot's 270°+ window?
-        w_col = f"y_inwindow_{hz}h"
-        wdata = data.dropna(subset=[w_col])
-        wtrain, wtest = wdata[wdata.index < TEST_START], wdata[wdata.index >= TEST_START]
-        clf = xgb.XGBClassifier(n_estimators=400, learning_rate=0.05, max_depth=5, n_jobs=-1)
-        clf.fit(wtrain[feats], wtrain[w_col].astype(int))
-        prob = clf.predict_proba(wtest[feats])[:, 1]
-        r["window_auc"] = round(float(roc_auc_score(wtest[w_col], prob)), 3)
-        r["window_accuracy"] = round(float(((prob > 0.5) == wtest[w_col]).mean()), 3)
-        r["window_base_rate"] = round(float(wtest[w_col].mean()), 3)
+        # Per-spot "will there be waves?" classifiers, labelled by each spot's rules.
+        pdata = data.dropna(subset=[f"y_period_{hz}h", f"y_dir_{hz}h"])
+        ptrain, ptest = pdata[pdata.index < TEST_START], pdata[pdata.index >= TEST_START]
+        spot_models = {}
+        for spot in SPOTS.values():
+            def label(d):
+                return spot.has_waves(d[y_col], d[f"y_period_{hz}h"], d[f"y_dir_{hz}h"]).astype(int)
+            ytr, yte = label(ptrain), label(ptest)
+            clf = xgb.XGBClassifier(n_estimators=400, learning_rate=0.05, max_depth=5, n_jobs=-1)
+            clf.fit(ptrain[feats], ytr)
+            prob = clf.predict_proba(ptest[feats])[:, 1]
+            # Baseline: "same as now" (does the spot have waves at forecast time?)
+            now_lab = spot.has_waves(ptest["t_wvht"], ptest["t_dominant_period_s"],
+                                     np.rad2deg(np.arctan2(ptest["t_wave_dir_deg_sin"],
+                                                           ptest["t_wave_dir_deg_cos"])))
+            r[f"{spot.key}_base_rate"] = round(float(yte.mean()), 3)
+            r[f"{spot.key}_auc"] = round(float(roc_auc_score(yte, prob)), 3) if len(np.unique(yte)) > 1 else None
+            r[f"{spot.key}_brier"] = round(float(np.mean((prob - yte) ** 2)), 4)
+            r[f"{spot.key}_accuracy"] = round(float(((prob > 0.5) == yte).mean()), 3)
+            r[f"{spot.key}_accuracy_persistence"] = round(float((now_lab == yte).mean()), 3)
+            spot_models[spot.key] = clf
+
+        # Dominant period forecast (median), shown in the forecast output.
+        per_model = xgb.XGBRegressor(objective="reg:absoluteerror", n_estimators=400,
+                                     learning_rate=0.05, max_depth=5, n_jobs=-1)
+        per_model.fit(ptrain[feats], ptrain[f"y_period_{hz}h"])
 
         results["horizons"][f"{hz}h"] = r
-        preds_for_plot[hz] = (test.index, y, pred, now)
+        preds_for_plot[hz] = (test.index, y, q, now)
         print(f"{hz:>2}h  MAE model {mae_m:.3f}  persistence {mae_p:.3f}  climatology {mae_c:.3f}"
               f"  -> {r['mae_improvement_vs_persistence_pct']}% better | trend acc "
-              f"{r['trend_accuracy_model']:.0%} | window AUC {r['window_auc']} | big days MAE "
-              f"{r['mae_model_big']} vs {r['mae_persistence_big']}")
+              f"{r['trend_accuracy_model']:.0%} | big days MAE "
+              f"{r['mae_model_big']} vs {r['mae_persistence_big']} | 80% band coverage "
+              f"{r['interval_80_coverage']} | "
+              + " ".join(f"{k}: acc {r[k + '_accuracy']} vs {r[k + '_accuracy_persistence']}"
+                         for k in SPOTS))
 
         if save:
             MODELS_DIR.mkdir(exist_ok=True)
             model.save_model(MODELS_DIR / f"xgb_wvht_{hz}h.json")
-            clf.save_model(MODELS_DIR / f"xgb_inwindow_{hz}h.json")
+            per_model.save_model(MODELS_DIR / f"xgb_period_{hz}h.json")
+            for key, clf in spot_models.items():
+                clf.save_model(MODELS_DIR / f"xgb_waves_{key}_{hz}h.json")
             if hz == 24:
                 imp = pd.Series(model.feature_importances_, index=feats).sort_values(ascending=False)
                 results["top_features_24h"] = imp.head(10).round(4).to_dict()
@@ -134,7 +166,7 @@ def _plots(results: dict, preds: dict) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    hz_labels = list(results["horizons"])
+    hz_labels = [f"{h}h" for h in REPORT_HORIZONS]
     m = [results["horizons"][h]["mae_model"] for h in hz_labels]
     p = [results["horizons"][h]["mae_persistence"] for h in hz_labels]
     c = [results["horizons"][h]["mae_climatology"] for h in hz_labels]
@@ -152,11 +184,14 @@ def _plots(results: dict, preds: dict) -> None:
     fig.savefig(REPORTS_DIR / "mae_by_horizon.png", dpi=150)
     plt.close(fig)
 
-    idx, y, pred, now = preds[24]
-    s = pd.DataFrame({"actual": y, "pred": pred}, index=idx).asfreq("1h")  # gaps break the line
+    idx, y, q, now = preds[24]
+    s = pd.DataFrame({"actual": y, "lo": q[:, 0], "pred": q[:, 1], "hi": q[:, 2]},
+                     index=idx).asfreq("1h")  # gaps break the line
     window = s.loc["2025-11-15":"2025-12-15"]
     fig, ax = plt.subplots(figsize=(10, 4))
     ax.plot(window.index, window["actual"], color="#222", lw=1.3, label="Observed")
+    ax.fill_between(window.index, window["lo"], window["hi"], color="#1f6feb", alpha=0.15,
+                    lw=0, label="80% range")
     ax.plot(window.index, window["pred"], color="#1f6feb", lw=1.3, label="Forecast made 24 h earlier")
     ax.set_ylabel("Wave height (m)")
     ax.set_title("24-hour-ahead forecast vs observed, buoy 46267")

@@ -4,46 +4,77 @@ Forecasting ocean wave height 6–48 hours ahead at NOAA buoy
 [46267 (Angeles Point, WA)](https://www.ndbc.noaa.gov/station_page.php?station=46267)
 in the Strait of Juan de Fuca, using machine learning on live buoy data.
 
-> **Status:** Data pipeline live (hourly collection). First forecasting model
-> trained: **21–27% lower error than a persistence baseline** at 6–48 h ahead.
+> **Live forecast:** https://charles171819.github.io/wave-forecaster/ (updates hourly)
+
+A phone-friendly page answers the question surfers actually ask: **are there
+waves at my spot, and when?** Generic surf apps often rate these spots "good" when
+they're flat, because the Strait of Juan de Fuca blocks most open-ocean swell.
+This project forecasts from the buoy right next to the breaks and applies local
+knowledge about each spot.
 
 ## Results
 
 Test period: Jan 2025 – Dec 2026 (data the model never saw in training).
 Trained on Apr 2020 – Dec 2024, about 37,000 hourly samples.
 
-| Horizon | XGBoost MAE | Persistence MAE | Climatology MAE | Improvement vs persistence | Calls "bigger vs smaller" correctly |
+### Wave height (quantile XGBoost, median forecast)
+
+| Horizon | Model MAE | Persistence MAE | Climatology MAE | Improvement vs persistence | Calls "bigger vs smaller" correctly |
 |---|---|---|---|---|---|
-| 6 h  | **0.15 m** | 0.20 m | 0.26 m | **27%** | 82% |
-| 12 h | **0.18 m** | 0.23 m | 0.26 m | **24%** | 79% |
-| 24 h | **0.21 m** | 0.27 m | 0.26 m | **21%** | 77% |
-| 48 h | **0.25 m** | 0.32 m | 0.26 m | **23%** | 77% |
+| 6 h  | **0.15 m** | 0.20 m | 0.26 m | **25%** | 81% |
+| 12 h | **0.18 m** | 0.23 m | 0.26 m | **23%** | 78% |
+| 24 h | **0.21 m** | 0.27 m | 0.26 m | **20%** | 77% |
+| 48 h | **0.24 m** | 0.32 m | 0.26 m | **23%** | 77% |
+
+The model also predicts the 10th–90th percentile range; 73–79% of real outcomes
+fall inside it (ideal: 80%).
+
+### "Waves or flat?" per spot
+
+A spot "has waves" when the buoy reads **≥ 0.6 m (2 ft) with a dominant period
+≥ 9 s** (plus a 270°+ swell direction at the Elwha point break). Waves happen about
+26% of the time.
+
+| Horizon | Accuracy | "Same as now" accuracy | "Always flat" accuracy | ROC AUC |
+|---|---|---|---|---|
+| 6 h  | **83%** | 78% | 74% | 0.88 |
+| 12 h | **81%** | 77% | 74% | 0.84 |
+| 24 h | **76%** | 73% | 74% | 0.75 |
+| 48 h | 72% | 68% | 74% | 0.62 |
+
+Honest read: the model is useful out to about a day. At 48 h it ranks
+likely-wave hours better than chance but doesn't beat "always flat" on raw
+accuracy, so the page shows probabilities ("Maybe") rather than a hard call.
 
 ![Forecast error by horizon](reports/mae_by_horizon.png)
 ![24 h forecast vs observed](reports/forecast_vs_observed_24h.png)
 
-**What drives the forecast:** current and recent wave height at the target, then
-the outer-coast buoy (46041): its wave growth over the last 3–6 hours and its wind.
-Swell shows up there before it reaches the strait.
+**A finding from the data:** in summer the buoy reads about as high as in winter,
+yet local spots are flat all summer. The difference is wave period. Summer
+readings are ~8 s wind chop from afternoon westerlies, while winter brings ~11 s
+swell. That's why the spot rules require period as well as height, and likely
+why generic apps misfire here.
 
-**Swell direction:** a separate classifier predicts whether swell will arrive from
-270° or higher, the window a local break needs (AUC 0.94 at 6 h, 0.71 at 48 h).
+**What drives the forecast:** current and recent wave height at the target, then
+the outer-coast buoy (46041): its wind, and its wave growth over the last 3–6 hours.
+Swell shows up there before it reaches the strait.
 
 **Known limitation:** on big days (≥ 1 m), the model beats persistence out to
 12 h but not at 24–48 h, where it tends to under-predict peaks. Buoys only see
-swell that has already formed, so longer-range big-day forecasts need weather
-model inputs (forecast wind and offshore swell). That's the next modeling step.
+swell that has already formed, so longer-range forecasts need weather-model
+inputs (forecast wind and offshore swell). That's the next modeling step.
 
 Full numbers: [`reports/metrics.json`](reports/metrics.json).
 
 ## How it works
 
 ```
-NOAA NDBC realtime feeds ──► collector (GitHub Actions, hourly) ──► data/raw/*.csv
-                                                                      │
-                                         model training & evaluation ◄┘   (Phase 2)
-                                                      │
-                                   dashboard + surf report ◄┘             (Phase 3–4)
+NOAA buoy feeds ──► collector ──► data/raw/*.csv ──► features ──► XGBoost models
+                    (hourly GitHub Action)                          (retrained weekly)
+                                                                          │
+NOAA tide predictions ─────────────► spot rules (spots.py) ◄──────────────┘
+                                             │
+                                  site/forecast.json ──► GitHub Pages
 ```
 
 ### Buoys tracked
@@ -92,13 +123,14 @@ python -m waveforecaster.train
 - [x] **Phase 2a: Baseline model.** 6 years of history, 61 features (lags, upstream
       buoys, wind, pressure, period, direction, seasonality), XGBoost for 6/12/24/48 h,
       evaluated against persistence and climatology on a held-out period.
+- [x] **Spot ratings + live page.** "Waves / Maybe / Flat" per spot for the next
+      48 h, with tide notes, hosted on GitHub Pages and updated hourly.
+- [ ] **More spots.** Jordan River and Sombrio (Vancouver Island) using the Neah Bay buoy.
 - [ ] **Phase 2b: Better big-day forecasts.** Add weather-model forecast inputs
       (wind, offshore swell), try an LSTM, and add uncertainty ranges.
-- [ ] **Spot ratings.** Turn the forecast into per-spot ratings using local rules
-      (swell-direction window; tide effects at a beach break, including close-outs
-      when strong swell lines up with high tide).
-- [ ] **Phase 3: Dashboard.** Live forecast, uncertainty bands, and a running
-      scorecard of past forecast accuracy.
+- [ ] **Learn from session logs.** Replace hand-set thresholds with a model trained
+      on real session ratings.
+- [ ] **Accuracy scorecard.** Track the live forecasts against what actually happened.
 - [ ] **Phase 4: AI surf report.** Plain-English daily summary generated by an LLM
       from the model output.
 

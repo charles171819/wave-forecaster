@@ -35,7 +35,25 @@ def test_targets_are_future_values_and_no_leakage():
     assert ds["t_wvht_lag1"].iloc[5] == wv.iloc[4]
 
 
-def test_swell_window_flag():
-    hourly = {s: to_hourly(synthetic(dir_deg=200.0)) for s in ["46267", "46087", "46088", "46041"]}
-    ds = build_dataset(hourly)
-    assert ds["y_inwindow_6h"].dropna().eq(0).all()
+def test_spot_rules():
+    from waveforecaster.spots import SPOTS
+
+    elwha, crescent = SPOTS["elwha"], SPOTS["crescent"]
+    # Big but short-period wind chop: flat at both.
+    assert not crescent.has_waves(1.0, 6.0) and not elwha.has_waves(1.0, 6.0, 300)
+    # Real swell from the west-northwest: waves at both.
+    assert crescent.has_waves(0.8, 12.0) and elwha.has_waves(0.8, 12.0, 300)
+    # Swell from the east: the point break needs 270°+.
+    assert crescent.has_waves(0.8, 12.0) and not elwha.has_waves(0.8, 12.0, 80)
+    # Too small.
+    assert not crescent.has_waves(0.4, 12.0)
+
+
+def test_tide_note_close_out():
+    from waveforecaster.spots import SPOTS, tide_note
+
+    c = SPOTS["crescent"]
+    assert "close out" in tide_note(c, 1.6, 2.0)
+    assert "biggest" in tide_note(c, 0.8, 2.0)
+    assert tide_note(c, 1.6, 0.5) is None
+    assert tide_note(SPOTS["elwha"], 1.6, 2.0) is None

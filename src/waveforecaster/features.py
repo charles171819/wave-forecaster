@@ -13,8 +13,8 @@ from .config import STATIONS, TARGET_STATION
 from .history import load_history
 from .storage import load_station
 
-HORIZONS = [6, 12, 24, 48]  # hours ahead
-SWELL_WINDOW = (270, 360)   # the spot only works with swell from 270° or higher
+HORIZONS = [3, 6, 9, 12, 18, 24, 30, 36, 42, 48]  # hours ahead
+REPORT_HORIZONS = [6, 12, 24, 48]  # the ones shown in the README table
 LAGS = [1, 3, 6, 12, 24]
 
 
@@ -85,12 +85,12 @@ def build_dataset(hourly: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame
     X["doy_cos"] = np.cos(2 * np.pi * idx.dayofyear / 365.25)
 
     wv = target["wave_height_m"]
+    period = target["dominant_period_s"]
     direction = np.rad2deg(np.arctan2(target["wave_dir_deg_sin"], target["wave_dir_deg_cos"])) % 360
-    in_window = ((direction >= SWELL_WINDOW[0]) & (direction < SWELL_WINDOW[1])).astype(float)
-    in_window[direction.isna()] = np.nan
     for hz in HORIZONS:
         X[f"y_wvht_{hz}h"] = wv.shift(-hz)
-        X[f"y_inwindow_{hz}h"] = in_window.shift(-hz)
+        X[f"y_period_{hz}h"] = period.shift(-hz)
+        X[f"y_dir_{hz}h"] = direction.shift(-hz)
     return X
 
 
