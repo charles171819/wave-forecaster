@@ -19,7 +19,7 @@ import xgboost as xgb
 from . import outlook, tides, wind
 from .config import OUTLOOK_POINTS, REPO_ROOT, STATIONS, TARGET_STATION, TARGETS, TIDE_STATIONS
 from .features import HORIZONS, build_dataset, to_hourly
-from .spots import SPOTS, energy_kj, period_note, size_label, spot_notes, spots_for, tide_note
+from .spots import SPOTS, energy_kj, is_offshore, period_note, size_label, spot_notes, spots_for, tide_note
 from .storage import load_station
 
 log = logging.getLogger("waveforecaster.forecast")
@@ -75,27 +75,40 @@ def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | Non
     if (st == "flat" and spot is not None and spot.chop_is_poor and height_m is not None
             and height_m >= spot.min_height_m):
         return "poor"  # open coast: big but short-period = messy wind swell, not flat
-    windy = leftover_chop or wind.strong_onshore(wind_kt, wind_dir, gust_kt)
+    # Over 10 kt sustained is bad from any direction except offshore (Charlie, Dec 13).
+    strong_not_offshore = (wind_kt is not None and wind_kt >= wind.STRONG_KT
+                           and not (spot is not None and is_offshore(spot, wind_dir)))
+    windy = leftover_chop or strong_not_offshore or wind.strong_onshore(wind_kt, wind_dir, gust_kt)
     if st == "maybe" and windy:
         return "poor"
     if st != "waves":
         return st
-    if size == "too big" or leftover_chop or wind.strong_onshore(wind_kt, wind_dir, gust_kt):
+    if size == "too big" or windy:
         return "poor"
     return "small" if size == "small" else "good"
 
 
 def spot_days(buoy: dict, key: str) -> list[dict]:
-    """Best tier per local day: hourly model for the next ~2 days, then the outlook."""
-    days: dict = {}
+    """Best tier per local day: hourly model for the next ~2 days, then the outlook.
+
+    A day's tier must hold for at least 2 daylight hours in a row, so one
+    in-between hour doesn't paint the whole day green."""
+    by_day: dict = {}
     for h in buoy["hours"]:
         t = pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)
-        if not 7 <= t.hour <= 17:
-            continue
-        d, tr = str(t.date()), h["spots"][key]["tier"]
-        if d not in days or RANK[tr] > RANK[days[d]["tier"]]:
-            days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
-                       "period_s": round(h["period_s"]), "source": "buoy model"}
+        if 7 <= t.hour <= 17:
+            by_day.setdefault(str(t.date()), []).append(h)
+    days: dict = {}
+    for d, hs in by_day.items():
+        ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
+        # best level reached by two consecutive hours (or the single hour if only one)
+        held = [min(a, b) for a, b in zip(ranks, ranks[1:])] or ranks
+        best_rank = max(held)
+        i = held.index(best_rank)
+        h = hs[i]
+        tr = next(k for k, v in RANK.items() if v == best_rank)
+        days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
+                   "period_s": round(h["period_s"]), "source": "buoy model"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
             continue

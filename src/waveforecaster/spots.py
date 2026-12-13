@@ -59,6 +59,7 @@ SPOTS: dict[str, Spot] = {
         min_height_m=0.6,
         good_height_m=0.9,
         swell_dir_range=(270, 360),
+        offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
         notes=["Point break. Only works with swell from 270° or higher."],
     ),
     "crescent": Spot(
@@ -69,7 +70,8 @@ SPOTS: dict[str, Spot] = {
         min_height_m=0.6,
         good_height_m=0.9,
         tide_notes=True,
-        big_height_m=1.0,   # session 2026-12-05: biggest sets closed out at ~3.3 ft, high tide
+        big_height_m=1.0,   # session 2026-12-05: big sets closed out at ~3.3 ft, high tide
+        offshore_dir_range=(135, 225),
         notes=["Beach break. Biggest at high tide; with a lot of swell at high tide "
                "the biggest sets close out."],
     ),
@@ -80,6 +82,7 @@ SPOTS: dict[str, Spot] = {
         kind="point",
         min_height_m=2.4,   # ~8 ft (session 2026-02-14: waves at 8-9 ft @ 13 s)
         good_height_m=3.0,
+        offshore_dir_range=(315, 45),  # faces south: northerly wind is offshore
         notes=["Vancouver Island. Needs a big swell: about 8 ft or more at the Neah Bay buoy."],
     ),
     "sombrio": Spot(
@@ -89,6 +92,7 @@ SPOTS: dict[str, Spot] = {
         kind="beach",
         min_height_m=1.5,   # first guess: works with less swell than Jordan River
         good_height_m=2.4,
+        offshore_dir_range=(315, 45),
         min_period_s=8.0,   # session 2026-05-23: tiny but rideable at 7-8 ft @ 8-9 s
         notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
                "first guess, tuned from session logs)."],
@@ -168,9 +172,17 @@ def spot_notes(spot: Spot, height_m: float, period_s: float,
     if spot.big_tide_swing_m and tide_range_m is not None and tide_range_m >= spot.big_tide_swing_m:
         notes.append(f"big tide swing ({tide_range_m * 3.28084:.0f} ft) can make it bad")
     if (spot.offshore_dir_range and wind_kt is not None and wind_dir is not None
-            and spot.offshore_dir_range[0] <= wind_dir <= spot.offshore_dir_range[1]
+            and is_offshore(spot, wind_dir) and spot.key == "westport"
             and wind_kt >= 3 and not np.isnan(period_s) and period_s >= 12
             and (not spot.max_energy_kj or energy_kj(height_m, period_s) <= spot.max_energy_kj)):
         hi = tide_m is not None and tide_m >= 2.0
         notes.append("offshore wind + long period: could be amazing" + (" (high tide)" if hi else ""))
     return notes
+
+
+def is_offshore(spot: Spot, dir_deg: float | None) -> bool:
+    if spot.offshore_dir_range is None or dir_deg is None or np.isnan(dir_deg):
+        return False
+    lo, hi = spot.offshore_dir_range
+    d = dir_deg % 360
+    return lo <= d <= hi if lo <= hi else (d >= lo or d <= hi)  # range can wrap past north

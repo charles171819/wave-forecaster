@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T17:57Z",
+ "generated_utc": "2026-12-13T18:04Z",
  "order": [
   "46267",
   "46087",
@@ -128,7 +128,7 @@
     {
      "time_utc": "2026-12-13T21:00Z",
      "wave_m": 0.48,
-     "wave_lo_m": 0.34,
+     "wave_lo_m": 0.33,
      "wave_hi_m": 0.75,
      "period_s": 11.0,
      "tide_m": 2.0,
@@ -2940,7 +2940,7 @@
        "status": "waves",
        "size": "small",
        "note": "windy (18 kt)",
-       "tier": "small"
+       "tier": "poor"
       }
      }
     },
@@ -2967,7 +2967,7 @@
        "status": "waves",
        "size": "small",
        "note": "windy (18 kt)",
-       "tier": "small"
+       "tier": "poor"
       }
      }
     },
@@ -2994,7 +2994,7 @@
        "status": "waves",
        "size": "small",
        "note": "windy (18 kt)",
-       "tier": "small"
+       "tier": "poor"
       }
      }
     },
@@ -3984,9 +3984,9 @@
     "jordan": [
      {
       "date": "2026-12-13",
-      "tier": "poor",
+      "tier": "flat",
       "wave_ft": 6,
-      "period_s": 9,
+      "period_s": 7,
       "source": "buoy model"
      },
      {
@@ -4098,9 +4098,9 @@
      },
      {
       "date": "2026-12-14",
-      "tier": "small",
+      "tier": "poor",
       "wave_ft": 7,
-      "period_s": 10,
+      "period_s": 9,
       "source": "buoy model"
      },
      {
@@ -5647,9 +5647,9 @@
     "westport": [
      {
       "date": "2026-12-13",
-      "tier": "good",
+      "tier": "poor",
       "wave_ft": 7,
-      "period_s": 11,
+      "period_s": 9,
       "source": "buoy model"
      },
      {
