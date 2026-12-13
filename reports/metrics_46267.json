@@ -6,7 +6,7 @@
     "3h": {
       "n_train": 34681,
       "n_test": 15043,
-      "best_iteration": 472,
+      "best_iteration": 474,
       "mae_model": 0.13,
       "mae_persistence": 0.16,
       "mae_climatology": 0.258,
@@ -16,7 +16,7 @@
       "trend_accuracy_model": 0.782,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
       "interval_80_coverage": 0.737,
-      "interval_80_mean_width_m": 0.365,
+      "interval_80_mean_width_m": 0.364,
       "big_threshold_m": 1.0,
       "n_test_big": 2049,
       "mae_model_big": 0.274,
