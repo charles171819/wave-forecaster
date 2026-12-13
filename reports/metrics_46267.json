@@ -5,14 +5,14 @@
   "horizons": {
     "3h": {
       "n_train": 34681,
-      "n_test": 15041,
+      "n_test": 15042,
       "best_iteration": 858,
       "mae_model": 0.129,
       "mae_persistence": 0.16,
       "mae_climatology": 0.258,
       "rmse_model": 0.179,
       "rmse_persistence": 0.224,
-      "mae_improvement_vs_persistence_pct": 19.2,
+      "mae_improvement_vs_persistence_pct": 19.1,
       "trend_accuracy_model": 0.785,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
       "interval_80_coverage": 0.729,
@@ -34,7 +34,7 @@
     },
     "6h": {
       "n_train": 34648,
-      "n_test": 15026,
+      "n_test": 15027,
       "best_iteration": 752,
       "mae_model": 0.151,
       "mae_persistence": 0.202,
@@ -63,7 +63,7 @@
     },
     "9h": {
       "n_train": 34618,
-      "n_test": 15011,
+      "n_test": 15012,
       "best_iteration": 704,
       "mae_model": 0.168,
       "mae_persistence": 0.222,
@@ -92,7 +92,7 @@
     },
     "12h": {
       "n_train": 34598,
-      "n_test": 14999,
+      "n_test": 15000,
       "best_iteration": 685,
       "mae_model": 0.179,
       "mae_persistence": 0.233,
@@ -121,7 +121,7 @@
     },
     "18h": {
       "n_train": 34562,
-      "n_test": 14975,
+      "n_test": 14976,
       "best_iteration": 474,
       "mae_model": 0.198,
       "mae_persistence": 0.266,
@@ -150,7 +150,7 @@
     },
     "24h": {
       "n_train": 34537,
-      "n_test": 14956,
+      "n_test": 14957,
       "best_iteration": 304,
       "mae_model": 0.212,
       "mae_persistence": 0.266,
@@ -168,7 +168,7 @@
       "mae_persistence_big": 0.501,
       "elwha_base_rate": 0.262,
       "elwha_auc": 0.746,
-      "elwha_brier": 0.165,
+      "elwha_brier": 0.1649,
       "elwha_accuracy": 0.767,
       "elwha_accuracy_persistence": 0.726,
       "crescent_base_rate": 0.263,
@@ -179,7 +179,7 @@
     },
     "30h": {
       "n_train": 34503,
-      "n_test": 14941,
+      "n_test": 14942,
       "best_iteration": 251,
       "mae_model": 0.229,
       "mae_persistence": 0.303,
@@ -208,7 +208,7 @@
     },
     "36h": {
       "n_train": 34474,
-      "n_test": 14929,
+      "n_test": 14930,
       "best_iteration": 195,
       "mae_model": 0.239,
       "mae_persistence": 0.313,
@@ -237,7 +237,7 @@
     },
     "42h": {
       "n_train": 34448,
-      "n_test": 14917,
+      "n_test": 14918,
       "best_iteration": 141,
       "mae_model": 0.243,
       "mae_persistence": 0.321,
@@ -266,7 +266,7 @@
     },
     "48h": {
       "n_train": 34425,
-      "n_test": 14905,
+      "n_test": 14906,
       "best_iteration": 145,
       "mae_model": 0.244,
       "mae_persistence": 0.316,
