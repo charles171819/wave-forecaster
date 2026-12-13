@@ -5,3 +5,5 @@ __pycache__/
 data/*.sqlite
 .DS_Store
 data/cache/
+models/*
+!models/features.json
