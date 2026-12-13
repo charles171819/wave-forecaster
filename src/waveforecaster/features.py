@@ -67,14 +67,17 @@ def _station_features(h: pd.DataFrame, prefix: str, detailed: bool) -> pd.DataFr
     return f
 
 
-def build_dataset(hourly: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
-    """Feature table + targets, indexed by hour (UTC)."""
+def build_dataset(hourly: dict[str, pd.DataFrame] | None = None,
+                  target_station: str = TARGET_STATION) -> pd.DataFrame:
+    """Feature table + targets for one buoy, indexed by hour (UTC).
+
+    Columns starting `t_` describe the target buoy; `s<id>_` the other buoys."""
     if hourly is None:
         hourly = {s: to_hourly(load_all_observations(s)) for s in STATIONS}
-    target = hourly[TARGET_STATION]
+    target = hourly[target_station]
     parts = [_station_features(target, "t", detailed=True)]
     for station, h in hourly.items():
-        if station != TARGET_STATION:
+        if station != target_station:
             parts.append(_station_features(h.reindex(target.index), f"s{station}", detailed=False))
     X = pd.concat(parts, axis=1)
 

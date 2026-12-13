@@ -42,6 +42,10 @@ A spot "has waves" when the buoy reads **≥ 0.6 m (2 ft) with a dominant period
 | 24 h | **76%** | 73% | 74% | 0.75 |
 | 48 h | 72% | 68% | 74% | 0.62 |
 
+Neah Bay (46087), for Jordan River and Sombrio: wave height MAE 17–25% lower than
+persistence at 6–48 h; Jordan "waves or flat" accuracy 91% at 6 h and 83% at 24 h
+(vs 89% / 79% for "same as now").
+
 Honest read: the model is useful out to about a day. At 48 h it ranks
 likely-wave hours better than chance but doesn't beat "always flat" on raw
 accuracy, so the page shows probabilities ("Maybe") rather than a hard call.
@@ -64,7 +68,7 @@ Swell shows up there before it reaches the strait.
 swell that has already formed, so longer-range forecasts need weather-model
 inputs (forecast wind and offshore swell). That's the next modeling step.
 
-Full numbers: [`reports/metrics.json`](reports/metrics.json).
+Full numbers: [`reports/metrics_46267.json`](reports/metrics_46267.json) and [`reports/metrics_46087.json`](reports/metrics_46087.json).
 
 ## How it works
 
@@ -72,10 +76,22 @@ Full numbers: [`reports/metrics.json`](reports/metrics.json).
 NOAA buoy feeds ──► collector ──► data/raw/*.csv ──► features ──► XGBoost models
                     (hourly GitHub Action)                          (retrained weekly)
                                                                           │
-NOAA tide predictions ─────────────► spot rules (spots.py) ◄──────────────┘
+NOAA tides + NWS wind forecasts ───► spot rules (spots.py) ◄──────────────┘
                                              │
                                   site/forecast.json ──► GitHub Pages
 ```
+
+### Spots
+
+| Spot | Type | Buoy | "Waves" when the buoy reads |
+|---|---|---|---|
+| Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 9 s period, swell from 270°+ |
+| Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 9 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
+| Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
+| Sombrio | beach | 46087 | ≥ 5 ft, ≥ 8 s period (first guess; short period stays "small") |
+
+Rules live in [`spots.py`](src/waveforecaster/spots.py) and are checked against a
+session log ([`data/sessions.csv`](data/sessions.csv)).
 
 ### Buoys tracked
 
@@ -125,7 +141,7 @@ python -m waveforecaster.train
       evaluated against persistence and climatology on a held-out period.
 - [x] **Spot ratings + live page.** "Waves / Maybe / Flat" per spot for the next
       48 h, with tide notes, hosted on GitHub Pages and updated hourly.
-- [ ] **More spots.** Jordan River and Sombrio (Vancouver Island) using the Neah Bay buoy.
+- [x] **More spots.** Jordan River and Sombrio (Vancouver Island) forecast from the Neah Bay buoy.
 - [ ] **Phase 2b: Better big-day forecasts.** Add weather-model forecast inputs
       (wind, offshore swell), try an LSTM, and add uncertainty ranges.
 - [ ] **Learn from session logs.** Replace hand-set thresholds with a model trained

@@ -8,7 +8,7 @@ period the model never sees during training:
   * persistence: "in h hours the waves will be the same as now"
   * climatology: "the average wave height for this hour of day and month"
 
-Writes models/xgb_wvht_{h}h.json, reports/metrics.json and reports/*.png.
+Writes models/<station>/*.json, reports/metrics_<station>.json and reports/*.png.
 """
 
 from __future__ import annotations
@@ -22,7 +22,8 @@ import xgboost as xgb
 from sklearn.metrics import mean_absolute_error, mean_squared_error, roc_auc_score
 
 from .config import REPO_ROOT
-from .spots import SPOTS
+from .spots import SPOTS, spots_for
+from .config import TARGET_STATION, TARGETS
 from .features import HORIZONS, REPORT_HORIZONS, build_dataset, feature_columns
 
 TEST_START = pd.Timestamp("2025-01-01", tz="UTC")
@@ -62,10 +63,15 @@ def climatology(train: pd.DataFrame, target: str, index: pd.DatetimeIndex) -> np
     return table.reindex(keys).to_numpy()
 
 
-def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
-    df = build_dataset() if df is None else df
+BIG_M = {"46267": 1.0, "46087": 2.4}  # "big day" threshold per buoy
+
+
+def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_STATION) -> dict:
+    df = build_dataset(target_station=target) if df is None else df
+    models_dir = MODELS_DIR / target
+    spots = spots_for(target)
     feats = feature_columns(df)
-    results: dict = {"test_start": str(TEST_START.date()), "test_end": str(df.index.max().date()),
+    results: dict = {"station": target, "test_start": str(TEST_START.date()), "test_end": str(df.index.max().date()),
                      "horizons": {}}
     preds_for_plot = {}
 
@@ -100,7 +106,8 @@ def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
             "interval_80_coverage": round(float(((y >= q[:, 0]) & (y <= q[:, 2])).mean()), 3),
             "interval_80_mean_width_m": round(float((q[:, 2] - q[:, 0]).mean()), 3),
         }
-        big = y >= 1.0  # bigger days, the ones surfers care about most
+        big = y >= BIG_M.get(target, 1.0)  # bigger days, the ones surfers care about most
+        r["big_threshold_m"] = BIG_M.get(target, 1.0)
         r["n_test_big"] = int(big.sum())
         r["mae_model_big"] = round(mean_absolute_error(y[big], pred[big]), 3)
         r["mae_persistence_big"] = round(mean_absolute_error(y[big], now[big]), 3)
@@ -109,7 +116,7 @@ def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
         pdata = data.dropna(subset=[f"y_period_{hz}h", f"y_dir_{hz}h"])
         ptrain, ptest = pdata[pdata.index < TEST_START], pdata[pdata.index >= TEST_START]
         spot_models = {}
-        for spot in SPOTS.values():
+        for spot in spots:
             def label(d):
                 return spot.has_waves(d[y_col], d[f"y_period_{hz}h"], d[f"y_dir_{hz}h"]).astype(int)
             ytr, yte = label(ptrain), label(ptest)
@@ -134,29 +141,30 @@ def run(df: pd.DataFrame | None = None, save: bool = True) -> dict:
 
         results["horizons"][f"{hz}h"] = r
         preds_for_plot[hz] = (test.index, y, q, now)
-        print(f"{hz:>2}h  MAE model {mae_m:.3f}  persistence {mae_p:.3f}  climatology {mae_c:.3f}"
+        print(f"[{target}] {hz:>2}h  MAE model {mae_m:.3f}  persistence {mae_p:.3f}  climatology {mae_c:.3f}"
               f"  -> {r['mae_improvement_vs_persistence_pct']}% better | trend acc "
               f"{r['trend_accuracy_model']:.0%} | big days MAE "
               f"{r['mae_model_big']} vs {r['mae_persistence_big']} | 80% band coverage "
               f"{r['interval_80_coverage']} | "
               + " ".join(f"{k}: acc {r[k + '_accuracy']} vs {r[k + '_accuracy_persistence']}"
-                         for k in SPOTS))
+                         for k in spot_models))
 
         if save:
-            MODELS_DIR.mkdir(exist_ok=True)
-            model.save_model(MODELS_DIR / f"xgb_wvht_{hz}h.json")
-            per_model.save_model(MODELS_DIR / f"xgb_period_{hz}h.json")
+            models_dir.mkdir(parents=True, exist_ok=True)
+            model.save_model(models_dir / f"xgb_wvht_{hz}h.json")
+            per_model.save_model(models_dir / f"xgb_period_{hz}h.json")
             for key, clf in spot_models.items():
-                clf.save_model(MODELS_DIR / f"xgb_waves_{key}_{hz}h.json")
+                clf.save_model(models_dir / f"xgb_waves_{key}_{hz}h.json")
             if hz == 24:
                 imp = pd.Series(model.feature_importances_, index=feats).sort_values(ascending=False)
                 results["top_features_24h"] = imp.head(10).round(4).to_dict()
 
     if save:
         REPORTS_DIR.mkdir(exist_ok=True)
-        (REPORTS_DIR / "metrics.json").write_text(json.dumps(results, indent=2))
-        (MODELS_DIR / "features.json").write_text(json.dumps(feats, indent=2))
-        _plots(results, preds_for_plot)
+        (REPORTS_DIR / f"metrics_{target}.json").write_text(json.dumps(results, indent=2))
+        (models_dir / "features.json").write_text(json.dumps(feats, indent=2))
+        if target == TARGET_STATION:
+            _plots(results, preds_for_plot)
     return results
 
 
@@ -203,5 +211,10 @@ def _plots(results: dict, preds: dict) -> None:
     plt.close(fig)
 
 
+def main() -> None:
+    for target in TARGETS:
+        run(target=target)
+
+
 if __name__ == "__main__":
-    run()
+    main()

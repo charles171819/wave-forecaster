@@ -13,6 +13,8 @@ STATIONS: dict[str, str] = {
 }
 
 TARGET_STATION = "46267"
+# Buoys we forecast for (each has spots in spots.py). The rest are inputs only.
+TARGETS = ["46267", "46087"]
 
 REALTIME_URL = "https://www.ndbc.noaa.gov/data/realtime2/{station}.txt"
 

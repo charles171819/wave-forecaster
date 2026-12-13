@@ -24,10 +24,12 @@ import numpy as np
 class Spot:
     key: str
     name: str
+    station: str                    # buoy the rules are written against
     kind: str                       # "point" or "beach"
     min_height_m: float             # buoy height where it starts to have waves
     good_height_m: float            # buoy height where it's properly good
     min_period_s: float = 9.0       # below this it is mostly wind chop, not swell
+    good_period_s: float = 10.0     # shorter-period swell stays "small" however big the buoy reads
     swell_dir_range: tuple[float, float] | None = None  # degrees, [lo, hi)
     tide_notes: bool = False        # beach break: high tide = bigger, but closes out when big
     big_height_m: float | None = None
@@ -48,6 +50,7 @@ SPOTS: dict[str, Spot] = {
     "elwha": Spot(
         key="elwha",
         name="Elwha River mouth",
+        station="46267",
         kind="point",
         min_height_m=0.6,
         good_height_m=0.9,
@@ -57,6 +60,7 @@ SPOTS: dict[str, Spot] = {
     "crescent": Spot(
         key="crescent",
         name="Crescent Beach",
+        station="46267",
         kind="beach",
         min_height_m=0.6,
         good_height_m=0.9,
@@ -65,14 +69,40 @@ SPOTS: dict[str, Spot] = {
         notes=["Beach break. Biggest at high tide; with a lot of swell at high tide "
                "the biggest sets close out."],
     ),
+    "jordan": Spot(
+        key="jordan",
+        name="Jordan River",
+        station="46087",
+        kind="point",
+        min_height_m=2.4,   # ~8 ft (session 2026-02-14: waves at 8-9 ft @ 13 s)
+        good_height_m=3.0,
+        notes=["Vancouver Island. Needs a big swell: about 8 ft or more at the Neah Bay buoy."],
+    ),
+    "sombrio": Spot(
+        key="sombrio",
+        name="Sombrio",
+        station="46087",
+        kind="beach",
+        min_height_m=1.5,   # first guess: works with less swell than Jordan River
+        good_height_m=2.4,
+        min_period_s=8.0,   # session 2026-05-23: tiny but rideable at 7-8 ft @ 8-9 s
+        notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
+               "first guess, tuned from session logs)."],
+    ),
 }
 
 
-def size_label(height_m: float, spot: Spot) -> str:
+def spots_for(station: str) -> list[Spot]:
+    return [s for s in SPOTS.values() if s.station == station]
+
+
+def size_label(height_m: float, spot: Spot, period_s: float | None = None) -> str:
     if height_m < spot.min_height_m:
         return "flat"
     if height_m < spot.good_height_m:
         return "small"
+    if period_s is not None and not np.isnan(period_s) and period_s < spot.good_period_s:
+        return "small"  # big but short-period: weak, mushy waves
     if spot.big_height_m and height_m >= spot.big_height_m:
         return "big"
     return "good size"
@@ -87,4 +117,14 @@ def tide_note(spot: Spot, height_m: float, tide_m: float | None, high_tide_m: fl
         return "high tide with a lot of swell: biggest sets may close out"
     if high:
         return "high tide: should be at its biggest"
+    return None
+
+
+LONG_PERIOD_S = 15.0
+
+
+def period_note(period_s: float | None) -> str | None:
+    """Very long-period swell can be inconsistent or poor even when it looks good."""
+    if period_s is not None and not np.isnan(period_s) and period_s >= LONG_PERIOD_S:
+        return "very long period (15 s+): watch out, it's not always good"
     return None

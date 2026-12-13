@@ -57,3 +57,17 @@ def test_tide_note_close_out():
     assert "biggest" in tide_note(c, 0.8, 2.0)
     assert tide_note(c, 1.6, 0.5) is None
     assert tide_note(SPOTS["elwha"], 1.6, 2.0) is None
+
+
+def test_long_period_note():
+    from waveforecaster.spots import period_note
+
+    assert period_note(16) and period_note(12) is None
+
+
+def test_wind_note():
+    from waveforecaster.wind import wind_note
+
+    assert wind_note(5, 90) is None
+    assert "east" in wind_note(12, 90)
+    assert "chop" in wind_note(15, 280)
