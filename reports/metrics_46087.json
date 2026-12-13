@@ -26,10 +26,10 @@
       "jordan_brier": 0.0475,
       "jordan_accuracy": 0.934,
       "jordan_accuracy_persistence": 0.923,
-      "sombrio_base_rate": 0.58,
-      "sombrio_auc": 0.979,
-      "sombrio_brier": 0.0559,
-      "sombrio_accuracy": 0.922,
+      "sombrio_base_rate": 0.339,
+      "sombrio_auc": 0.977,
+      "sombrio_brier": 0.0572,
+      "sombrio_accuracy": 0.917,
       "sombrio_accuracy_persistence": 0.911
     },
     "6h": {
@@ -55,11 +55,11 @@
       "jordan_brier": 0.0675,
       "jordan_accuracy": 0.905,
       "jordan_accuracy_persistence": 0.887,
-      "sombrio_base_rate": 0.579,
-      "sombrio_auc": 0.962,
-      "sombrio_brier": 0.076,
-      "sombrio_accuracy": 0.895,
-      "sombrio_accuracy_persistence": 0.872
+      "sombrio_base_rate": 0.339,
+      "sombrio_auc": 0.951,
+      "sombrio_brier": 0.0842,
+      "sombrio_accuracy": 0.878,
+      "sombrio_accuracy_persistence": 0.864
     },
     "12h": {
       "n_train": 60587,
@@ -84,11 +84,11 @@
       "jordan_brier": 0.0894,
       "jordan_accuracy": 0.872,
       "jordan_accuracy_persistence": 0.848,
-      "sombrio_base_rate": 0.58,
-      "sombrio_auc": 0.93,
-      "sombrio_brier": 0.1044,
-      "sombrio_accuracy": 0.855,
-      "sombrio_accuracy_persistence": 0.827
+      "sombrio_base_rate": 0.338,
+      "sombrio_auc": 0.914,
+      "sombrio_brier": 0.1121,
+      "sombrio_accuracy": 0.835,
+      "sombrio_accuracy_persistence": 0.807
     },
     "18h": {
       "n_train": 60548,
@@ -113,11 +113,11 @@
       "jordan_brier": 0.1061,
       "jordan_accuracy": 0.849,
       "jordan_accuracy_persistence": 0.81,
-      "sombrio_base_rate": 0.58,
-      "sombrio_auc": 0.891,
-      "sombrio_brier": 0.1314,
-      "sombrio_accuracy": 0.816,
-      "sombrio_accuracy_persistence": 0.782
+      "sombrio_base_rate": 0.338,
+      "sombrio_auc": 0.877,
+      "sombrio_brier": 0.1336,
+      "sombrio_accuracy": 0.804,
+      "sombrio_accuracy_persistence": 0.762
     },
     "24h": {
       "n_train": 60513,
@@ -142,11 +142,11 @@
       "jordan_brier": 0.1175,
       "jordan_accuracy": 0.829,
       "jordan_accuracy_persistence": 0.787,
-      "sombrio_base_rate": 0.58,
-      "sombrio_auc": 0.858,
-      "sombrio_brier": 0.151,
-      "sombrio_accuracy": 0.785,
-      "sombrio_accuracy_persistence": 0.745
+      "sombrio_base_rate": 0.338,
+      "sombrio_auc": 0.846,
+      "sombrio_brier": 0.1503,
+      "sombrio_accuracy": 0.78,
+      "sombrio_accuracy_persistence": 0.733
     },
     "36h": {
       "n_train": 60461,
@@ -171,11 +171,11 @@
       "jordan_brier": 0.131,
       "jordan_accuracy": 0.817,
       "jordan_accuracy_persistence": 0.766,
-      "sombrio_base_rate": 0.579,
-      "sombrio_auc": 0.795,
-      "sombrio_brier": 0.1836,
-      "sombrio_accuracy": 0.713,
-      "sombrio_accuracy_persistence": 0.682
+      "sombrio_base_rate": 0.339,
+      "sombrio_auc": 0.79,
+      "sombrio_brier": 0.1732,
+      "sombrio_accuracy": 0.747,
+      "sombrio_accuracy_persistence": 0.694
     },
     "48h": {
       "n_train": 60410,
@@ -200,11 +200,11 @@
       "jordan_brier": 0.143,
       "jordan_accuracy": 0.793,
       "jordan_accuracy_persistence": 0.767,
-      "sombrio_base_rate": 0.58,
-      "sombrio_auc": 0.751,
-      "sombrio_brier": 0.2017,
-      "sombrio_accuracy": 0.68,
-      "sombrio_accuracy_persistence": 0.659
+      "sombrio_base_rate": 0.339,
+      "sombrio_auc": 0.758,
+      "sombrio_brier": 0.1846,
+      "sombrio_accuracy": 0.73,
+      "sombrio_accuracy_persistence": 0.694
     }
   },
   "top_features_24h": {
@@ -231,8 +231,8 @@
     "jordan_base_rate": 0.196,
     "jordan_mean_prob": 0.175,
     "jordan_accuracy": 0.929,
-    "sombrio_base_rate": 0.534,
-    "sombrio_mean_prob": 0.518,
-    "sombrio_accuracy": 0.899
+    "sombrio_base_rate": 0.298,
+    "sombrio_mean_prob": 0.282,
+    "sombrio_accuracy": 0.915
   }
 }
