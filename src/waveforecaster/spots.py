@@ -91,7 +91,7 @@ SPOTS: dict[str, Spot] = {
         station="46087",
         kind="beach",
         min_height_m=1.5,   # first guess: works with less swell than Jordan River
-        good_height_m=2.4,
+        good_height_m=3.0,  # Charlie: ~5 ft Neah Bay = 1-2 ft and poor; good needs ~10 ft
         offshore_dir_range=(315, 45),
         min_period_s=8.0,   # session 2026-05-23: tiny but rideable at 7-8 ft @ 8-9 s
         notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
