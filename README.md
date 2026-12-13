@@ -113,7 +113,7 @@ NOAA tides + NWS wind forecasts ───► spot rules (spots.py) ◄───�
 | Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 9 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
 | Westport (the jetty) | jetty | 46211 | ≥ 3 ft, ≥ 8 s; "too big" over ~500 kJ; notes for big tide swings and offshore wind + long period |
-| Sombrio | beach | 46087 | ≥ 5 ft = small (1–2 ft, poor), ≥ 10 ft and ≥ 10 s = good |
+| Sombrio | beach | 46087 | under 7 ft = not worth it, ≥ 7 ft = small, ≥ 10 ft and ≥ 10 s = good |
 
 Rules live in [`spots.py`](src/waveforecaster/spots.py) and are checked against a
 session log ([`data/sessions.csv`](data/sessions.csv)).
