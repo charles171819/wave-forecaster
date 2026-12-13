@@ -65,7 +65,7 @@ SPOTS: dict[str, Spot] = {
         min_height_m=0.6,
         good_height_m=0.9,
         tide_notes=True,
-        big_height_m=1.4,
+        big_height_m=1.0,   # session 2026-12-05: biggest sets closed out at ~3.3 ft, high tide
         notes=["Beach break. Biggest at high tide; with a lot of swell at high tide "
                "the biggest sets close out."],
     ),
