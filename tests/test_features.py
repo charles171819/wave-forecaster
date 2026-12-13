@@ -83,3 +83,12 @@ def test_gusty_onshore_and_leftover_chop():
     winds = pd.DataFrame({"wind_kt": [16, 6], "gust_kt": [22, 8], "wind_dir_deg": [290, 290]},
                          index=[t - pd.Timedelta(hours=3), t])
     assert leftover_chop(winds, t)
+
+
+def test_alerts_dedupe_and_upgrade():
+    from waveforecaster.alerts import new_alerts
+
+    g = [{"spot": "elwha", "date": "2026-12-19", "confirmed": True}]
+    assert new_alerts(g, {}) == g
+    assert new_alerts(g, {"elwha|2026-12-19": "heads-up"}) == g
+    assert new_alerts(g, {"elwha|2026-12-19": "confirmed"}) == []
