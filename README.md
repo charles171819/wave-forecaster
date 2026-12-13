@@ -65,6 +65,12 @@ each buoy actually reads (trained on the ECMWF hindcast from Mar 2024, tested on
 | 46087 Neah Bay | 0.30 m | 0.25 m | **0.20 m** | 0.95 |
 | 46211 Grays Harbor | 0.19 m | 0.16 m | **0.15 m** | 0.98 |
 
+For "waves or flat?" the outlook uses per-spot classifiers on the ECMWF numbers.
+An earlier version thresholded the median height and called waves on 38% of days
+at Elwha/Crescent versus 25% in reality (the mapping regresses toward the mean).
+The classifiers are calibrated: their average probability matches the true rate
+(Elwha 24% vs 22%, Jordan 18% vs 20%, Westport 82% vs 83%).
+
 On the open coast (Westport) the offshore model is already close. Inside the
 strait the raw offshore number is off by more than a metre on average: the strait
 filters out most swell. That gap is exactly what generic surf apps get wrong

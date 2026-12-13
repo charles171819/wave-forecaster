@@ -221,12 +221,18 @@
   },
   "outlook": {
     "n_train": 11448,
-    "n_test": 8035,
+    "n_test": 8041,
     "mae_outlook": 0.198,
     "mae_scaled_raw_model": 0.254,
     "mae_unscaled_raw_model": 0.303,
     "corr_outlook": 0.947,
     "interval_80_coverage": 0.789,
-    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time."
+    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
+    "jordan_base_rate": 0.196,
+    "jordan_mean_prob": 0.175,
+    "jordan_accuracy": 0.929,
+    "sombrio_base_rate": 0.534,
+    "sombrio_mean_prob": 0.518,
+    "sombrio_accuracy": 0.899
   }
 }

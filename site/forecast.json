@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T17:19Z",
+ "generated_utc": "2026-12-13T17:38Z",
  "order": [
   "46267",
   "46087",
@@ -13,7 +13,7 @@
    "now": {
     "wave_m": 0.5,
     "wave_ft": 1.6,
-    "period_s": 8.0,
+    "period_s": 10.5,
     "direction_deg": 15
    },
    "hours": [
@@ -22,7 +22,7 @@
      "wave_m": 0.5,
      "wave_lo_m": 0.5,
      "wave_hi_m": 0.5,
-     "period_s": 8.0,
+     "period_s": 10.5,
      "tide_m": 2.13,
      "wind_kt": null,
      "wind_dir_deg": null,
@@ -31,13 +31,15 @@
        "p_waves": 0.0,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.0,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -46,7 +48,7 @@
      "wave_m": 0.5,
      "wave_lo_m": 0.44,
      "wave_hi_m": 0.57,
-     "period_s": 7.9,
+     "period_s": 9.5,
      "tide_m": 2.1,
      "wind_kt": 12.2,
      "wind_dir_deg": 270.0,
@@ -55,13 +57,15 @@
        "p_waves": 0.01,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.01,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -70,7 +74,7 @@
      "wave_m": 0.5,
      "wave_lo_m": 0.39,
      "wave_hi_m": 0.64,
-     "period_s": 7.7,
+     "period_s": 8.6,
      "tide_m": 2.04,
      "wind_kt": 11.3,
      "wind_dir_deg": 270.0,
@@ -79,13 +83,15 @@
        "p_waves": 0.02,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.02,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -103,13 +109,15 @@
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -127,13 +135,15 @@
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -151,13 +161,15 @@
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -175,13 +187,15 @@
        "p_waves": 0.03,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.02,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -199,13 +213,15 @@
        "p_waves": 0.07,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.07,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -223,13 +239,15 @@
        "p_waves": 0.11,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.11,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -247,13 +265,15 @@
        "p_waves": 0.15,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.15,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -271,13 +291,15 @@
        "p_waves": 0.19,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.19,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -295,13 +317,15 @@
        "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.24,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -319,13 +343,15 @@
        "p_waves": 0.27,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.28,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -343,13 +369,15 @@
        "p_waves": 0.26,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.28,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -367,13 +395,15 @@
        "p_waves": 0.24,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -391,13 +421,15 @@
        "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -415,13 +447,15 @@
        "p_waves": 0.22,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -439,13 +473,15 @@
        "p_waves": 0.21,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.26,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -463,13 +499,15 @@
        "p_waves": 0.2,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.26,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -487,13 +525,15 @@
        "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -511,13 +551,15 @@
        "p_waves": 0.25,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.29,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -535,13 +577,15 @@
        "p_waves": 0.28,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.3,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       }
      }
     },
@@ -559,13 +603,15 @@
        "p_waves": 0.3,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.31,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -583,13 +629,15 @@
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -607,13 +655,15 @@
        "p_waves": 0.36,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -631,13 +681,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -655,13 +707,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -679,13 +733,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -703,13 +759,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -727,13 +785,15 @@
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -751,13 +811,15 @@
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -775,13 +837,15 @@
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -799,13 +863,15 @@
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": "high tide: should be at its biggest"
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
       }
      }
     },
@@ -823,13 +889,15 @@
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       }
      }
     },
@@ -847,13 +915,15 @@
        "p_waves": 0.33,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       }
      }
     },
@@ -871,13 +941,15 @@
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       }
      }
     },
@@ -895,13 +967,15 @@
        "p_waves": 0.32,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.31,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       }
      }
     },
@@ -919,13 +993,15 @@
        "p_waves": 0.31,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       },
       "crescent": {
        "p_waves": 0.3,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (22 kt): choppy"
+       "note": "strong onshore wind (22 kt): choppy",
+       "tier": "maybe"
       }
      }
     },
@@ -943,13 +1019,15 @@
        "p_waves": 0.3,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.29,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -967,13 +1045,15 @@
        "p_waves": 0.29,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.28,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -991,13 +1071,15 @@
        "p_waves": 0.28,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1015,13 +1097,15 @@
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.26,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1039,13 +1123,15 @@
        "p_waves": 0.26,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.25,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1063,13 +1149,15 @@
        "p_waves": 0.25,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.24,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1087,13 +1175,15 @@
        "p_waves": 0.24,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.23,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1111,13 +1201,15 @@
        "p_waves": 0.23,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.22,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1135,13 +1227,15 @@
        "p_waves": 0.22,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.21,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1159,13 +1253,15 @@
        "p_waves": 0.21,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.2,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1183,13 +1279,15 @@
        "p_waves": 0.2,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
        "p_waves": 0.19,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     }
@@ -1495,12 +1593,12 @@
      "best_hour_local": "7 am",
      "spots": {
       "elwha": {
-       "status": "maybe",
+       "status": "flat",
        "size": "flat",
        "note": null
       },
       "crescent": {
-       "status": "maybe",
+       "status": "flat",
        "size": "flat",
        "note": null
       }
@@ -1515,12 +1613,12 @@
      "best_hour_local": "5 pm",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       }
@@ -1535,7 +1633,7 @@
      "best_hour_local": "5 pm",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "maybe",
        "size": "small",
        "note": null
       },
@@ -1580,7 +1678,7 @@
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "maybe",
        "size": "big",
        "note": null
       }
@@ -1615,12 +1713,12 @@
      "best_hour_local": "7 am",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "maybe",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "maybe",
        "size": "small",
        "note": null
       }
@@ -1635,12 +1733,12 @@
      "best_hour_local": "8 am",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       }
@@ -1655,12 +1753,12 @@
      "best_hour_local": "5 pm",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "flat",
        "size": "small",
        "note": null
       }
@@ -1675,12 +1773,12 @@
      "best_hour_local": "7 am",
      "spots": {
       "elwha": {
-       "status": "waves",
+       "status": "maybe",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "waves",
+       "status": "maybe",
        "size": "small",
        "note": null
       }
@@ -1715,18 +1813,234 @@
      "best_hour_local": "9 am",
      "spots": {
       "elwha": {
-       "status": "flat",
+       "status": "maybe",
        "size": "small",
        "note": null
       },
       "crescent": {
-       "status": "flat",
+       "status": "maybe",
        "size": "small",
        "note": null
       }
      }
     }
    ],
+   "days": {
+    "elwha": [
+     {
+      "date": "2026-12-13",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 10,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-14",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-15",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-16",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 9,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-17",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-18",
+      "tier": "maybe",
+      "wave_ft": 5,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-19",
+      "tier": "good",
+      "wave_ft": 5,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-20",
+      "tier": "good",
+      "wave_ft": 4,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-21",
+      "tier": "small",
+      "wave_ft": 5,
+      "period_s": 9,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-22",
+      "tier": "maybe",
+      "wave_ft": 3,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-23",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-24",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-25",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-26",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 7,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-27",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "outlook"
+     }
+    ],
+    "crescent": [
+     {
+      "date": "2026-12-13",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 10,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-14",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-15",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-16",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 9,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-17",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-18",
+      "tier": "small",
+      "wave_ft": 5,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-19",
+      "tier": "good",
+      "wave_ft": 5,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-20",
+      "tier": "maybe",
+      "wave_ft": 4,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-21",
+      "tier": "small",
+      "wave_ft": 5,
+      "period_s": 9,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-22",
+      "tier": "maybe",
+      "wave_ft": 3,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-23",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-24",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-25",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-26",
+      "tier": "flat",
+      "wave_ft": 2,
+      "period_s": 7,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-27",
+      "tier": "maybe",
+      "wave_ft": 2,
+      "period_s": 8,
+      "source": "outlook"
+     }
+    ]
+   },
    "tides": [
     {
      "time_utc": "2026-12-13T19:44Z",
@@ -1767,7 +2081,7 @@
    "now": {
     "wave_m": 1.9,
     "wave_ft": 6.2,
-    "period_s": 7.0,
+    "period_s": 7.428571428571429,
     "direction_deg": 231
    },
    "hours": [
@@ -1776,7 +2090,7 @@
      "wave_m": 1.9,
      "wave_lo_m": 1.9,
      "wave_hi_m": 1.9,
-     "period_s": 7.0,
+     "period_s": 7.4,
      "tide_m": null,
      "wind_kt": null,
      "wind_dir_deg": null,
@@ -1785,13 +2099,15 @@
        "p_waves": 0.0,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.0,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1800,7 +2116,7 @@
      "wave_m": 1.87,
      "wave_lo_m": 1.82,
      "wave_hi_m": 1.98,
-     "period_s": 7.6,
+     "period_s": 7.9,
      "tide_m": null,
      "wind_kt": 7.8,
      "wind_dir_deg": 270.0,
@@ -1809,13 +2125,15 @@
        "p_waves": 0.0,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.22,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "flat"
       }
      }
     },
@@ -1824,7 +2142,7 @@
      "wave_m": 1.84,
      "wave_lo_m": 1.73,
      "wave_hi_m": 2.06,
-     "period_s": 8.3,
+     "period_s": 8.4,
      "tide_m": null,
      "wind_kt": 7.0,
      "wind_dir_deg": 247.5,
@@ -1833,13 +2151,15 @@
        "p_waves": 0.01,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.44,
        "status": "maybe",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       }
      }
     },
@@ -1857,13 +2177,15 @@
        "p_waves": 0.01,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.66,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -1881,13 +2203,15 @@
        "p_waves": 0.09,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.68,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -1905,13 +2229,15 @@
        "p_waves": 0.16,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.71,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -1929,13 +2255,15 @@
        "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.74,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -1953,13 +2281,15 @@
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.73,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -1977,13 +2307,15 @@
        "p_waves": 0.3,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.73,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2001,13 +2333,15 @@
        "p_waves": 0.34,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.72,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2025,13 +2359,15 @@
        "p_waves": 0.37,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.72,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2049,13 +2385,15 @@
        "p_waves": 0.41,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.71,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2073,13 +2411,15 @@
        "p_waves": 0.45,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.71,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2097,13 +2437,15 @@
        "p_waves": 0.4,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.72,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2121,13 +2463,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.74,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2145,13 +2489,15 @@
        "p_waves": 0.3,
        "status": "maybe",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.76,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2169,13 +2515,15 @@
        "p_waves": 0.26,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.77,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2193,13 +2541,15 @@
        "p_waves": 0.21,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.79,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2217,13 +2567,15 @@
        "p_waves": 0.16,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.8,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -2241,13 +2593,15 @@
        "p_waves": 0.16,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.8,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (10 kt): choppy"
+       "note": "strong onshore wind (10 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2265,13 +2619,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.8,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2289,13 +2645,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.81,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2313,13 +2671,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.81,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2337,13 +2697,15 @@
        "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.81,
        "status": "waves",
        "size": "small",
-       "note": "windy (12 kt)"
+       "note": "windy (12 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2361,13 +2723,15 @@
        "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.81,
        "status": "waves",
        "size": "small",
-       "note": "windy (12 kt)"
+       "note": "windy (12 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2385,13 +2749,15 @@
        "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.8,
        "status": "waves",
        "size": "small",
-       "note": "windy (12 kt)"
+       "note": "windy (12 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2409,13 +2775,15 @@
        "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.79,
        "status": "waves",
        "size": "small",
-       "note": "windy (15 kt)"
+       "note": "windy (15 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2433,13 +2801,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.78,
        "status": "waves",
        "size": "small",
-       "note": "windy (15 kt)"
+       "note": "windy (15 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2457,13 +2827,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.77,
        "status": "waves",
        "size": "small",
-       "note": "windy (15 kt)"
+       "note": "windy (15 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2481,13 +2853,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.76,
        "status": "waves",
        "size": "small",
-       "note": "windy (18 kt)"
+       "note": "windy (18 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2505,13 +2879,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.75,
        "status": "waves",
        "size": "small",
-       "note": "windy (18 kt)"
+       "note": "windy (18 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2529,13 +2905,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.74,
        "status": "waves",
        "size": "small",
-       "note": "windy (18 kt)"
+       "note": "windy (18 kt)",
+       "tier": "small"
       }
      }
     },
@@ -2553,13 +2931,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.73,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2577,13 +2957,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.72,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2601,13 +2983,15 @@
        "p_waves": 0.17,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.71,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2625,13 +3009,15 @@
        "p_waves": 0.16,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.7,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2649,13 +3035,15 @@
        "p_waves": 0.16,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.69,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2673,13 +3061,15 @@
        "p_waves": 0.2,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.7,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (21 kt): choppy"
+       "note": "strong onshore wind (21 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2697,13 +3087,15 @@
        "p_waves": 0.24,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.72,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2721,13 +3113,15 @@
        "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": null
+       "note": null,
+       "tier": "flat"
       },
       "sombrio": {
        "p_waves": 0.73,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2745,13 +3139,15 @@
        "p_waves": 0.31,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.75,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2769,13 +3165,15 @@
        "p_waves": 0.35,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.76,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2793,13 +3191,15 @@
        "p_waves": 0.38,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.78,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2817,13 +3217,15 @@
        "p_waves": 0.42,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.79,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2841,13 +3243,15 @@
        "p_waves": 0.46,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.81,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2865,13 +3269,15 @@
        "p_waves": 0.5,
        "status": "maybe",
        "size": "flat",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "maybe"
       },
       "sombrio": {
        "p_waves": 0.83,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2889,13 +3295,15 @@
        "p_waves": 0.53,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       },
       "sombrio": {
        "p_waves": 0.84,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2913,13 +3321,15 @@
        "p_waves": 0.57,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       },
       "sombrio": {
        "p_waves": 0.86,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -2937,13 +3347,15 @@
        "p_waves": 0.61,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       },
       "sombrio": {
        "p_waves": 0.87,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       }
      }
     }
@@ -3470,6 +3882,222 @@
      }
     }
    ],
+   "days": {
+    "jordan": [
+     {
+      "date": "2026-12-13",
+      "tier": "maybe",
+      "wave_ft": 6,
+      "period_s": 9,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-14",
+      "tier": "flat",
+      "wave_ft": 7,
+      "period_s": 9,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-15",
+      "tier": "poor",
+      "wave_ft": 6,
+      "period_s": 11,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-16",
+      "tier": "small",
+      "wave_ft": 8,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-17",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-18",
+      "tier": "good",
+      "wave_ft": 17,
+      "period_s": 16,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-19",
+      "tier": "good",
+      "wave_ft": 15,
+      "period_s": 15,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-20",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-21",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-22",
+      "tier": "flat",
+      "wave_ft": 7,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-23",
+      "tier": "small",
+      "wave_ft": 9,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-24",
+      "tier": "good",
+      "wave_ft": 14,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-25",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-26",
+      "tier": "good",
+      "wave_ft": 13,
+      "period_s": 13,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-27",
+      "tier": "good",
+      "wave_ft": 13,
+      "period_s": 13,
+      "source": "outlook"
+     }
+    ],
+    "sombrio": [
+     {
+      "date": "2026-12-13",
+      "tier": "small",
+      "wave_ft": 6,
+      "period_s": 9,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-14",
+      "tier": "small",
+      "wave_ft": 7,
+      "period_s": 9,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-15",
+      "tier": "poor",
+      "wave_ft": 6,
+      "period_s": 11,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-16",
+      "tier": "good",
+      "wave_ft": 8,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-17",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-18",
+      "tier": "good",
+      "wave_ft": 17,
+      "period_s": 16,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-19",
+      "tier": "good",
+      "wave_ft": 15,
+      "period_s": 15,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-20",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-21",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-22",
+      "tier": "small",
+      "wave_ft": 7,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-23",
+      "tier": "good",
+      "wave_ft": 9,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-24",
+      "tier": "good",
+      "wave_ft": 14,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-25",
+      "tier": "good",
+      "wave_ft": 12,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-26",
+      "tier": "good",
+      "wave_ft": 13,
+      "period_s": 13,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-27",
+      "tier": "good",
+      "wave_ft": 13,
+      "period_s": 13,
+      "source": "outlook"
+     }
+    ]
+   },
    "tides": []
   },
   "46211": {
@@ -3497,7 +4125,8 @@
        "p_waves": 0.0,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "poor"
       }
      }
     },
@@ -3515,7 +4144,8 @@
        "p_waves": 0.29,
        "status": "flat",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "poor"
       }
      }
     },
@@ -3533,7 +4163,8 @@
        "p_waves": 0.58,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3551,7 +4182,8 @@
        "p_waves": 0.87,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3569,7 +4201,8 @@
        "p_waves": 0.9,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3587,7 +4220,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3605,7 +4239,8 @@
        "p_waves": 0.94,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3623,7 +4258,8 @@
        "p_waves": 0.94,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3641,7 +4277,8 @@
        "p_waves": 0.93,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3659,7 +4296,8 @@
        "p_waves": 0.93,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3677,7 +4315,8 @@
        "p_waves": 0.93,
        "status": "waves",
        "size": "small",
-       "note": null
+       "note": null,
+       "tier": "small"
       }
      }
     },
@@ -3695,7 +4334,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (10 kt): choppy"
+       "note": "strong onshore wind (10 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3713,7 +4353,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3731,7 +4372,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "small",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3749,7 +4391,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3767,7 +4410,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (10 kt): choppy"
+       "note": "strong onshore wind (10 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3785,7 +4429,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (10 kt): choppy"
+       "note": "strong onshore wind (10 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3803,7 +4448,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (10 kt): choppy"
+       "note": "strong onshore wind (10 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3821,7 +4467,8 @@
        "p_waves": 0.9,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3839,7 +4486,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (11 kt): choppy"
+       "note": "strong onshore wind (11 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3857,7 +4505,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3875,7 +4524,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3893,7 +4543,8 @@
        "p_waves": 0.91,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (12 kt): choppy"
+       "note": "strong onshore wind (12 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3911,7 +4562,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (14 kt): choppy"
+       "note": "strong onshore wind (14 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3929,7 +4581,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (14 kt): choppy"
+       "note": "strong onshore wind (14 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3947,7 +4600,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (14 kt): choppy"
+       "note": "strong onshore wind (14 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3965,7 +4619,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -3983,7 +4638,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4001,7 +4657,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (16 kt): choppy"
+       "note": "strong onshore wind (16 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4019,7 +4676,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "windy (19 kt)"
+       "note": "windy (19 kt)",
+       "tier": "good"
       }
      }
     },
@@ -4037,7 +4695,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "windy (19 kt)"
+       "note": "windy (19 kt)",
+       "tier": "good"
       }
      }
     },
@@ -4055,7 +4714,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "windy (19 kt)"
+       "note": "windy (19 kt)",
+       "tier": "good"
       }
      }
     },
@@ -4073,7 +4733,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4091,7 +4752,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4109,7 +4771,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4127,7 +4790,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4145,7 +4809,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4163,7 +4828,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (23 kt): choppy"
+       "note": "strong onshore wind (23 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4181,7 +4847,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (20 kt): choppy"
+       "note": "strong onshore wind (20 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4199,7 +4866,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (20 kt): choppy"
+       "note": "strong onshore wind (20 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4217,7 +4885,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (20 kt): choppy"
+       "note": "strong onshore wind (20 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4235,7 +4904,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4253,7 +4923,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4271,7 +4942,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (18 kt): choppy"
+       "note": "strong onshore wind (18 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4289,7 +4961,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4307,7 +4980,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4325,7 +4999,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (17 kt): choppy"
+       "note": "strong onshore wind (17 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4343,7 +5018,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (14 kt): choppy"
+       "note": "strong onshore wind (14 kt): choppy",
+       "tier": "poor"
       }
      }
     },
@@ -4361,7 +5037,8 @@
        "p_waves": 0.92,
        "status": "waves",
        "size": "good size",
-       "note": "strong onshore wind (14 kt): choppy"
+       "note": "strong onshore wind (14 kt): choppy",
+       "tier": "poor"
       }
      }
     }
@@ -4819,6 +5496,115 @@
      }
     }
    ],
+   "days": {
+    "westport": [
+     {
+      "date": "2026-12-13",
+      "tier": "small",
+      "wave_ft": 7,
+      "period_s": 8,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-14",
+      "tier": "good",
+      "wave_ft": 7,
+      "period_s": 11,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-15",
+      "tier": "poor",
+      "wave_ft": 8,
+      "period_s": 12,
+      "source": "buoy model"
+     },
+     {
+      "date": "2026-12-16",
+      "tier": "small",
+      "wave_ft": 10,
+      "period_s": 10,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-17",
+      "tier": "poor",
+      "wave_ft": 13,
+      "period_s": 15,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-18",
+      "tier": "poor",
+      "wave_ft": 18,
+      "period_s": 18,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-19",
+      "tier": "poor",
+      "wave_ft": 16,
+      "period_s": 16,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-20",
+      "tier": "poor",
+      "wave_ft": 15,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-21",
+      "tier": "poor",
+      "wave_ft": 15,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-22",
+      "tier": "good",
+      "wave_ft": 8,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-23",
+      "tier": "good",
+      "wave_ft": 9,
+      "period_s": 11,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-24",
+      "tier": "poor",
+      "wave_ft": 17,
+      "period_s": 15,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-25",
+      "tier": "poor",
+      "wave_ft": 14,
+      "period_s": 14,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-26",
+      "tier": "poor",
+      "wave_ft": 17,
+      "period_s": 12,
+      "source": "outlook"
+     },
+     {
+      "date": "2026-12-27",
+      "tier": "poor",
+      "wave_ft": 15,
+      "period_s": 12,
+      "source": "outlook"
+     }
+    ]
+   },
    "tides": [
     {
      "time_utc": "2026-12-13T22:37Z",

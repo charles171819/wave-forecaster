@@ -65,6 +65,44 @@ def too_big(spot, height_m: float, period_s: float, size: str) -> str:
     return size
 
 
+RANK = {"good": 4, "small": 3, "maybe": 2, "poor": 1, "flat": 0}
+
+
+def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | None = None,
+         spot=None, height_m: float | None = None) -> str:
+    """One label per hour/day for the quick view: good, small, maybe, poor or flat."""
+    if (st == "flat" and spot is not None and spot.chop_is_poor and height_m is not None
+            and height_m >= spot.min_height_m):
+        return "poor"  # open coast: big but short-period = messy wind swell, not flat
+    if st != "waves":
+        return st
+    if size == "too big" or wind.strong_onshore(wind_kt, wind_dir):
+        return "poor"
+    return "small" if size == "small" else "good"
+
+
+def spot_days(buoy: dict, key: str) -> list[dict]:
+    """Best tier per local day: hourly model for the next ~2 days, then the outlook."""
+    days: dict = {}
+    for h in buoy["hours"]:
+        t = pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)
+        if not 7 <= t.hour <= 17:
+            continue
+        d, tr = str(t.date()), h["spots"][key]["tier"]
+        if d not in days or RANK[tr] > RANK[days[d]["tier"]]:
+            days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
+                       "period_s": round(h["period_s"]), "source": "buoy model"}
+    for o in buoy.get("outlook", []):
+        if o["date"] in days:
+            continue
+        sp = o["spots"][key]
+        days[o["date"]] = {"date": o["date"], "tier": tier(sp["status"], sp["size"], spot=SPOTS[key],
+                                                           height_m=o["wave_m"]),
+                           "wave_ft": round(o["wave_m"] * M_TO_FT), "period_s": round(o["period_s"]),
+                           "source": "outlook"}
+    return [days[d] for d in sorted(days)]
+
+
 def status(p: float) -> str:
     return "waves" if p >= WAVES_P else "maybe" if p >= MAYBE_P else "flat"
 
@@ -76,7 +114,11 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
     spots = spots_for(station)
     preds = predict(station, feats_row)
     # Hour 0 = what the buoy reads now; interpolate between model horizons.
-    obs_h, obs_p = float(row["t_wvht"]), float(row.get("t_dominant_period_s", np.nan))
+    obs_h = float(row["t_wvht"])
+    # Dominant period flips between wind-sea and swell peaks reading to reading;
+    # use the median of the last 3 hours so "now" doesn't flicker.
+    recent_p = hourly[station]["dominant_period_s"].loc[:now_hour].dropna().tail(3)
+    obs_p = float(recent_p.median()) if len(recent_p) else float(row.get("t_dominant_period_s", np.nan))
     obs_dir = float(np.rad2deg(np.arctan2(row["t_wave_dir_deg_sin"], row["t_wave_dir_deg_cos"])) % 360)
     zero = {"h": 0, "lo": obs_h, "mid": obs_h, "hi": obs_h, "period": obs_p,
             **{f"p_{s.key}": float(s.has_waves(obs_h, obs_p, obs_dir)) for s in spots}}
@@ -114,6 +156,9 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                                                           wind_kt, wind_dir, tide_m)) if n) or None
                         if p >= MAYBE_P else None,
             }
+        for spot in spots:
+            sp = rec["spots"][spot.key]
+            sp["tier"] = tier(sp["status"], sp["size"], wind_kt, wind_dir, spot, rec["wave_m"])
         hours.append(rec)
 
     daily = daily_outlook(station, spots, om) if om is not None else []
@@ -151,9 +196,14 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
                "period_s": round(float(best["period"]), 1),
                "best_hour_local": best.name.strftime("%-I %p").lower(), "spots": {}}
         for s in spots:
-            likely = bool(s.has_waves(best["mid"], best["period"], 300))
-            possible = bool(s.has_waves(best["hi"], best["period"], 300))
-            st = "waves" if likely else "maybe" if possible else "flat"
+            pcol = f"p_{s.key}"
+            if pcol in g:
+                p = float(g[pcol].max())  # best chance of waves during daylight
+                st = status(p)
+            else:  # fallback: rule on the median / upper estimate
+                likely = bool(s.has_waves(best["mid"], best["period"], 300))
+                possible = bool(s.has_waves(best["hi"], best["period"], 300))
+                st = "waves" if likely else "maybe" if possible else "flat"
             size = size_label(best["mid"], s, best["period"])
             rec["spots"][s.key] = {"status": st,
                                    "size": too_big(s, best["mid"], best["period"],
@@ -192,6 +242,8 @@ def build() -> dict:
             winds = None
         buoys[station] = buoy_forecast(station, hourly, tides_by.get(station), winds,
                                        om_by.get(OUTLOOK_POINTS[station]), range_by.get(station))
+        for spot in spots_for(station):
+            buoys[station].setdefault("days", {})[spot.key] = spot_days(buoys[station], spot.key)
         hl = hilo_by.get(station)
         buoys[station]["tides"] = [] if hl is None else [
             {"time_utc": r.time_utc.strftime("%Y-%m-%dT%H:%MZ"), "height_m": r.height_m, "type": r.type}

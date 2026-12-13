@@ -227,6 +227,12 @@
     "mae_unscaled_raw_model": 1.364,
     "corr_outlook": 0.654,
     "interval_80_coverage": 0.76,
-    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time."
+    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
+    "elwha_base_rate": 0.218,
+    "elwha_mean_prob": 0.243,
+    "elwha_accuracy": 0.814,
+    "crescent_base_rate": 0.219,
+    "crescent_mean_prob": 0.241,
+    "crescent_accuracy": 0.813
   }
 }

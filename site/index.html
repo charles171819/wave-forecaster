@@ -4,69 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strait Surf Forecast</title>
-<meta name="description" content="Machine-learning surf forecast for Strait of Juan de Fuca spots from NOAA buoys.">
+<meta name="description" content="Machine-learning surf forecast for Pacific Northwest spots from NOAA buoys.">
 <style>
   :root {
     --surface-0: #f6f7f9; --surface-1: #ffffff; --line: #e3e5e8;
     --text-primary: #191919; --text-secondary: #666666;
     --series-1: #257de0; --band: #cce3fd; --observed: #191919;
-    --good: #0aac23; --good-small: #8fdc9a; --serious: #f18a59; --warning: #fbb315; --flat: #d5d8dd;
-    --good-ink: #006c10; --warning-ink: #8a5a00;
+    --good: #0aac23; --small: #8fdc9a; --maybe: #fbb315; --poor: #f18a59; --flat: #d5d8dd;
+    --good-ink: #006c10; --maybe-ink: #8a5a00; --poor-ink: #a8461a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --surface-0: #111111; --surface-1: #191919; --line: #2c2c2c;
       --text-primary: #efefef; --text-secondary: #9c9c9c;
       --series-1: #338ced; --band: #1b3a5e; --observed: #efefef;
-      --flat: #383838; --good-small: #2f6e39; --good-ink: #5fd36f; --warning-ink: #fbb315;
+      --small: #2f6e39; --flat: #383838; --good-ink: #5fd36f; --maybe-ink: #fbb315; --poor-ink: #f18a59;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
          background: var(--surface-0); color: var(--text-primary); }
-  main { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 12px 40px; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
-  h2 { font-size: 15px; margin: 0 0 10px; color: var(--text-secondary); font-weight: 600; }
   .sub { color: var(--text-secondary); font-size: 13px; }
-  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px;
-          padding: 14px; margin-top: 14px; }
-  .buoy { display: flex; gap: 22px; flex-wrap: wrap; }
-  .buoy b { font-size: 22px; display: block; }
-  .spot-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .spot-name { font-size: 18px; font-weight: 700; }
-  .kind { color: var(--text-secondary); font-size: 13px; }
-  .size { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-left: 4px; }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 800; margin: 8px 0 2px; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-  .s-waves { color: var(--good-ink); } .s-waves .dot { background: var(--good); }
-  .s-maybe { color: var(--warning-ink); } .s-maybe .dot { background: var(--warning); }
-  .s-flat { color: var(--text-secondary); } .s-flat .dot { background: var(--flat); }
-  .next { font-size: 15px; margin: 2px 0 8px; }
-  .note { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
-  .strip { display: grid; grid-template-columns: repeat(49, 1fr); gap: 2px; margin-top: 10px; }
-  .cell { height: 26px; border-radius: 3px; background: var(--flat); position: relative; cursor: pointer; }
-  .cell.waves { background: var(--good); } .cell.waves.small { background: var(--good-small); }
-  .cell.waves.toobig, .day.waves.toobig i { background: var(--serious); } .cell.maybe { background: var(--warning); }
+  .key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); margin: 10px 0 4px; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .region { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); margin: 18px 4px 6px; }
+
+  details.spot { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
+  details.spot > summary { list-style: none; cursor: pointer; padding: 12px 12px 10px; }
+  details.spot > summary::-webkit-details-marker { display: none; }
+  .row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .name { font-weight: 700; font-size: 16px; }
+  .chev { color: var(--text-secondary); font-size: 13px; transition: transform .15s; display: inline-block; margin-left: 4px; }
+  details[open] .chev { transform: rotate(90deg); }
+  .pill { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .t-good .pill, .pill.t-good { background: var(--good); color: #fff; }
+  .pill.t-small { background: var(--small); color: #0b3d14; }
+  .pill.t-maybe { background: var(--maybe); color: #3d2a00; }
+  .pill.t-poor { background: var(--poor); color: #3d1400; }
+  .pill.t-flat { background: var(--flat); color: var(--text-primary); }
+  .next { font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .d { text-align: center; font-size: 11px; color: var(--text-secondary); }
+  .d i { display: block; height: 8px; border-radius: 4px; margin-top: 3px; background: var(--flat); }
+  .d.t-good i { background: var(--good); } .d.t-small i { background: var(--small); }
+  .d.t-maybe i { background: var(--maybe); } .d.t-poor i { background: var(--poor); }
+  .d b { display: block; color: var(--text-primary); font-size: 12px; font-weight: 600; }
+
+  .more { padding: 0 12px 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-secondary); font-weight: 600; }
+  .buoy { display: flex; gap: 20px; flex-wrap: wrap; }
+  .buoy b { font-size: 18px; display: block; }
+  .strip { display: grid; grid-template-columns: repeat(49, 1fr); gap: 2px; }
+  .cell { height: 24px; border-radius: 3px; background: var(--flat); cursor: pointer; }
+  .cell.t-good { background: var(--good); } .cell.t-small { background: var(--small); }
+  .cell.t-maybe { background: var(--maybe); } .cell.t-poor { background: var(--poor); }
   .cell.now { outline: 2px solid var(--text-primary); outline-offset: 1px; }
-  .ticks { display: grid; grid-template-columns: repeat(49, 1fr); font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
-  .ticks span { white-space: nowrap; overflow: visible; }
-  .outlook { display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
-  .day { flex: 0 0 auto; min-width: 46px; text-align: center; border-radius: 8px; padding: 5px 2px;
+  .ticks { display: grid; grid-template-columns: repeat(49, 1fr); font-size: 10px; color: var(--text-secondary); margin-top: 3px; }
+  .ticks span { white-space: nowrap; }
+  .detail { font-size: 13px; min-height: 20px; margin-top: 6px; }
+  .note { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  .outlook { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+  .day { flex: 0 0 auto; min-width: 44px; text-align: center; border-radius: 8px; padding: 5px 2px;
          background: var(--surface-0); border: 1px solid var(--line); font-size: 11px; color: var(--text-secondary); }
   .day b { display: block; font-size: 13px; color: var(--text-primary); }
   .day i { display: block; height: 6px; border-radius: 3px; margin: 4px 6px 0; background: var(--flat); }
-  .day.waves i { background: var(--good); } .day.waves.small i { background: var(--good-small); }
-  .day.maybe i { background: var(--warning); }
-  h3 { font-size: 13px; margin: 14px 0 0; color: var(--text-secondary); font-weight: 600; }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-top: 8px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-  .detail { font-size: 13px; min-height: 20px; margin-top: 6px; }
+  .day.t-good i { background: var(--good); } .day.t-small i { background: var(--small); }
+  .day.t-maybe i { background: var(--maybe); } .day.t-poor i { background: var(--poor); }
   svg { width: 100%; height: auto; display: block; overflow: visible; }
   .axis text { fill: var(--text-secondary); font-size: 11px; }
   .grid line { stroke: var(--line); }
   .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--line);
          border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
   .chart-wrap { position: relative; }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   td { padding: 4px 0; border-bottom: 1px solid var(--line); }
   td:last-child { text-align: right; color: var(--text-secondary); }
@@ -76,11 +89,16 @@
 </head>
 <body>
 <main>
-  <h1>Strait Surf Forecast</h1>
+  <h1>Surf Forecast</h1>
   <div class="sub" id="updated">Loading…</div>
-
+  <div class="key">
+    <span><i style="background:var(--good)"></i>Good</span>
+    <span><i style="background:var(--small)"></i>Small</span>
+    <span><i style="background:var(--maybe)"></i>Maybe</span>
+    <span><i style="background:var(--poor)"></i>Poor (too big / windy)</span>
+    <span><i style="background:var(--flat)"></i>Flat</span>
+  </div>
   <div id="content"></div>
-
   <footer id="footer"></footer>
 </main>
 <script>
@@ -89,90 +107,84 @@ const FT = 3.28084;
 const fmt = (iso, opts) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, ...opts });
 const hourLabel = iso => fmt(iso, { hour: "numeric" }).replace(" ", "").toLowerCase();
 const dayLabel = iso => fmt(iso, { weekday: "short" });
-const LABEL = { waves: "Waves", maybe: "Maybe", flat: "Flat" };
+const TIER = { good: "Good", small: "Small", maybe: "Maybe", poor: "Poor", flat: "Flat" };
+const RANK = { good: 4, small: 3, maybe: 2, poor: 1, flat: 0 };
+const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", "46211": "Washington coast" };
 const compass = d => ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d / 22.5) % 16];
+const localDate = s => new Date(s + "T12:00:00");
 
-function windows(hours, key) {
-  // Contiguous runs of "waves" hours, in local time.
-  const runs = []; let cur = null;
-  hours.forEach(h => {
-    if (h.spots[key].status === "waves") { if (!cur) cur = { start: h.time_utc }; cur.end = h.time_utc; }
-    else if (cur) { runs.push(cur); cur = null; }
-  });
-  if (cur) runs.push(cur);
-  return runs;
+function nextText(buoy, key) {
+  // Find the next run of good/small hours in the 48 h model.
+  const hrs = buoy.hours, ok = h => ["good", "small"].includes(h.spots[key].tier);
+  const i = hrs.findIndex(ok);
+  if (i === 0) {
+    let j = i; while (j + 1 < hrs.length && ok(hrs[j + 1])) j++;
+    return `Surfable now until ${dayLabel(hrs[j].time_utc)} ${hourLabel(hrs[j].time_utc)}`;
+  }
+  if (i > 0) return `Next waves: ${dayLabel(hrs[i].time_utc)} ${hourLabel(hrs[i].time_utc)}`;
+  const d = (buoy.days ? buoy.days[key] : []).find(x => ["good", "small"].includes(x.tier));
+  return d ? `Next waves: ${localDate(d.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} (outlook)` : "No waves in sight";
 }
 
-function spotCard(data, key) {
-  const s = data.spots[key], hours = data.buoys[s.station].hours, now = hours[0].spots[key];
-  const runs = windows(hours, key);
-  let next;
-  if (runs.length) {
-    const r = runs[0];
-    const same = dayLabel(r.start) === dayLabel(r.end);
-    next = (now.status === "waves" ? "Waves now" : "Next waves: " + dayLabel(r.start) + " " + hourLabel(r.start)) +
-           " until " + (same && now.status !== "waves" ? "" : dayLabel(r.end) + " ") + hourLabel(r.end);
-  } else {
-    const best = hours.reduce((a, b) => b.spots[key].p_waves > a.spots[key].p_waves ? b : a);
-    next = best.spots[key].p_waves >= 0.3
-      ? `No sure waves in the next 48 h. Best chance ${dayLabel(best.time_utc)} ${hourLabel(best.time_utc)} (${Math.round(best.spots[key].p_waves * 100)}%)`
-      : "No waves expected in the next 48 h";
-  }
-  // One line per kind of note, with when it first shows up.
+function quick(data, key) {
+  const s = data.spots[key], b = data.buoys[s.station];
+  // "Now" = the forecast hour closest to the current time (buoys can report late).
+  const t = Date.now(), cur = b.hours.reduce((a, h) => Math.abs(new Date(h.time_utc) - t) < Math.abs(new Date(a.time_utc) - t) ? h : a);
+  const now = cur.spots[key].tier;
+  const days = (b.days[key] || []).slice(0, 7);
+  const week = days.map(d => {
+    const dt = localDate(d.date);
+    return `<div class="d t-${d.tier}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i></div>`;
+  }).join("");
+  return `<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
+    <div class="next">${nextText(b, key)}</div><div class="week">${week}</div>`;
+}
+
+function deep(data, key) {
+  const s = data.spots[key], b = data.buoys[s.station], hours = b.hours, n = b.now;
   const seen = new Map();
-  hours.forEach(h => (h.spots[key].note || "").split("; ").filter(Boolean).forEach(n => {
-    const kind = n.replace(/\s*\(~?[\d.]+ (kt|kJ|ft)\)/g, "");
-    if (!seen.has(kind)) seen.set(kind, `${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${n}`);
+  hours.forEach(h => (h.spots[key].note || "").split("; ").filter(Boolean).forEach(x => {
+    const kind = x.replace(/\s*\(~?[\d.]+ (kt|kJ|ft)\)/g, "");
+    if (!seen.has(kind)) seen.set(kind, `${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${x}`);
   }));
-  const notes = [...seen.values()];
-  const cells = hours.map((h, i) => `<div class="cell ${h.spots[key].status}${h.spots[key].size === "small" ? " small" : ""}${h.spots[key].size === "too big" ? " toobig" : ""}${i === 0 ? " now" : ""}" data-i="${i}" title="${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${LABEL[h.spots[key].status]}${h.spots[key].status === "waves" ? ", " + h.spots[key].size : ""}"></div>`).join("");
-  const ticks = hours.map((h, i) => {
+  const cells = hours.map((h, i) => `<div class="cell t-${h.spots[key].tier}${i === 0 ? " now" : ""}" data-i="${i}"></div>`).join("");
+  const ticks = hours.map(h => {
     const hr = Number(fmt(h.time_utc, { hour: "numeric", hour12: false }));
     return `<span>${hr === 0 ? dayLabel(h.time_utc) : (hr % 6 === 0 ? hourLabel(h.time_utc) : "")}</span>`;
   }).join("");
-  return `<div class="card" data-spot="${key}">
-    <div class="spot-head"><span class="spot-name">${s.name}</span><span class="kind">${s.kind} break</span></div>
-    <div class="status s-${now.status}"><span class="dot"></span>${LABEL[now.status]}${now.status !== "flat" && now.size !== "flat" ? `<span class="size">${now.size}</span>` : ""}</div>
-    <div class="next">${next}</div>
-    <div class="strip">${cells}</div>
-    <div class="ticks">${ticks}</div>
-    <div class="legend"><span><i style="background:var(--good)"></i>Waves</span><span><i style="background:var(--good-small)"></i>Waves, small</span>${s.station === "46211" ? `<span><i style="background:var(--serious)"></i>Too big</span>` : ""}<span><i style="background:var(--warning)"></i>Maybe</span><span><i style="background:var(--flat)"></i>Flat</span><span>Tap an hour for details</span></div>
+  const later = (b.days[key] || []).filter(d => d.source === "outlook").map(d => {
+    const dt = localDate(d.date);
+    return `<div class="day t-${d.tier}">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b>${d.wave_ft} ft<br>${d.period_s} s<i></i></div>`;
+  }).join("");
+  const tides = (b.tides || []).map(t => `<tr><td>${t.type === "high" ? "High" : "Low"} · ${dayLabel(t.time_utc)} ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" })}</td><td>${(t.height_m * FT).toFixed(1)} ft</td></tr>`).join("");
+  return `<div class="more">
+    <h3>Buoy ${b.station} at ${fmt(b.observed_utc, { weekday: "short", hour: "numeric", minute: "2-digit" })}</h3>
+    <div class="buoy"><div><b>${n.wave_ft} ft</b><span class="sub">waves</span></div><div><b>${n.period_s ?? "–"} s</b><span class="sub">period</span></div><div><b>${n.direction_deg}° ${compass(n.direction_deg)}</b><span class="sub">from</span></div></div>
+    <h3>Next 48 hours (tap an hour)</h3>
+    <div class="strip" data-spot="${key}">${cells}</div><div class="ticks">${ticks}</div>
     <div class="detail" id="detail-${key}"></div>
-    ${outlookRow(data, key)}
-    ${notes.map(n => `<div class="note">⚠️ ${n}</div>`).join("")}
+    ${[...seen.values()].map(x => `<div class="note">⚠️ ${x}</div>`).join("")}
+    ${later ? `<h3>Days 3–15 (ECMWF wave model, less certain)</h3><div class="outlook">${later}</div>` : ""}
+    <h3>Wave height at the buoy (ft)</h3>
+    <div class="chart-wrap"><svg id="chart-${key}" role="img" aria-label="Observed and forecast wave height"></svg><div class="tip" id="tip-${key}"></div></div>
+    <div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% range</span><span>Dashed: thresholds</span></div>
+    ${tides ? `<h3>Tides</h3><table>${tides}</table>` : ""}
     <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.</div>
   </div>`;
 }
 
-function outlookRow(data, key) {
-  const b = data.buoys[data.spots[key].station];
-  if (!b.outlook || !b.outlook.length) return "";
-  // Days 0-1 come from the buoy model above; the outlook covers the days after.
-  const cutoff = new Date(b.hours[b.hours.length - 1].time_utc);
-  const days = b.outlook.filter(d => new Date(d.date + "T12:00:00") > cutoff);
-  if (!days.length) return "";
-  const chips = days.map(d => {
-    const sp = d.spots[key], dt = new Date(d.date + "T12:00:00");
-    const lab = dt.toLocaleDateString("en-US", { weekday: "short" });
-    const num = dt.getDate();
-    return `<div class="day ${sp.status}${sp.size === "small" ? " small" : ""}${sp.size === "too big" ? " toobig" : ""}" title="${lab} ${num}: ${LABEL[sp.status]}${sp.status !== "flat" ? ", " + sp.size : ""} · best ~${d.best_hour_local}${sp.note ? " · " + sp.note : ""}">` +
-      `${lab}<b>${num}</b>${(d.wave_m * FT).toFixed(0)} ft<br>${d.period_s.toFixed(0)} s<i></i></div>`;
-  }).join("");
-  return `<h3>Outlook, days 3–15 (ECMWF wave model, less certain)</h3><div class="outlook">${chips}</div>`;
-}
-
 function showDetail(data, key, i) {
   const h = data.buoys[data.spots[key].station].hours[i], sp = h.spots[key];
-  const tide = (h.tide_m == null ? "" : ` · tide ${(h.tide_m * FT).toFixed(1)} ft`) +
+  const extra = (h.tide_m == null ? "" : ` · tide ${(h.tide_m * FT).toFixed(1)} ft`) +
     (h.wind_kt == null ? "" : ` · wind ${Math.round(h.wind_kt)} kt${h.wind_dir_deg == null ? "" : " " + compass(h.wind_dir_deg)}`);
   document.getElementById("detail-" + key).innerHTML =
-    `<b>${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}:</b> ${LABEL[sp.status]}${sp.status === "flat" ? "" : ", " + sp.size} (${Math.round(sp.p_waves * 100)}% chance of waves) · ` +
-    `${(h.wave_m * FT).toFixed(1)} ft (${(h.wave_lo_m * FT).toFixed(1)}–${(h.wave_hi_m * FT).toFixed(1)}) @ ${h.period_s.toFixed(0)} s${tide}` +
+    `<b>${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${TIER[sp.tier]}</b> (${Math.round(sp.p_waves * 100)}% chance of waves) · ` +
+    `${(h.wave_m * FT).toFixed(1)} ft (${(h.wave_lo_m * FT).toFixed(1)}–${(h.wave_hi_m * FT).toFixed(1)}) @ ${h.period_s.toFixed(0)} s${extra}` +
     (sp.note ? `<br>${sp.note}` : "");
 }
 
-function chart(buoy) {
-  const svg = document.getElementById("chart-" + buoy.station), tip = document.getElementById("tip-" + buoy.station);
+function chart(buoy, key) {
+  const svg = document.getElementById("chart-" + key), tip = document.getElementById("tip-" + key);
   // Draw in real pixels so text stays readable on a phone.
   const W = Math.max(300, Math.round(svg.parentElement.getBoundingClientRect().width)), H = 230;
   const m = { l: 28, r: 8, t: 12, b: 24 };
@@ -227,41 +239,37 @@ function chart(buoy) {
   hit.addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); });
 }
 
+
 fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   document.getElementById("updated").textContent =
-    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · refreshes hourly";
+    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot for details";
+  const order = data.order || Object.keys(data.buoys);
   let html = "";
-  const buoys = (data.order || Object.keys(data.buoys)).map(k => data.buoys[k]);
-  buoys.forEach(b => {
-    const n = b.now;
-    html += `<div class="card"><h2>Buoy ${b.station} (${b.name.replace(/ \(.*\)/, "")}) at ${fmt(b.observed_utc, { hour: "numeric", minute: "2-digit" })}</h2><div class="buoy">` +
-      `<div><b>${n.wave_ft} ft</b><span class="sub">wave height</span></div>` +
-      `<div><b>${n.period_s ?? "–"} s</b><span class="sub">period</span></div>` +
-      `<div><b>${n.direction_deg}° ${compass(n.direction_deg)}</b><span class="sub">swell from</span></div></div></div>`;
-    html += Object.keys(data.spots).filter(k => data.spots[k].station === b.station).map(k => spotCard(data, k)).join("");
-    html += `<div class="card"><h2>Wave height at buoy ${b.station} (ft)</h2>` +
-      `<div class="chart-wrap"><svg id="chart-${b.station}" role="img" aria-label="Observed and forecast wave height at buoy ${b.station}"></svg><div class="tip" id="tip-${b.station}"></div></div>` +
-      `<div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% likely range</span><span>Dashed: spot thresholds</span></div></div>`;
-    if (b.tides && b.tides.length) {
-      const place = b.station === "46211" ? "Westport" : "Port Angeles";
-      html += `<div class="card"><h2>Tides, ${place}</h2><table>` + b.tides.map(t =>
-        `<tr><td>${t.type === "high" ? "High" : "Low"} · ${dayLabel(t.time_utc)} ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" })}</td><td>${(t.height_m * FT).toFixed(1)} ft</td></tr>`).join("") + `</table></div>`;
-    }
+  order.forEach(st => {
+    const keys = Object.keys(data.spots).filter(k => data.spots[k].station === st);
+    if (!keys.length) return;
+    html += `<div class="region">${REGION[st] || st}</div>`;
+    keys.forEach(k => { html += `<details class="spot" data-key="${k}"><summary>${quick(data, k)}</summary></details>`; });
   });
   document.getElementById("content").innerHTML = html;
-  document.querySelectorAll("[data-spot]").forEach(card => {
-    const key = card.dataset.spot;
-    showDetail(data, key, 0);
-    card.querySelectorAll(".cell").forEach(c => c.addEventListener("click", () => showDetail(data, key, +c.dataset.i)));
+  document.querySelectorAll("details.spot").forEach(el => {
+    el.addEventListener("toggle", () => {
+      const key = el.dataset.key;
+      if (!el.open || el.querySelector(".more")) return;
+      el.insertAdjacentHTML("beforeend", deep(data, key));
+      showDetail(data, key, 0);
+      el.querySelectorAll(".cell").forEach(c => c.addEventListener("click", () => showDetail(data, key, +c.dataset.i)));
+      chart(data.buoys[data.spots[key].station], key);
+    });
   });
-  const drawAll = () => buoys.forEach(chart);
-  drawAll();
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
-  const m24 = data.buoys["46267"].metrics_24h;
+  // Link straight to a spot, e.g. ...#crescent
+  const target = document.querySelector(`details.spot[data-key="${location.hash.slice(1)}"]`);
+  if (target) { target.open = true; target.scrollIntoView(); }
+  const m = data.buoys["46267"].metrics_24h;
   document.getElementById("footer").innerHTML =
-    `Forecast by XGBoost models trained on years of NOAA buoy data. At Crescent, 24 h ahead it calls "waves or flat" right ` +
-    `${Math.round(m24.crescent_accuracy * 100)}% of the time; wave height error is ${m24.mae_improvement_vs_persistence_pct}% lower than ` +
-    `assuming the waves stay the same. <a href="https://github.com/charles171819/wave-forecaster">How it works</a>`;
+    `Built from NOAA buoys, NOAA tides, NWS wind and the ECMWF wave model, with machine-learning models trained on years of buoy data. ` +
+    `24 h ahead, wave-height error is ${m.mae_improvement_vs_persistence_pct}% lower than assuming the waves stay the same. ` +
+    `<a href="https://github.com/charles171819/wave-forecaster">How it works</a>`;
 }).catch(e => { document.getElementById("updated").textContent = "Couldn't load the forecast: " + e; });
 </script>
 </body>

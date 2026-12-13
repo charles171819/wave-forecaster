@@ -51,3 +51,8 @@ def wind_note(speed_kt: float | None, dir_deg: float | None) -> str | None:
 def strong_east(speed_kt: float | None, dir_deg: float | None) -> bool:
     return (speed_kt is not None and not pd.isna(speed_kt) and speed_kt >= STRONG_KT
             and dir_deg is not None and not pd.isna(dir_deg) and 45 <= dir_deg <= 135)
+
+
+def strong_onshore(speed_kt: float | None, dir_deg: float | None) -> bool:
+    return (speed_kt is not None and not pd.isna(speed_kt) and speed_kt >= STRONG_KT
+            and dir_deg is not None and not pd.isna(dir_deg) and 200 <= dir_deg <= 340)

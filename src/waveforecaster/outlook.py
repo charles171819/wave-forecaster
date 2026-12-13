@@ -80,11 +80,18 @@ def features(om: pd.DataFrame) -> pd.DataFrame:
     return f
 
 
+def _direction(h: pd.DataFrame) -> pd.Series:
+    return np.rad2deg(np.arctan2(h["wave_dir_deg_sin"], h["wave_dir_deg_cos"])) % 360
+
+
 def train(station: str, buoy_hourly: pd.DataFrame, models_dir, om: pd.DataFrame | None = None) -> dict:
-    """Fit the ECMWF -> buoy mapping; returns test metrics."""
+    """Fit the ECMWF -> buoy mapping and per-spot "waves?" classifiers; returns test metrics."""
+    from .spots import spots_for
+
     om = hindcast() if om is None else om
     X = features(om)
-    data = X.join(buoy_hourly[["wave_height_m", "dominant_period_s"]], how="inner")
+    data = X.join(buoy_hourly[["wave_height_m", "dominant_period_s"]].assign(
+        wave_dir=_direction(buoy_hourly)), how="inner")
     data = data.dropna(subset=["wave_height_m", "wave_height"])
     tr, te = data[data.index < TEST_START], data[data.index >= TEST_START]
     cols = list(X.columns)
@@ -114,7 +121,23 @@ def train(station: str, buoy_hourly: pd.DataFrame, models_dir, om: pd.DataFrame 
         "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own "
                 "error, which grows with lead time.",
     }
+    # Per-spot classifiers: P(spot has waves) straight from the ECMWF numbers. Thresholding
+    # the median height instead over-calls waves where the mapping regresses to the mean.
     models_dir.mkdir(parents=True, exist_ok=True)
+    cdata = data.dropna(subset=["dominant_period_s", "wave_dir"])
+    ctr, cte = cdata[cdata.index < TEST_START], cdata[cdata.index >= TEST_START]
+    for spot in spots_for(station):
+        def label(d):
+            return spot.has_waves(d["wave_height_m"], d["dominant_period_s"], d["wave_dir"]).astype(int)
+        clf = xgb.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=4,
+                                subsample=0.8, colsample_bytree=0.8, n_jobs=-1)
+        clf.fit(ctr[cols], label(ctr))
+        prob = clf.predict_proba(cte[cols])[:, 1]
+        yte = label(cte)
+        metrics[f"{spot.key}_base_rate"] = round(float(yte.mean()), 3)
+        metrics[f"{spot.key}_mean_prob"] = round(float(prob.mean()), 3)
+        metrics[f"{spot.key}_accuracy"] = round(float(((prob > 0.5) == yte).mean()), 3)
+        clf.save_model(models_dir / f"outlook_waves_{spot.key}.json")
     hmodel.save_model(models_dir / "outlook_wvht.json")
     pmodel.save_model(models_dir / "outlook_period.json")
     (models_dir / "outlook_features.json").write_text(json.dumps(cols))
@@ -128,5 +151,14 @@ def predict(station: str, models_dir, om: pd.DataFrame) -> pd.DataFrame:
     h.load_model(models_dir / "outlook_wvht.json")
     p.load_model(models_dir / "outlook_period.json")
     q = np.sort(np.clip(h.predict(X), 0, None), axis=1)
-    return pd.DataFrame({"lo": q[:, 0], "mid": q[:, 1], "hi": q[:, 2],
-                         "period": p.predict(X)}, index=X.index)
+    out = pd.DataFrame({"lo": q[:, 0], "mid": q[:, 1], "hi": q[:, 2],
+                        "period": p.predict(X)}, index=X.index)
+    from .spots import spots_for
+
+    for spot in spots_for(station):
+        path = models_dir / f"outlook_waves_{spot.key}.json"
+        if path.exists():
+            clf = xgb.XGBClassifier()
+            clf.load_model(path)
+            out[f"p_{spot.key}"] = clf.predict_proba(X)[:, 1]
+    return out

@@ -186,12 +186,15 @@
   },
   "outlook": {
     "n_train": 14666,
-    "n_test": 8312,
+    "n_test": 8321,
     "mae_outlook": 0.148,
     "mae_scaled_raw_model": 0.155,
     "mae_unscaled_raw_model": 0.186,
     "corr_outlook": 0.979,
     "interval_80_coverage": 0.826,
-    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time."
+    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
+    "westport_base_rate": 0.83,
+    "westport_mean_prob": 0.82,
+    "westport_accuracy": 0.885
   }
 }

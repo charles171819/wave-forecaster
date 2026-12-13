@@ -36,6 +36,7 @@ class Spot:
     max_energy_kj: float | None = None          # above this it's too much for the spot
     big_tide_swing_m: float | None = None       # daily tide range that makes it bad
     offshore_dir_range: tuple[float, float] | None = None  # wind FROM these degrees is offshore
+    chop_is_poor: bool = False      # open coast: short-period swell still breaks, just messy
     notes: list[str] = field(default_factory=list)
 
     def has_waves(self, height, period, direction=None) -> np.ndarray:
@@ -103,6 +104,7 @@ SPOTS: dict[str, Spot] = {
         max_energy_kj=500,
         big_tide_swing_m=3.0,
         offshore_dir_range=(45, 135),
+        chop_is_poor=True,
         notes=["Open coast. Offshore (east) wind with long-period swell is amazing, especially "
                "at high tide, at any size that isn't huge. Over ~500 kJ of energy is too much; "
                "big tide swings make it bad."],
