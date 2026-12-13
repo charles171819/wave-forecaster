@@ -176,7 +176,7 @@ function deep(data, key) {
 function showDetail(data, key, i) {
   const h = data.buoys[data.spots[key].station].hours[i], sp = h.spots[key];
   const extra = (h.tide_m == null ? "" : ` · tide ${(h.tide_m * FT).toFixed(1)} ft`) +
-    (h.wind_kt == null ? "" : ` · wind ${Math.round(h.wind_kt)} kt${h.wind_dir_deg == null ? "" : " " + compass(h.wind_dir_deg)}`);
+    (h.wind_kt == null ? "" : ` · wind ${Math.round(h.wind_kt)} kt${h.gust_kt ? ` (gusts ${Math.round(h.gust_kt)})` : ""}${h.wind_dir_deg == null ? "" : " " + compass(h.wind_dir_deg)}`);
   document.getElementById("detail-" + key).innerHTML =
     `<b>${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${TIER[sp.tier]}</b> (${Math.round(sp.p_waves * 100)}% chance of waves) · ` +
     `${(h.wave_m * FT).toFixed(1)} ft (${(h.wave_lo_m * FT).toFixed(1)}–${(h.wave_hi_m * FT).toFixed(1)}) @ ${h.period_s.toFixed(0)} s${extra}` +

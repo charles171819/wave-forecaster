@@ -71,3 +71,15 @@ def test_wind_note():
     assert wind_note(5, 90) is None
     assert "east" in wind_note(12, 90)
     assert "chop" in wind_note(15, 280)
+
+
+def test_gusty_onshore_and_leftover_chop():
+    import pandas as pd
+
+    from waveforecaster.wind import leftover_chop, strong_onshore
+
+    assert strong_onshore(9, 280, gust_kt=13) and not strong_onshore(9, 280, gust_kt=10)
+    t = pd.Timestamp("2026-12-13T20:00Z")
+    winds = pd.DataFrame({"wind_kt": [16, 6], "gust_kt": [22, 8], "wind_dir_deg": [290, 290]},
+                         index=[t - pd.Timedelta(hours=3), t])
+    assert leftover_chop(winds, t)

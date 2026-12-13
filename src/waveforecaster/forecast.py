@@ -69,14 +69,18 @@ RANK = {"good": 4, "small": 3, "maybe": 2, "poor": 1, "flat": 0}
 
 
 def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | None = None,
-         spot=None, height_m: float | None = None) -> str:
+         spot=None, height_m: float | None = None, gust_kt: float | None = None,
+         leftover_chop: bool = False) -> str:
     """One label per hour/day for the quick view: good, small, maybe, poor or flat."""
     if (st == "flat" and spot is not None and spot.chop_is_poor and height_m is not None
             and height_m >= spot.min_height_m):
         return "poor"  # open coast: big but short-period = messy wind swell, not flat
+    windy = leftover_chop or wind.strong_onshore(wind_kt, wind_dir, gust_kt)
+    if st == "maybe" and windy:
+        return "poor"
     if st != "waves":
         return st
-    if size == "too big" or wind.strong_onshore(wind_kt, wind_dir):
+    if size == "too big" or leftover_chop or wind.strong_onshore(wind_kt, wind_dir, gust_kt):
         return "poor"
     return "small" if size == "small" else "good"
 
@@ -132,11 +136,14 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         w = winds.loc[t] if winds is not None and t in winds.index else None
         wind_kt = None if w is None else float(w["wind_kt"])
         wind_dir = None if w is None or pd.isna(w["wind_dir_deg"]) else float(w["wind_dir_deg"])
+        gust_kt = None if w is None or pd.isna(w["gust_kt"]) else float(w["gust_kt"])
+        leftover = wind.leftover_chop(winds, t) and not wind.strong_onshore(wind_kt, wind_dir, gust_kt)
         t_range = (tide_range or {}).get(t.tz_convert(LOCAL_TZ).date())
         rec = {"time_utc": t.strftime("%Y-%m-%dT%H:%MZ"),
                "wave_m": round(g["mid"], 2), "wave_lo_m": round(g["lo"], 2),
                "wave_hi_m": round(g["hi"], 2), "period_s": round(g["period"], 1),
-               "tide_m": tide_m, "wind_kt": wind_kt, "wind_dir_deg": wind_dir, "spots": {}}
+               "tide_m": tide_m, "wind_kt": wind_kt, "gust_kt": gust_kt, "wind_dir_deg": wind_dir,
+               "spots": {}}
         for spot in spots:
             p = float(np.clip(g[f"p_{spot.key}"], 0, 1))
             st = status(p)
@@ -151,14 +158,16 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                                     size_label(g["mid"], spot, g["period"]))),
                 "note": "; ".join(n for n in (tide_note(spot, g["mid"], tide_m),
                                               period_note(g["period"]),
-                                              wind.wind_note(wind_kt, wind_dir),
+                                              wind.wind_note(wind_kt, wind_dir, gust_kt),
+                                              "still choppy from earlier onshore wind" if leftover else None,
                                               *spot_notes(spot, g["mid"], g["period"], t_range,
                                                           wind_kt, wind_dir, tide_m)) if n) or None
                         if p >= MAYBE_P else None,
             }
         for spot in spots:
             sp = rec["spots"][spot.key]
-            sp["tier"] = tier(sp["status"], sp["size"], wind_kt, wind_dir, spot, rec["wave_m"])
+            sp["tier"] = tier(sp["status"], sp["size"], wind_kt, wind_dir, spot, rec["wave_m"],
+                              gust_kt, leftover)
         hours.append(rec)
 
     daily = daily_outlook(station, spots, om) if om is not None else []
