@@ -47,7 +47,7 @@ Same test period (2025–2026), same buoy, with vs without the ECMWF inputs
 | 48 h | 0.65 m | **0.40 m** (−39%) | 0.59 m | 0.24 m | **0.19 m** (−23%) |
 
 The open-ocean buoys gain even more from it: at 24 h the
-model beats persistence by 56% at Neah Bay, 72% at Westport and 23–42% at the
+model beats persistence by 65% at Neah Bay, 72% at Westport and 40–45% at the
 San Diego buoys (`reports/metrics_<buoy>.json`).
 
 Training uses ERA5 (ECMWF's wave reanalysis, 2015–now), because ECMWF forecasts
