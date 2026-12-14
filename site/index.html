@@ -34,6 +34,7 @@
   details.spot { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
   details.spot > summary { list-style: none; cursor: pointer; padding: 12px 12px 10px; }
   details.spot > summary::-webkit-details-marker { display: none; }
+  .photo { display: block; width: calc(100% + 24px); height: 120px; margin: -12px -12px 10px; object-fit: cover; }
   .row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .name { font-weight: 700; font-size: 16px; }
   .chev { color: var(--text-secondary); font-size: 13px; transition: transform .15s; display: inline-block; margin-left: 4px; }
@@ -126,6 +127,9 @@ function nextText(buoy, key) {
   return d ? `Next waves: ${localDate(d.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} (outlook)` : "No waves in sight";
 }
 
+// Spot photos (Charlie's own). Add a spot here when there's a photo in img/.
+const PHOTOS = { elwha: "img/elwha.jpg" };
+
 function quick(data, key) {
   const s = data.spots[key], b = data.buoys[s.station];
   // "Now" = the forecast hour closest to the current time (buoys can report late).
@@ -136,7 +140,8 @@ function quick(data, key) {
     const dt = localDate(d.date);
     return `<div class="d t-${d.tier}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i></div>`;
   }).join("");
-  return `<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
+  const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
+  return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
     <div class="next">${nextText(b, key)}</div><div class="week">${week}</div>`;
 }
 
