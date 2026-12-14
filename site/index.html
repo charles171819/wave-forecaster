@@ -109,7 +109,7 @@ const hourLabel = iso => fmt(iso, { hour: "numeric" }).replace(" ", "").toLowerC
 const dayLabel = iso => fmt(iso, { weekday: "short" });
 const TIER = { good: "Good", small: "Small", maybe: "Maybe", poor: "Poor", flat: "Flat" };
 const RANK = { good: 4, small: 3, maybe: 2, poor: 1, flat: 0 };
-const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", "46211": "Washington coast" };
+const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", "46211": "Washington coast", "46224": "San Diego", "46258": "San Diego", "46254": "San Diego" };
 const compass = d => ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d / 22.5) % 16];
 const localDate = s => new Date(s + "T12:00:00");
 
@@ -244,11 +244,13 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   document.getElementById("updated").textContent =
     "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot for details";
   const order = data.order || Object.keys(data.buoys);
-  let html = "";
+  let html = "", lastRegion = null;
   order.forEach(st => {
     const keys = Object.keys(data.spots).filter(k => data.spots[k].station === st);
     if (!keys.length) return;
-    html += `<div class="region">${REGION[st] || st}</div>`;
+    const region = REGION[st] || st;
+    if (region !== lastRegion) html += `<div class="region">${region}</div>`;
+    lastRegion = region;
     keys.forEach(k => { html += `<details class="spot" data-key="${k}"><summary>${quick(data, k)}</summary></details>`; });
   });
   document.getElementById("content").innerHTML = html;

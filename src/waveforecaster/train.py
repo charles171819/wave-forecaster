@@ -64,7 +64,7 @@ def climatology(train: pd.DataFrame, target: str, index: pd.DatetimeIndex) -> np
     return table.reindex(keys).to_numpy()
 
 
-BIG_M = {"46267": 1.0, "46087": 2.4, "46211": 3.0}  # "big day" threshold per buoy
+BIG_M = {"46267": 1.0, "46087": 2.4, "46211": 3.0, "46224": 1.5, "46258": 1.5, "46254": 1.2}  # "big day" threshold per buoy
 
 
 def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_STATION) -> dict:

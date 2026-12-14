@@ -15,6 +15,9 @@ GRIDPOINTS = {
     "46267": "SEW/91,102",  # Port Angeles / Elwha / Crescent
     "46087": "SEW/61,118",  # Neah Bay, across the strait from Sombrio and Jordan River
     "46211": "SEW/61,47",   # Westport
+    "46224": "SGX/53,34",   # Tamarack, Carlsbad
+    "46258": "SGX/54,18",   # Pacific Beach
+    "46254": "SGX/54,21",   # Scripps Pier, La Jolla
 }
 KMH_TO_KT = 0.539957
 STRONG_KT = 10.0       # sustained wind that ruins it (Charlie: "10 knots or more")

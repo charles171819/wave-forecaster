@@ -56,6 +56,7 @@ SPOTS: dict[str, Spot] = {
         name="Elwha River mouth",
         station="46267",
         kind="point",
+        min_period_s=7.0,   # Charlie Dec 13: under 9 s is ok here
         min_height_m=0.6,
         good_height_m=0.9,
         swell_dir_range=(270, 360),
@@ -67,6 +68,7 @@ SPOTS: dict[str, Spot] = {
         name="Crescent Beach",
         station="46267",
         kind="beach",
+        min_period_s=7.0,   # Charlie Dec 13: under 9 s is ok here
         min_height_m=0.6,
         good_height_m=0.9,
         tide_notes=True,
@@ -112,6 +114,40 @@ SPOTS: dict[str, Spot] = {
         notes=["Open coast. Offshore (east) wind with long-period swell is amazing, especially "
                "at high tide, at any size that isn't huge. Over ~500 kJ of energy is too much; "
                "big tide swings make it bad."],
+    ),
+    # San Diego. First-guess rules (buoy readings); tune from Charlie's session logs.
+    "tamarack": Spot(
+        key="tamarack",
+        name="Tamarack (Carlsbad)",
+        station="46224",
+        kind="beach",
+        min_height_m=0.6,
+        good_height_m=1.2,
+        min_period_s=8.0,
+        offshore_dir_range=(30, 120),
+        notes=["San Diego. Rules are a first guess until your sessions tune them."],
+    ),
+    "pb_pier": Spot(
+        key="pb_pier",
+        name="Pacific Beach Pier",
+        station="46258",
+        kind="beach",
+        min_height_m=0.6,
+        good_height_m=1.2,
+        min_period_s=8.0,
+        offshore_dir_range=(30, 120),
+        notes=["San Diego. Rules are a first guess until your sessions tune them."],
+    ),
+    "scripps": Spot(
+        key="scripps",
+        name="Scripps Pier",
+        station="46254",
+        kind="beach",
+        min_height_m=0.5,   # nearshore buoy, reads smaller than offshore ones
+        good_height_m=1.0,
+        min_period_s=8.0,
+        offshore_dir_range=(30, 120),
+        notes=["San Diego. Rules are a first guess until your sessions tune them."],
     ),
 }
 

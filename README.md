@@ -109,10 +109,13 @@ NOAA tides + NWS wind forecasts ───► spot rules (spots.py) ◄───�
 
 | Spot | Type | Buoy | "Waves" when the buoy reads |
 |---|---|---|---|
-| Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 9 s period, swell from 270°+ |
-| Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 9 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
+| Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ |
+| Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 7 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
 | Westport (the jetty) | jetty | 46211 | ≥ 3 ft, ≥ 8 s; "too big" over ~500 kJ; notes for big tide swings and offshore wind + long period |
+| Tamarack (Carlsbad) | beach | 46224 | ≥ 2 ft, ≥ 8 s (first guess) |
+| Pacific Beach Pier | beach | 46258 | ≥ 2 ft, ≥ 8 s (first guess) |
+| Scripps Pier | beach | 46254 | ≥ 1.6 ft, ≥ 8 s, nearshore buoy (first guess) |
 | Sombrio | beach | 46087 | under 7 ft = not worth it, ≥ 7 ft = small, ≥ 10 ft and ≥ 10 s = good |
 
 Rules live in [`spots.py`](src/waveforecaster/spots.py) and are checked against a
