@@ -40,11 +40,11 @@ def test_spot_rules():
 
     elwha, crescent = SPOTS["elwha"], SPOTS["crescent"]
     # Big but short-period wind chop: flat at both.
-    assert not crescent.has_waves(1.0, 6.0) and not elwha.has_waves(1.0, 6.0, 300)
+    assert not crescent.has_waves(1.0, 6.0, 300) and not elwha.has_waves(1.0, 6.0, 300)
     # Real swell from the west-northwest: waves at both.
-    assert crescent.has_waves(0.8, 12.0) and elwha.has_waves(0.8, 12.0, 300)
+    assert crescent.has_waves(0.8, 12.0, 300) and elwha.has_waves(0.8, 12.0, 300)
     # Swell from the east: the point break needs 270°+.
-    assert crescent.has_waves(0.8, 12.0) and not elwha.has_waves(0.8, 12.0, 80)
+    assert crescent.has_waves(0.8, 12.0, 300) and not elwha.has_waves(0.8, 12.0, 80)
     # Too small.
     assert not crescent.has_waves(0.4, 12.0)
 

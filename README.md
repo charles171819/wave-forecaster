@@ -110,7 +110,7 @@ NOAA tides + ECMWF wind (NWS backup)───► spot rules (spots.py) ◄──
 | Spot | Type | Buoy | "Waves" when the buoy reads |
 |---|---|---|---|
 | Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ |
-| Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 7 s period (tide notes: biggest at high tide, big swell + high tide closes out) |
+| Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ (tide notes: biggest at high tide, big swell + high tide closes out) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
 | Westport (the jetty) | jetty | 46211 | ≥ 3 ft, ≥ 8 s; "too big" over ~500 kJ; notes for big tide swings and offshore wind + long period |
 | Tamarack (Carlsbad) | beach | 46224 | ≥ 2 ft, ≥ 8 s (first guess) |

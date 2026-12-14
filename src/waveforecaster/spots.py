@@ -69,6 +69,7 @@ SPOTS: dict[str, Spot] = {
         station="46267",
         kind="beach",
         min_period_s=7.0,   # Charlie Dec 13: under 9 s is ok here
+        swell_dir_range=(270, 360),  # Charlie Dec 13: 3 ft from 255° did not work
         min_height_m=0.6,
         good_height_m=0.9,
         tide_notes=True,
