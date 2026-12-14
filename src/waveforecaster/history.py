@@ -84,10 +84,15 @@ def main(argv: list[str] | None = None) -> None:
     from .config import OUTLOOK_POINTS
 
     for point in set(OUTLOOK_POINTS.values()):
-        outlook.hindcast(refresh=True, point=point)  # ECMWF wave hindcast for the outlook
         from . import seastate
 
-        seastate.era5(point, refresh=True)  # ERA5 history: model inputs for training
+        # ECMWF WAM hindcast (outlook + model test inputs) and ERA5 history (model
+        # training inputs). If a refresh fails, keep going with the cached copy.
+        for name, fetch in (("ECMWF hindcast", outlook.hindcast), ("ERA5", seastate.era5)):
+            try:
+                fetch(refresh=True, point=point)
+            except Exception as exc:  # noqa: BLE001
+                logging.warning("%s refresh failed for %s (%s); using cache", name, point, exc)
 
 
 if __name__ == "__main__":

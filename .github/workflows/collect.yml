@@ -37,6 +37,13 @@ jobs:
       - name: Week number
         id: week
         run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # NOAA archives and ECMWF/ERA5 history: refreshed incrementally, kept between runs.
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: data-cache-${{ steps.week.outputs.week }}-${{ github.run_id }}
+          restore-keys: data-cache-
       - name: Restore models
         id: models
         uses: actions/cache@v4
@@ -44,7 +51,7 @@ jobs:
           path: |
             models
             reports/metrics_*.json
-          key: models-v3-${{ steps.week.outputs.week }}-${{ hashFiles('src/waveforecaster/features.py', 'src/waveforecaster/train.py', 'src/waveforecaster/spots.py') }}
+          key: models-v3-${{ steps.week.outputs.week }}-${{ hashFiles('src/waveforecaster/features.py', 'src/waveforecaster/train.py', 'src/waveforecaster/spots.py', 'src/waveforecaster/seastate.py') }}
       - name: Train models (weekly)
         if: steps.models.outputs.cache-hit != 'true'
         run: |

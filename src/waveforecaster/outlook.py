@@ -12,6 +12,7 @@ Training data: ECMWF hindcast (Mar 2024 onward) paired with buoy observations.
 from __future__ import annotations
 
 import json
+import time
 from datetime import date
 
 import numpy as np
@@ -40,8 +41,15 @@ def _cache(point) -> "Path":
 def _get(params: dict, point=POINT) -> pd.DataFrame:
     base = dict(latitude=point[0], longitude=point[1], hourly=",".join(VARS),
                 timezone="GMT", models=MODEL)
-    resp = requests.get(API, params={**base, **params}, timeout=120)
-    resp.raise_for_status()
+    for attempt in range(4):  # the free API is sometimes slow from CI runners
+        try:
+            resp = requests.get(API, params={**base, **params}, timeout=180)
+            resp.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == 3:
+                raise
+            time.sleep(10 * (attempt + 1))
     h = resp.json()["hourly"]
     df = pd.DataFrame(h)
     df["time"] = pd.to_datetime(df["time"], utc=True)
@@ -49,14 +57,21 @@ def _get(params: dict, point=POINT) -> pd.DataFrame:
 
 
 def hindcast(refresh: bool = False, point=POINT) -> pd.DataFrame:
+    """ECMWF WAM history at `point`, cached. A refresh only fetches the days since the cache."""
     cache = _cache(point)
-    if refresh or not cache.exists():
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        df = _get(dict(start_date=HINDCAST_START, end_date=date.today().isoformat()), point)
-        cache.write_text(df.reset_index().to_json(orient="records", date_format="iso"))
-    df = pd.DataFrame(json.loads(cache.read_text()))
-    df["time"] = pd.to_datetime(df["time"], utc=True)
-    return df.set_index("time")
+    old = None
+    if cache.exists():
+        old = pd.DataFrame(json.loads(cache.read_text()))
+        old["time"] = pd.to_datetime(old["time"], utc=True)
+        old = old.set_index("time")
+        if not refresh:
+            return old
+    start = HINDCAST_START if old is None else (old.index.max() - pd.Timedelta(days=3)).date().isoformat()
+    new = _get(dict(start_date=start, end_date=date.today().isoformat()), point)
+    df = new if old is None else pd.concat([old[old.index < new.index.min()], new])
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(df.reset_index().to_json(orient="records", date_format="iso"))
+    return df
 
 
 def forecast(point=POINT) -> pd.DataFrame:
