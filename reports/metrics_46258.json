@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 73608,
-      "n_test": 17034,
+      "n_test": 17035,
       "best_iteration": 985,
       "mae_model": 0.074,
       "mae_persistence": 0.083,
@@ -29,8 +29,8 @@
     },
     "6h": {
       "n_train": 73572,
-      "n_test": 17028,
-      "best_iteration": 988,
+      "n_test": 17029,
+      "best_iteration": 975,
       "mae_model": 0.098,
       "mae_persistence": 0.118,
       "mae_climatology": 0.306,
@@ -39,8 +39,8 @@
       "mae_improvement_vs_persistence_pct": 17.1,
       "trend_accuracy_model": 0.805,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
-      "interval_80_coverage": 0.672,
-      "interval_80_mean_width_m": 0.232,
+      "interval_80_coverage": 0.674,
+      "interval_80_mean_width_m": 0.233,
       "big_threshold_m": 1.5,
       "n_test_big": 2638,
       "mae_model_big": 0.18,
@@ -53,7 +53,7 @@
     },
     "12h": {
       "n_train": 73525,
-      "n_test": 17016,
+      "n_test": 17017,
       "best_iteration": 999,
       "mae_model": 0.119,
       "mae_persistence": 0.166,
@@ -63,7 +63,7 @@
       "mae_improvement_vs_persistence_pct": 28.5,
       "trend_accuracy_model": 0.838,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
-      "interval_80_coverage": 0.621,
+      "interval_80_coverage": 0.62,
       "interval_80_mean_width_m": 0.252,
       "big_threshold_m": 1.5,
       "n_test_big": 2638,
@@ -77,7 +77,7 @@
     },
     "18h": {
       "n_train": 73487,
-      "n_test": 17004,
+      "n_test": 17005,
       "best_iteration": 837,
       "mae_model": 0.133,
       "mae_persistence": 0.206,
@@ -101,7 +101,7 @@
     },
     "24h": {
       "n_train": 73462,
-      "n_test": 16992,
+      "n_test": 16993,
       "best_iteration": 651,
       "mae_model": 0.135,
       "mae_persistence": 0.235,
@@ -125,7 +125,7 @@
     },
     "36h": {
       "n_train": 73416,
-      "n_test": 16968,
+      "n_test": 16969,
       "best_iteration": 795,
       "mae_model": 0.147,
       "mae_persistence": 0.287,
@@ -149,7 +149,7 @@
     },
     "48h": {
       "n_train": 73369,
-      "n_test": 16944,
+      "n_test": 16945,
       "best_iteration": 659,
       "mae_model": 0.151,
       "mae_persistence": 0.314,
@@ -183,5 +183,18 @@
     "ec_fut_dir_sin": 0.01489999983459711,
     "t_wave_dir_deg_cos": 0.014600000344216824,
     "t_average_period_s": 0.013100000098347664
+  },
+  "outlook": {
+    "n_train": 16038,
+    "n_test": 8347,
+    "mae_outlook": 0.105,
+    "mae_scaled_raw_model": 0.103,
+    "mae_unscaled_raw_model": 0.103,
+    "corr_outlook": 0.933,
+    "interval_80_coverage": 0.752,
+    "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
+    "pb_pier_base_rate": 0.965,
+    "pb_pier_mean_prob": 0.967,
+    "pb_pier_accuracy": 0.97
   }
 }
