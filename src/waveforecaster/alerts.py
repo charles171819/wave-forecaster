@@ -3,7 +3,7 @@
 Runs after the forecast in the hourly Action. Each spot-day is alerted once
 (state kept in data/alerts_sent.json). Days from the 48-hour buoy model are
 "Good surf"; days from the 15-day outlook within OUTLOOK_DAYS are a "heads-up".
-All new spot-days found in one run go into a single issue, assigned to the
+Alerts go out once a day at 9 AM Pacific. All new spot-days go into a single issue, assigned to the
 repo owner, so the GitHub app sends one phone notification.
 """
 
@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -76,8 +77,15 @@ def issue_text(alerts: list[dict]) -> tuple[str, str]:
     return title, body
 
 
+ALERT_HOUR_LOCAL = 9  # Charlie: one notification a day, around 9 AM Pacific
+
+
 def main() -> None:
-    today = date.today()
+    now = datetime.now(ZoneInfo("America/Los_Angeles"))
+    if now.hour != ALERT_HOUR_LOCAL and not os.environ.get("FORCE_ALERTS"):
+        print(f"alerts only go out at {ALERT_HOUR_LOCAL} AM Pacific; now {now:%H:%M}")
+        return
+    today = now.date()
     forecast = json.loads(FORECAST.read_text())
     sent = json.loads(STATE.read_text()) if STATE.exists() else {}
     alerts = sorted(new_alerts(find_good(forecast, today), sent), key=lambda a: (not a["confirmed"], a["date"]))
