@@ -8,6 +8,8 @@ westerly/onshore wind makes it choppy.
 
 from __future__ import annotations
 
+import time
+
 import pandas as pd
 import requests
 
@@ -72,13 +74,17 @@ def ecmwf_hourly(station: str) -> pd.DataFrame:
 
 
 def hourly(station: str) -> pd.DataFrame:
-    """ECMWF wind where available, NWS otherwise."""
-    try:
-        df = ecmwf_hourly(station)
-    except Exception as exc:  # noqa: BLE001 - any failure falls back to NWS
-        print(f"ECMWF wind failed for {station} ({exc}); using NWS")
-        df = nws_hourly(station)
-        df.attrs["source"] = "NWS"
+    """ECMWF wind where available (3 tries), NWS otherwise."""
+    err: Exception | None = None
+    for attempt in range(3):
+        try:
+            return ecmwf_hourly(station)
+        except Exception as exc:  # noqa: BLE001 - any failure: retry, then NWS
+            err = exc
+            time.sleep(5 * (attempt + 1))
+    print(f"ECMWF wind failed for {station} ({err}); using NWS")
+    df = nws_hourly(station)
+    df.attrs["source"] = "NWS"
     return df
 
 
