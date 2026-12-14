@@ -269,7 +269,7 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   if (target) { target.open = true; target.scrollIntoView(); }
   const m = data.buoys["46267"].metrics_24h;
   document.getElementById("footer").innerHTML =
-    `Built from NOAA buoys, NOAA tides, NWS wind and the ECMWF wave model, with machine-learning models trained on years of buoy data. ` +
+    `Built from NOAA buoys, NOAA tides, ECMWF wind (the model Windy uses) and the ECMWF wave model, with machine-learning models trained on years of buoy data. ` +
     `24 h ahead, wave-height error is ${m.mae_improvement_vs_persistence_pct}% lower than assuming the waves stay the same. ` +
     `<a href="https://github.com/charles171819/wave-forecaster">How it works</a>`;
 }).catch(e => { document.getElementById("updated").textContent = "Couldn't load the forecast: " + e; });

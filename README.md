@@ -100,7 +100,7 @@ Full numbers: `reports/metrics_<buoy>.json` ([46267](reports/metrics_46267.json)
 NOAA buoy feeds ──► collector ──► data/raw/*.csv ──► features ──► XGBoost models
                     (hourly GitHub Action)                          (retrained weekly)
                                                                           │
-NOAA tides + NWS wind forecasts ───► spot rules (spots.py) ◄──────────────┘
+NOAA tides + ECMWF wind (NWS backup)───► spot rules (spots.py) ◄──────────────┘
                                              │
                                   site/forecast.json ──► GitHub Pages
 ```

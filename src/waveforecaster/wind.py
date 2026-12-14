@@ -1,4 +1,5 @@
-"""Hourly wind forecasts from the US National Weather Service (api.weather.gov).
+"""Hourly wind forecasts: ECMWF via Open-Meteo (the model Windy shows by default,
+which Charlie finds accurate), with the US National Weather Service as backup.
 
 Local rule (applies at every spot): wind of 10 knots or more is bad either way.
 Strong east wind blowing out of the strait knocks the swell down; strong
@@ -40,7 +41,48 @@ def _expand(values: list[dict], scale: float = 1.0) -> pd.Series:
     return pd.Series(out, dtype=float)
 
 
+# Spot locations for the ECMWF wind (one point per target buoy's spots).
+POINTS = {
+    "46267": (48.16, -123.68),  # between Elwha and Crescent
+    "46087": (48.45, -124.20),  # Jordan River / Sombrio side of the strait
+    "46211": (46.91, -124.12),  # Westport
+    "46224": (33.15, -117.35),  # Tamarack
+    "46258": (32.80, -117.26),  # Pacific Beach
+    "46254": (32.87, -117.26),  # Scripps
+}
+
+
+def ecmwf_hourly(station: str) -> pd.DataFrame:
+    """ECMWF IFS 0.25° wind (kt) from Open-Meteo, including yesterday for leftover chop."""
+    lat, lon = POINTS[station]
+    resp = requests.get("https://api.open-meteo.com/v1/forecast", timeout=30, params={
+        "latitude": lat, "longitude": lon, "models": "ecmwf_ifs025",
+        "hourly": "wind_speed_10m,wind_gusts_10m,wind_direction_10m",
+        "wind_speed_unit": "kn", "timezone": "GMT", "past_days": 1, "forecast_days": 7})
+    resp.raise_for_status()
+    h = resp.json()["hourly"]
+    idx = pd.to_datetime(h["time"]).tz_localize("UTC")
+    df = pd.DataFrame({"wind_kt": h["wind_speed_10m"], "gust_kt": h["wind_gusts_10m"],
+                       "wind_dir_deg": h["wind_direction_10m"]}, index=idx).astype(float)
+    df = df.dropna(subset=["wind_kt"]).round(1)
+    if df.empty:
+        raise ValueError("no ECMWF wind")
+    df.attrs["source"] = "ECMWF"
+    return df
+
+
 def hourly(station: str) -> pd.DataFrame:
+    """ECMWF wind where available, NWS otherwise."""
+    try:
+        df = ecmwf_hourly(station)
+    except Exception as exc:  # noqa: BLE001 - any failure falls back to NWS
+        print(f"ECMWF wind failed for {station} ({exc}); using NWS")
+        df = nws_hourly(station)
+        df.attrs["source"] = "NWS"
+    return df
+
+
+def nws_hourly(station: str) -> pd.DataFrame:
     """Wind speed and gusts (kt) and direction (deg, where it blows FROM) per hour, UTC.
 
     Uses the raw forecast grid, which includes gusts and the earlier hours of today
