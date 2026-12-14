@@ -25,9 +25,9 @@ ECMWF wave model's offshore forecast (see below).
 | Horizon | Model MAE | Persistence MAE | Climatology MAE | Improvement vs persistence | Calls "bigger vs smaller" correctly |
 |---|---|---|---|---|---|
 | 6 h  | **0.15 m** | 0.20 m | 0.26 m | **26%** | 81% |
-| 12 h | **0.17 m** | 0.23 m | 0.26 m | **27%** | 81% |
-| 24 h | **0.18 m** | 0.27 m | 0.26 m | **33%** | 84% |
-| 48 h | **0.19 m** | 0.32 m | 0.26 m | **39%** | 85% |
+| 12 h | **0.17 m** | 0.23 m | 0.26 m | **29%** | 82% |
+| 24 h | **0.18 m** | 0.27 m | 0.26 m | **34%** | 84% |
+| 48 h | **0.19 m** | 0.32 m | 0.26 m | **41%** | 85% |
 
 ### Physics model + learned correction (ECMWF inputs)
 
@@ -42,14 +42,19 @@ Same test period (2025–2026), same buoy, with vs without the ECMWF inputs
 
 | Horizon | Big days (≥ 1 m): buoy only | + ECMWF | Persistence | All days: buoy only | + ECMWF |
 |---|---|---|---|---|---|
-| 12 h | 0.43 m | **0.32 m** (−24%) | 0.43 m | 0.18 m | **0.17 m** |
-| 24 h | 0.55 m | **0.34 m** (−39%) | 0.50 m | 0.21 m | **0.18 m** |
-| 48 h | 0.65 m | **0.35 m** (−47%) | 0.59 m | 0.24 m | **0.19 m** |
+| 12 h | 0.43 m | **0.36 m** (−16%) | 0.43 m | 0.18 m | **0.17 m** |
+| 24 h | 0.55 m | **0.37 m** (−32%) | 0.50 m | 0.21 m | **0.18 m** (−17%) |
+| 48 h | 0.65 m | **0.40 m** (−39%) | 0.59 m | 0.24 m | **0.19 m** (−23%) |
+
+The open-ocean buoys gain even more from it: at 24 h the
+model beats persistence by 56% at Neah Bay, 72% at Westport and 23–42% at the
+San Diego buoys (`reports/metrics_<buoy>.json`).
 
 Training uses ERA5 (ECMWF's wave reanalysis, 2015–now), because ECMWF forecasts
 are only archived from 2024. Testing feeds the model ECMWF WAM data, the same
 source it gets live, with extra random error added to mimic a real 1–2 day
-forecast; results barely change with it. The archived WAM data is closer to an
+forecast; results barely change with it. WAM reads 15–25% bigger than ERA5, so
+live values are first quantile-mapped onto the ERA5 scale (fit on 2024 only). The archived WAM data is closer to an
 analysis than a true 48 h forecast, so live accuracy may be a little lower.
 The live scorecard will show it.
 
@@ -200,7 +205,7 @@ python -m waveforecaster.train
 - [x] **Westport** (Grays Harbor buoy 46211).
 - [x] **SoCal spots.** Tamarack, Pacific Beach Pier, Scripps Pier.
 - [x] **Phase 2b: Better big-day forecasts.** ECMWF offshore wave inputs:
-      big-day error down 39% at 24 h and 47% at 48 h.
+      big-day error down 32% at 24 h and 39% at 48 h.
 - [ ] **Learn from session logs.** Replace hand-set thresholds with a model trained
       on real session ratings.
 - [ ] **Accuracy scorecard.** Track the live forecasts against what actually happened.

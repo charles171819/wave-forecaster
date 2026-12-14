@@ -138,7 +138,10 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                   tide_range: dict | None = None) -> dict:
     feats_row, row, now_hour = latest_features(hourly, station)
     spots = spots_for(station)
-    preds = predict(station, feats_row, seastate.features(om) if om is not None else None, now_hour)
+    cal_path = MODELS_DIR / station / "ec_calibration.json"
+    cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
+    ec = seastate.features(seastate.calibrate(om, cal)) if om is not None else None
+    preds = predict(station, feats_row, ec, now_hour)
     # Hour 0 = what the buoy reads now; interpolate between model horizons.
     obs_h = float(row["t_wvht"])
     # Dominant period flips between wind-sea and swell peaks reading to reading;

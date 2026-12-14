@@ -25,8 +25,9 @@ def main(target: str = "46267") -> dict:
     df = build_dataset(target_station=target)
     base = feature_columns(df)
     point = OUTLOOK_POINTS[target]
-    era5 = seastate.features(seastate.era5(point))
-    wam = seastate.features(outlook.hindcast(point=point))
+    era_raw, wam_raw = seastate.era5(point), outlook.hindcast(point=point)
+    era5 = seastate.features(era_raw)
+    wam = seastate.features(seastate.calibrate(wam_raw, seastate.fit_calibration(wam_raw, era_raw, T.TEST_START)))
     rng = np.random.default_rng(0)
     out = {}
     for hz in [6, 12, 24, 48]:

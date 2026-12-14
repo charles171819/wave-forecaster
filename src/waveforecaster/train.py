@@ -78,8 +78,11 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
     from .config import OUTLOOK_POINTS
 
     point = OUTLOOK_POINTS[target]
-    ec_train = seastate.features(seastate.era5(point))
-    ec_live = seastate.features(outlook.hindcast(point=point))
+    era = seastate.era5(point)
+    wam = outlook.hindcast(point=point)
+    ec_cal = seastate.fit_calibration(wam, era, TEST_START)
+    ec_train = seastate.features(era)
+    ec_live = seastate.features(seastate.calibrate(wam, ec_cal))
     feats_all = feats + seastate.EC_COLS
     results: dict = {"station": target, "test_start": str(TEST_START.date()), "test_end": str(df.index.max().date()),
                      "horizons": {}}
@@ -178,6 +181,7 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
         REPORTS_DIR.mkdir(exist_ok=True)
         (REPORTS_DIR / f"metrics_{target}.json").write_text(json.dumps(results, indent=2))
         (models_dir / "features.json").write_text(json.dumps(feats_all, indent=2))
+        (models_dir / "ec_calibration.json").write_text(json.dumps(ec_cal))
         if target == TARGET_STATION:
             _plots(results, preds_for_plot)
     return results

@@ -71,6 +71,29 @@ def era5(point, refresh: bool = False) -> pd.DataFrame:
     return df
 
 
+QS = np.linspace(0, 1, 101)
+
+
+def fit_calibration(wam: pd.DataFrame, era: pd.DataFrame, until: pd.Timestamp) -> dict:
+    """Quantile map from ECMWF WAM to ERA5 (height and period), fit on overlap before `until`.
+
+    WAM (live forecasts) runs bigger and longer-period than ERA5 (training data), by
+    ~15% at the Strait and ~25% off San Diego; the model must see the same scale."""
+    w = wam[VARS].apply(pd.to_numeric, errors="coerce")
+    j = era[VARS].join(w, rsuffix="_wam", how="inner")
+    j = j[j.index < until].dropna()
+    return {c: {"wam": np.quantile(j[f"{c}_wam"], QS).tolist(), "era5": np.quantile(j[c], QS).tolist()}
+            for c in ("wave_height", "wave_period")}
+
+
+def calibrate(wam: pd.DataFrame, cal: dict | None) -> pd.DataFrame:
+    """Put WAM values on the ERA5 scale the model was trained on."""
+    out = wam[VARS].apply(pd.to_numeric, errors="coerce").copy()
+    for c, q in (cal or {}).items():
+        out[c] = np.interp(out[c], q["wam"], q["era5"])
+    return out
+
+
 def features(src: pd.DataFrame) -> pd.DataFrame:
     """Hourly sea-state features from any ECMWF wave source (ERA5 or WAM)."""
     src = src[VARS].apply(pd.to_numeric, errors="coerce").astype(float)
