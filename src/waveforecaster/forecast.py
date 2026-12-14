@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from . import outlook, tides, wind
+from . import outlook, seastate, tides, wind
 from .config import OUTLOOK_POINTS, REPO_ROOT, STATIONS, TARGET_STATION, TARGETS, TIDE_STATIONS
 from .features import HORIZONS, build_dataset, to_hourly
 from .spots import SPOTS, energy_kj, is_offshore, period_note, size_label, spot_notes, spots_for, tide_note
@@ -45,10 +45,19 @@ def latest_features(hourly: dict, station: str):
     return row.reindex(feats), row, row.name
 
 
-def predict(station: str, row: pd.Series) -> pd.DataFrame:
-    X = row.to_frame().T.astype(float)
+def predict(station: str, row: pd.Series, ec: pd.DataFrame | None = None,
+            now_hour: pd.Timestamp | None = None) -> pd.DataFrame:
+    """Quantile heights, period and per-spot wave chances for each horizon.
+
+    `ec` holds ECMWF sea-state features (seastate.features) used for "now" and "now + hz"."""
     out = []
     for hz in HORIZONS:
+        r = row.copy()
+        if now_hour is not None:
+            for c, v in seastate.row(ec, now_hour, hz).items():
+                if c in r.index:
+                    r[c] = v
+        X = r.to_frame().T.astype(float)
         q = np.sort(np.clip(_load(station, f"xgb_wvht_{hz}h.json").predict(X)[0], 0, None))
         rec = {"h": hz, "lo": q[0], "mid": q[1], "hi": q[2],
                "period": float(_load(station, f"xgb_period_{hz}h.json").predict(X)[0])}
@@ -129,7 +138,7 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                   tide_range: dict | None = None) -> dict:
     feats_row, row, now_hour = latest_features(hourly, station)
     spots = spots_for(station)
-    preds = predict(station, feats_row)
+    preds = predict(station, feats_row, seastate.features(om) if om is not None else None, now_hour)
     # Hour 0 = what the buoy reads now; interpolate between model horizons.
     obs_h = float(row["t_wvht"])
     # Dominant period flips between wind-sea and swell peaks reading to reading;

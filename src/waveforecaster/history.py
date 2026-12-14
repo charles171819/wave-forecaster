@@ -85,6 +85,9 @@ def main(argv: list[str] | None = None) -> None:
 
     for point in set(OUTLOOK_POINTS.values()):
         outlook.hindcast(refresh=True, point=point)  # ECMWF wave hindcast for the outlook
+        from . import seastate
+
+        seastate.era5(point, refresh=True)  # ERA5 history: model inputs for training
 
 
 if __name__ == "__main__":

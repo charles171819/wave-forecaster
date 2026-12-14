@@ -72,13 +72,26 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
     models_dir = MODELS_DIR / target
     spots = spots_for(target)
     feats = feature_columns(df)
+    # Offshore sea state: ERA5 history to train on; ECMWF WAM (what the live forecast
+    # gets) replaces it in the test period wherever it exists.
+    from . import outlook, seastate
+    from .config import OUTLOOK_POINTS
+
+    point = OUTLOOK_POINTS[target]
+    ec_train = seastate.features(seastate.era5(point))
+    ec_live = seastate.features(outlook.hindcast(point=point))
+    feats_all = feats + seastate.EC_COLS
     results: dict = {"station": target, "test_start": str(TEST_START.date()), "test_end": str(df.index.max().date()),
                      "horizons": {}}
     preds_for_plot = {}
 
     for hz in HORIZONS:
         y_col = f"y_wvht_{hz}h"
-        data = df.dropna(subset=[y_col, "t_wvht"])
+        data = seastate.join(df, ec_train, hz).dropna(subset=[y_col, "t_wvht"])
+        live = seastate.join(data[[]], ec_live, hz)
+        is_test = data.index >= TEST_START
+        for c in seastate.EC_COLS:
+            data.loc[is_test, c] = live.loc[is_test, c].fillna(data.loc[is_test, c])
         train, test = data[data.index < TEST_START], data[data.index >= TEST_START]
         valid_start = train.index.max() - pd.Timedelta(days=VALID_DAYS)
         fit, valid = train[train.index < valid_start], train[train.index >= valid_start]
@@ -86,11 +99,11 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
         model = xgb.XGBRegressor(
             objective="reg:quantileerror", quantile_alpha=np.array(QUANTILES), **PARAMS
         )
-        model.fit(fit[feats], fit[y_col], eval_set=[(valid[feats], valid[y_col])], verbose=False)
+        model.fit(fit[feats_all], fit[y_col], eval_set=[(valid[feats_all], valid[y_col])], verbose=False)
 
         y = test[y_col].to_numpy()
         now = test["t_wvht"].to_numpy()
-        q = np.sort(np.clip(model.predict(test[feats]), 0, None), axis=1)  # fix any crossing
+        q = np.sort(np.clip(model.predict(test[feats_all]), 0, None), axis=1)  # fix any crossing
         pred = q[:, 1]
         clim = climatology(train, y_col, test.index)
 
@@ -123,8 +136,8 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             ytr, yte = label(ptrain), label(ptest)
             clf = xgb.XGBClassifier(n_estimators=200, learning_rate=0.08, max_depth=5,
                                     tree_method="hist", n_jobs=-1)
-            clf.fit(ptrain[feats], ytr)
-            prob = clf.predict_proba(ptest[feats])[:, 1]
+            clf.fit(ptrain[feats_all], ytr)
+            prob = clf.predict_proba(ptest[feats_all])[:, 1]
             # Baseline: "same as now" (does the spot have waves at forecast time?)
             now_lab = spot.has_waves(ptest["t_wvht"], ptest["t_dominant_period_s"],
                                      np.rad2deg(np.arctan2(ptest["t_wave_dir_deg_sin"],
@@ -139,7 +152,7 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
         # Dominant period forecast (median), shown in the forecast output.
         per_model = xgb.XGBRegressor(objective="reg:absoluteerror", n_estimators=200,
                                      learning_rate=0.05, max_depth=5, n_jobs=-1)
-        per_model.fit(ptrain[feats], ptrain[f"y_period_{hz}h"])
+        per_model.fit(ptrain[feats_all], ptrain[f"y_period_{hz}h"])
 
         results["horizons"][f"{hz}h"] = r
         preds_for_plot[hz] = (test.index, y, q, now)
@@ -158,13 +171,13 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             for key, clf in spot_models.items():
                 clf.save_model(models_dir / f"xgb_waves_{key}_{hz}h.json")
             if hz == 24:
-                imp = pd.Series(model.feature_importances_, index=feats).sort_values(ascending=False)
+                imp = pd.Series(model.feature_importances_, index=feats_all).sort_values(ascending=False)
                 results["top_features_24h"] = imp.head(10).round(4).to_dict()
 
     if save:
         REPORTS_DIR.mkdir(exist_ok=True)
         (REPORTS_DIR / f"metrics_{target}.json").write_text(json.dumps(results, indent=2))
-        (models_dir / "features.json").write_text(json.dumps(feats, indent=2))
+        (models_dir / "features.json").write_text(json.dumps(feats_all, indent=2))
         if target == TARGET_STATION:
             _plots(results, preds_for_plot)
     return results

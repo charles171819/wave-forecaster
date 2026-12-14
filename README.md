@@ -19,14 +19,41 @@ Trained on Apr 2020 – Dec 2024, about 37,000 hourly samples.
 
 ### Wave height (quantile XGBoost, median forecast)
 
+Buoy 46267 (Elwha / Crescent). The model combines recent buoy readings with the
+ECMWF wave model's offshore forecast (see below).
+
 | Horizon | Model MAE | Persistence MAE | Climatology MAE | Improvement vs persistence | Calls "bigger vs smaller" correctly |
 |---|---|---|---|---|---|
-| 6 h  | **0.15 m** | 0.20 m | 0.26 m | **25%** | 81% |
-| 12 h | **0.18 m** | 0.23 m | 0.26 m | **23%** | 78% |
-| 24 h | **0.21 m** | 0.27 m | 0.26 m | **20%** | 77% |
-| 48 h | **0.24 m** | 0.32 m | 0.26 m | **23%** | 77% |
+| 6 h  | **0.15 m** | 0.20 m | 0.26 m | **26%** | 81% |
+| 12 h | **0.17 m** | 0.23 m | 0.26 m | **27%** | 81% |
+| 24 h | **0.18 m** | 0.27 m | 0.26 m | **33%** | 84% |
+| 48 h | **0.19 m** | 0.32 m | 0.26 m | **39%** | 85% |
 
-The model also predicts the 10th–90th percentile range; 73–79% of real outcomes
+### Physics model + learned correction (ECMWF inputs)
+
+The first model only used buoy data, so it couldn't see a swell still out in
+the Pacific, and it under-called big days 24–48 h out. Adding the ECMWF wave
+forecast for the open ocean at the strait entrance (height, period and direction,
+now and at the forecast time) lets the model learn how much of an offshore swell
+actually makes it down the Strait to the buoy.
+
+Same test period (2025–2026), same buoy, with vs without the ECMWF inputs
+([`scripts/ablation_ecmwf.py`](scripts/ablation_ecmwf.py)):
+
+| Horizon | Big days (≥ 1 m): buoy only | + ECMWF | Persistence | All days: buoy only | + ECMWF |
+|---|---|---|---|---|---|
+| 12 h | 0.43 m | **0.32 m** (−24%) | 0.43 m | 0.18 m | **0.17 m** |
+| 24 h | 0.55 m | **0.34 m** (−39%) | 0.50 m | 0.21 m | **0.18 m** |
+| 48 h | 0.65 m | **0.35 m** (−47%) | 0.59 m | 0.24 m | **0.19 m** |
+
+Training uses ERA5 (ECMWF's wave reanalysis, 2015–now), because ECMWF forecasts
+are only archived from 2024. Testing feeds the model ECMWF WAM data, the same
+source it gets live, with extra random error added to mimic a real 1–2 day
+forecast; results barely change with it. The archived WAM data is closer to an
+analysis than a true 48 h forecast, so live accuracy may be a little lower.
+The live scorecard will show it.
+
+The model also predicts the 10th–90th percentile range; about 70–74% of real outcomes
 fall inside it (ideal: 80%).
 
 ### "Waves or flat?" per spot
@@ -83,14 +110,12 @@ readings are ~8 s wind chop from afternoon westerlies, while winter brings ~11 s
 swell. That's why the spot rules require period as well as height, and likely
 why generic apps misfire here.
 
-**What drives the forecast:** current and recent wave height at the target, then
-the outer-coast buoy (46041): its wind, and its wave growth over the last 3–6 hours.
-Swell shows up there before it reaches the strait.
+**What drives the forecast:** current and recent wave height at the buoy, and
+the ECMWF offshore swell at the forecast time. Its direction matters most:
+only swell lined up with the Strait gets in.
 
-**Known limitation:** on big days (≥ 1 m), the model beats persistence out to
-12 h but not at 24–48 h, where it tends to under-predict peaks. Buoys only see
-swell that has already formed, so longer-range forecasts need weather-model
-inputs (forecast wind and offshore swell). That's the next modeling step.
+**Known limitation:** the 10–90% range is a bit too narrow (about 70% of
+outcomes fall inside it, ideal 80%).
 
 Full numbers: `reports/metrics_<buoy>.json` ([46267](reports/metrics_46267.json), [46087](reports/metrics_46087.json), [46211](reports/metrics_46211.json)).
 
@@ -173,9 +198,9 @@ python -m waveforecaster.train
 - [x] **More spots.** Jordan River and Sombrio (Vancouver Island) forecast from the Neah Bay buoy.
 - [x] **15-day outlook** from the ECMWF wave model, mapped to each buoy.
 - [x] **Westport** (Grays Harbor buoy 46211).
-- [ ] **SoCal spots.**
-- [ ] **Phase 2b: Better big-day forecasts.** Add weather-model forecast inputs
-      (wind, offshore swell), try an LSTM, and add uncertainty ranges.
+- [x] **SoCal spots.** Tamarack, Pacific Beach Pier, Scripps Pier.
+- [x] **Phase 2b: Better big-day forecasts.** ECMWF offshore wave inputs:
+      big-day error down 39% at 24 h and 47% at 48 h.
 - [ ] **Learn from session logs.** Replace hand-set thresholds with a model trained
       on real session ratings.
 - [ ] **Accuracy scorecard.** Track the live forecasts against what actually happened.
