@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 34681,
-      "n_test": 15054,
+      "n_test": 15058,
       "best_iteration": 474,
       "mae_model": 0.13,
       "mae_persistence": 0.16,
@@ -28,13 +28,13 @@
       "elwha_accuracy_persistence": 0.828,
       "crescent_base_rate": 0.261,
       "crescent_auc": 0.913,
-      "crescent_brier": 0.1028,
+      "crescent_brier": 0.1027,
       "crescent_accuracy": 0.854,
       "crescent_accuracy_persistence": 0.828
     },
     "6h": {
       "n_train": 34648,
-      "n_test": 15039,
+      "n_test": 15043,
       "best_iteration": 478,
       "mae_model": 0.151,
       "mae_persistence": 0.202,
@@ -58,12 +58,12 @@
       "crescent_base_rate": 0.261,
       "crescent_auc": 0.879,
       "crescent_brier": 0.1198,
-      "crescent_accuracy": 0.829,
+      "crescent_accuracy": 0.83,
       "crescent_accuracy_persistence": 0.783
     },
     "12h": {
       "n_train": 34598,
-      "n_test": 15012,
+      "n_test": 15016,
       "best_iteration": 420,
       "mae_model": 0.179,
       "mae_persistence": 0.233,
@@ -81,18 +81,18 @@
       "mae_persistence_big": 0.433,
       "elwha_base_rate": 0.261,
       "elwha_auc": 0.842,
-      "elwha_brier": 0.1354,
+      "elwha_brier": 0.1353,
       "elwha_accuracy": 0.804,
       "elwha_accuracy_persistence": 0.771,
       "crescent_base_rate": 0.262,
       "crescent_auc": 0.843,
-      "crescent_brier": 0.1349,
+      "crescent_brier": 0.1348,
       "crescent_accuracy": 0.81,
       "crescent_accuracy_persistence": 0.771
     },
     "18h": {
       "n_train": 34562,
-      "n_test": 14988,
+      "n_test": 14992,
       "best_iteration": 278,
       "mae_model": 0.198,
       "mae_persistence": 0.266,
@@ -115,13 +115,13 @@
       "elwha_accuracy_persistence": 0.727,
       "crescent_base_rate": 0.262,
       "crescent_auc": 0.793,
-      "crescent_brier": 0.1509,
+      "crescent_brier": 0.151,
       "crescent_accuracy": 0.784,
       "crescent_accuracy_persistence": 0.727
     },
     "24h": {
       "n_train": 34537,
-      "n_test": 14969,
+      "n_test": 14973,
       "best_iteration": 189,
       "mae_model": 0.212,
       "mae_persistence": 0.266,
@@ -144,15 +144,15 @@
       "elwha_accuracy_persistence": 0.726,
       "crescent_base_rate": 0.262,
       "crescent_auc": 0.746,
-      "crescent_brier": 0.165,
+      "crescent_brier": 0.1649,
       "crescent_accuracy": 0.764,
       "crescent_accuracy_persistence": 0.726
     },
     "36h": {
       "n_train": 34474,
-      "n_test": 14942,
+      "n_test": 14946,
       "best_iteration": 137,
-      "mae_model": 0.239,
+      "mae_model": 0.238,
       "mae_persistence": 0.313,
       "mae_climatology": 0.258,
       "rmse_model": 0.323,
@@ -173,13 +173,13 @@
       "elwha_accuracy_persistence": 0.686,
       "crescent_base_rate": 0.263,
       "crescent_auc": 0.662,
-      "crescent_brier": 0.184,
+      "crescent_brier": 0.1839,
       "crescent_accuracy": 0.737,
-      "crescent_accuracy_persistence": 0.685
+      "crescent_accuracy_persistence": 0.686
     },
     "48h": {
       "n_train": 34425,
-      "n_test": 14918,
+      "n_test": 14922,
       "best_iteration": 82,
       "mae_model": 0.244,
       "mae_persistence": 0.316,
@@ -197,12 +197,12 @@
       "mae_persistence_big": 0.589,
       "elwha_base_rate": 0.262,
       "elwha_auc": 0.621,
-      "elwha_brier": 0.1929,
-      "elwha_accuracy": 0.727,
+      "elwha_brier": 0.1928,
+      "elwha_accuracy": 0.728,
       "elwha_accuracy_persistence": 0.678,
       "crescent_base_rate": 0.262,
       "crescent_auc": 0.626,
-      "crescent_brier": 0.192,
+      "crescent_brier": 0.1919,
       "crescent_accuracy": 0.728,
       "crescent_accuracy_persistence": 0.677
     }
@@ -221,18 +221,18 @@
   },
   "outlook": {
     "n_train": 15583,
-    "n_test": 6340,
+    "n_test": 6344,
     "mae_outlook": 0.182,
     "mae_scaled_raw_model": 0.308,
     "mae_unscaled_raw_model": 1.365,
-    "corr_outlook": 0.654,
+    "corr_outlook": 0.653,
     "interval_80_coverage": 0.761,
     "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
     "elwha_base_rate": 0.218,
     "elwha_mean_prob": 0.243,
     "elwha_accuracy": 0.814,
     "crescent_base_rate": 0.218,
-    "crescent_mean_prob": 0.241,
-    "crescent_accuracy": 0.813
+    "crescent_mean_prob": 0.242,
+    "crescent_accuracy": 0.812
   }
 }
