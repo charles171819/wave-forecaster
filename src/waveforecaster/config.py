@@ -33,6 +33,7 @@ INPUTS = {
 
 # NOAA tide station and ECMWF outlook point for each target.
 TIDE_STATIONS = {"46267": "9444090", "46211": "9441102",  # Port Angeles, Westport
+                 "46087": "9443090",  # Neah Bay (closest NOAA station to Jordan River / Sombrio)
                  "46224": "9410230", "46258": "9410230", "46254": "9410230"}  # La Jolla
 OUTLOOK_POINTS = {"46267": (48.5, -125.0), "46087": (48.5, -125.0), "46211": (46.9, -124.4),
                   "46224": (33.0, -117.5), "46258": (33.0, -117.5), "46254": (33.0, -117.5)}
