@@ -51,6 +51,8 @@
   .d i { display: block; height: 8px; border-radius: 4px; margin-top: 3px; background: var(--flat); }
   .d.t-good i { background: var(--good); } .d.t-small i { background: var(--small); }
   .d.t-maybe i { background: var(--maybe); } .d.t-poor i { background: var(--poor); }
+  .d small { display: block; font-size: 10px; margin-top: 2px; color: var(--text-secondary); }
+  .pct { font-size: 11px; color: var(--text-secondary); margin-left: 4px; }
   .d b { display: block; color: var(--text-primary); font-size: 12px; font-weight: 600; }
 
   .d { cursor: pointer; border-radius: 6px; padding: 2px 0; }
@@ -148,6 +150,8 @@ function nextText(buoy, key) {
 // Spot photos (Charlie's own). Add a spot here when there's a photo in img/.
 const PHOTOS = { elwha: "img/elwha.jpg", crescent: "img/crescent.jpg" };
 
+const pct = p => `${Math.round(p * 10) * 10}%`;   // round to 10s: the model isn't more precise than that
+
 function quick(data, key) {
   const s = data.spots[key], b = data.buoys[s.station];
   // "Now" = the forecast hour closest to the current time (buoys can report late).
@@ -156,7 +160,7 @@ function quick(data, key) {
   const days = (b.days[key] || []).slice(0, 7);
   const week = days.map(d => {
     const dt = localDate(d.date);
-    return `<div class="d t-${d.tier}" data-date="${d.date}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i></div>`;
+    return `<div class="d t-${d.tier}" data-date="${d.date}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s${d.p_waves == null ? "" : " · " + pct(d.p_waves) + " chance of waves"}">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i>${d.p_waves == null ? "" : `<small>${pct(d.p_waves)}</small>`}</div>`;
   }).join("");
   const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
@@ -336,7 +340,7 @@ function renderDay(data, key, date) {
   const best = bestWindow(rows, key, data);
   const fromOutlook = rows.length && rows.every(h => h.src === "outlook");
   const bestText = best
-    ? `Best: ${hourLabel(best.start.time_utc)}${best.end !== best.start ? "–" + hourLabel(new Date(new Date(best.end.time_utc).getTime() + 3600e3).toISOString()) : ""} · ${TIER[best.tier]}${best.hiTide ? " · around high tide" : ""}`
+    ? `Best: ${hourLabel(best.start.time_utc)}${best.end !== best.start ? "–" + hourLabel(new Date(new Date(best.end.time_utc).getTime() + 3600e3).toISOString()) : ""} · ${TIER[best.tier]}${best.hiTide ? " · around high tide" : ""}${best.start.spots[key].p_waves == null ? "" : " · " + pct(Math.min(...rows.filter(h => h.time_utc >= best.start.time_utc && h.time_utc <= best.end.time_utc).map(h => h.spots[key].p_waves ?? 1))) + " chance of waves"}`
     : (rows.length ? "No good window this day" : "No hourly forecast for this day yet");
   const show = rows.filter(h => { const n = hourNum(h.time_utc); return n >= 5 && n <= 21; });
   const inBest = h => best && h.time_utc >= best.start.time_utc && h.time_utc <= best.end.time_utc;
@@ -344,12 +348,12 @@ function renderDay(data, key, date) {
     const sp = h.spots[key], ft = h.wave_m * FT;
     const wind = h.wind_kt == null ? "–" : `${Math.round(h.wind_kt)} kt ${h.wind_dir_deg == null ? "" : compass(h.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
-    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span></td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td>${wind}</td><td>${tide}</td></tr>`;
+    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
   el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
     <div class="best ${best ? "" : "none"}">${bestText}</div>
     ${tideChart(b, date, best)}
-    ${table ? `<table class="hrs"><tr><td class="src">Time</td><td class="src">Rating</td><td class="src">Buoy</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table>` : ""}`;
+    ${table ? `<table class="hrs"><tr><td class="src">Time</td><td class="src">Rating · chance of waves</td><td class="src">Buoy</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table>` : ""}`;
 }
 
 function openSpot(data, el) {

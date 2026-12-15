@@ -127,8 +127,13 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         i = held.index(best_rank)
         h = hs[i]
         tr = next(k for k, v in RANK.items() if v == best_rank)
+        # chance of waves: best probability held for 2 daylight hours in a row
+        ps = [h["spots"][key].get("p_waves") for h in hs]
+        ps = [p for p in ps if p is not None]
+        p_day = max([min(a, b) for a, b in zip(ps, ps[1:])] or ps) if ps else None
         days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
                    "period_s": round(h["period_s"]),
+                   "p_waves": None if p_day is None else round(p_day, 2),
                    "source": "buoy model" if d in model_days else "outlook"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
