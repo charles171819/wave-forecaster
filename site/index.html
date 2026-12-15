@@ -281,16 +281,21 @@ const ymd = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" 
 const hourNum = iso => Number(fmt(iso, { hour: "numeric", hour12: false })) % 24;
 const DAY_FROM = 6, DAY_TO = 18;   // daylight-ish hours used for "best time"
 
-function bestWindow(rows, key) {
+function bestWindow(rows, key, data) {
   const day = rows.filter(h => { const n = hourNum(h.time_utc); return n >= DAY_FROM && n <= DAY_TO; });
   const top = Math.max(-1, ...day.map(h => RANK[h.spots[key].tier]));
   if (top < RANK.small) return null;
-  let best = null, cur = null;
+  const runs = []; let cur = null;
   day.forEach(h => {
-    if (RANK[h.spots[key].tier] === top) { cur = cur ? { ...cur, end: h } : { start: h, end: h, n: 0 }; cur.n++; if (!best || cur.n > best.n) best = cur; }
-    else cur = null;
+    if (RANK[h.spots[key].tier] === top) { cur = cur || { start: h, end: h, n: 0, tide: 0 }; cur.end = h; cur.n++; cur.tide += (h.tide_m ?? 0); }
+    else { if (cur) runs.push(cur); cur = null; }
   });
-  return { ...best, tier: day.find(h => RANK[h.spots[key].tier] === top).spots[key].tier };
+  if (cur) runs.push(cur);
+  const hiTide = data && data.spots[key] && data.spots[key].high_tide_best;
+  // spots that work best at high tide: pick the window with the highest tide; else the longest
+  const score = r => hiTide ? r.tide / r.n : r.n;
+  const best = runs.reduce((a, r) => score(r) > score(a) ? r : a);
+  return { ...best, hiTide, tier: best.start.spots[key].tier };
 }
 
 function tideChart(b, date, best) {
@@ -328,10 +333,10 @@ function renderDay(data, key, date) {
   const el = document.getElementById(`dv-${key}`); if (!el) return;
   document.querySelectorAll(`details.spot[data-key="${key}"] .d`).forEach(d => d.classList.toggle("sel", d.dataset.date === date));
   const title = localDate(date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-  const best = bestWindow(rows, key);
+  const best = bestWindow(rows, key, data);
   const fromOutlook = rows.length && rows.every(h => h.src === "outlook");
   const bestText = best
-    ? `Best: ${hourLabel(best.start.time_utc)}${best.end !== best.start ? "–" + hourLabel(new Date(new Date(best.end.time_utc).getTime() + 3600e3).toISOString()) : ""} · ${TIER[best.tier]}`
+    ? `Best: ${hourLabel(best.start.time_utc)}${best.end !== best.start ? "–" + hourLabel(new Date(new Date(best.end.time_utc).getTime() + 3600e3).toISOString()) : ""} · ${TIER[best.tier]}${best.hiTide ? " · around high tide" : ""}`
     : (rows.length ? "No good window this day" : "No hourly forecast for this day yet");
   const show = rows.filter(h => { const n = hourNum(h.time_utc); return n >= 5 && n <= 21; });
   const inBest = h => best && h.time_utc >= best.start.time_utc && h.time_utc <= best.end.time_utc;

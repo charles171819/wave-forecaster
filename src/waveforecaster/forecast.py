@@ -97,16 +97,27 @@ def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | Non
     return "small" if size == "small" else "good"
 
 
+HIGH_TIDE_BEST = {"crescent", "westport"}   # Charlie: both are best around high tide
+
+
 def spot_days(buoy: dict, key: str) -> list[dict]:
-    """Best tier per local day: hourly model for the next ~2 days, then the outlook.
+    """Best tier per local day from the hourly ratings (model ~2 days, outlook hours to day 7),
+    then the daily outlook for days beyond that.
 
     A day's tier must hold for at least 2 daylight hours in a row, so one
     in-between hour doesn't paint the whole day green."""
     by_day: dict = {}
-    for h in buoy["hours"]:
-        t = pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)
-        if 7 <= t.hour <= 17:
-            by_day.setdefault(str(t.date()), []).append(h)
+    model_days = set()
+    for src, rows in (("buoy model", buoy["hours"]), ("outlook", buoy.get("hours_ext", []))):
+        for h in rows:
+            t = pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)
+            d = str(t.date())
+            if src == "buoy model":
+                model_days.add(d)
+            elif d in model_days:
+                continue
+            if 7 <= t.hour <= 17:
+                by_day.setdefault(d, []).append(h)
     days: dict = {}
     for d, hs in by_day.items():
         ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
@@ -117,7 +128,8 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         h = hs[i]
         tr = next(k for k, v in RANK.items() if v == best_rank)
         days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
-                   "period_s": round(h["period_s"]), "source": "buoy model"}
+                   "period_s": round(h["period_s"]),
+                   "source": "buoy model" if d in model_days else "outlook"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
             continue
@@ -347,7 +359,8 @@ def build() -> dict:
         "spots": {k: {"name": s.name, "station": s.station, "kind": s.kind, "notes": s.notes,
                       "min_ft": round(s.min_height_m * M_TO_FT),
                       "good_ft": round(s.good_height_m * M_TO_FT),
-                      "min_period_s": s.min_period_s}
+                      "min_period_s": s.min_period_s,
+                      "high_tide_best": k in HIGH_TIDE_BEST}
                   for k, s in SPOTS.items()},
     }
 
