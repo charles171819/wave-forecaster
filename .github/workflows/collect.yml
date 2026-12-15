@@ -85,3 +85,5 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
         id: deploy
+        # A GitHub-side hiccup here shouldn't send a failure email; the next hourly run redeploys.
+        continue-on-error: true
