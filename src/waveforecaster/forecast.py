@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from . import outlook, seastate, tides, wind
+from . import outlook, seastate, tides, verify, wind
 from .config import OUTLOOK_POINTS, REPO_ROOT, STATIONS, TARGET_STATION, TARGETS, TIDE_STATIONS
 from .features import HORIZONS, build_dataset, to_hourly
 from .spots import SPOTS, energy_kj, is_offshore, period_note, size_label, spot_notes, spots_for, tide_note
@@ -199,6 +199,20 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
     grid = grid.reindex(range(0, max(HORIZONS) + 1)).interpolate()
     grid.index = [now_hour + pd.Timedelta(hours=h) for h in grid.index]
 
+    # Live verification: save the raw forecast, score past ones, and once enough
+    # have verified, remove the recent average error (running bias correction).
+    raw = [{"issued_utc": now_hour.strftime("%Y-%m-%dT%H:%MZ"),
+            "valid_utc": (now_hour + pd.Timedelta(hours=lead)).strftime("%Y-%m-%dT%H:%MZ"),
+            "lead_h": lead, "wave_m": round(float(grid.iloc[lead]["mid"]), 3),
+            "wave_lo_m": round(float(grid.iloc[lead]["lo"]), 3), "wave_hi_m": round(float(grid.iloc[lead]["hi"]), 3)}
+           for lead in verify.LEADS if lead < len(grid)]
+    v = verify.verified(station, hourly[station]["wave_height_m"])
+    scorecard = verify.score(v)
+    corr = verify.correction(scorecard)
+    shift = np.array([verify.correction_at(corr, h) for h in range(len(grid))])
+    for c in ("lo", "mid", "hi"):
+        grid[c] = np.clip(grid[c].to_numpy() - shift, 0, None)
+
     hours = hour_records(grid, spots, tide, winds, tide_range)
 
     daily = daily_outlook(station, spots, om) if om is not None else []
@@ -219,6 +233,10 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         "thresholds_ft": sorted({round(s.min_height_m * M_TO_FT) for s in spots}
                                 | {round(s.good_height_m * M_TO_FT) for s in spots}),
         "metrics_24h": metrics["24h"],
+        "scorecard": scorecard,  # live accuracy, last 30 days
+        "bias_correction_m": {f"{k}h": round(x, 3) for k, x in corr.items() if k},
+        "past_24h": verify.past_forecasts(v),
+        "_archive": raw,
         "outlook": daily,
     }
 
@@ -337,6 +355,8 @@ def build() -> dict:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     data = build()
+    for station, b in data["buoys"].items():
+        verify.archive(station, b.pop("_archive", []))
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "forecast.json").write_text(json.dumps(data, indent=1))
     for key, spot in SPOTS.items():

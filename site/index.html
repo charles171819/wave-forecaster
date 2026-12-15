@@ -191,7 +191,8 @@ function deep(data, key) {
     ${later ? `<h3>Days 3–15 (ECMWF wave model, less certain)</h3><div class="outlook">${later}</div>` : ""}
     <h3>Wave height at the buoy (ft)</h3>
     <div class="chart-wrap"><svg id="chart-${key}" role="img" aria-label="Observed and forecast wave height"></svg><div class="tip" id="tip-${key}"></div></div>
-    <div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% range</span><span>Dashed: thresholds</span></div>
+    <div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% range</span><span><i style="background:none;border-top:2px dashed var(--series-1);height:0;width:14px;vertical-align:3px"></i>Forecast made 24 h earlier</span><span>Gray dashed: thresholds</span></div>
+    ${scoreText(b)}
     <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.</div>
   </div>`;
 }
@@ -214,6 +215,7 @@ function chart(buoy, key) {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const obs = buoy.observed.map(o => ({ t: new Date(o.time_utc), v: o.wave_m * FT }));
   const fc = buoy.hours.map(h => ({ t: new Date(h.time_utc), v: h.wave_m * FT, lo: h.wave_lo_m * FT, hi: h.wave_hi_m * FT }));
+  const past = (buoy.past_24h || []).map(o => ({ t: new Date(o.time_utc), v: o.wave_m * FT }));
   const t0 = (obs[0] || fc[0]).t, t1 = fc[fc.length - 1].t;
   const vmax = Math.max(4, ...buoy.thresholds_ft.map(v => v + 1), ...obs.map(o => o.v), ...fc.map(f => f.hi)) * 1.05;
   const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
@@ -237,13 +239,15 @@ function chart(buoy, key) {
   const band = path(fc, "hi") + fc.slice().reverse().map(p => "L" + x(p.t).toFixed(1) + "," + y(p.lo).toFixed(1)).join("") + "Z";
   const nowX = x(fc[0].t);
   g += `<path d="${band}" fill="var(--band)" opacity="0.8"/>`;
+  if (past.length > 1) g += `<path d="${path(past)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="5 4" opacity="0.8"/>`;
   g += `<path d="${path(obs)}" fill="none" stroke="var(--observed)" stroke-width="2" stroke-linejoin="round"/>`;
   g += `<path d="${path(fc)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`;
   g += `<line x1="${nowX}" x2="${nowX}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-primary)" stroke-width="1"/><text x="${nowX + 4}" y="${m.t + 10}" font-size="11" fill="var(--text-primary)">now</text>`;
   g += `<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-width="1" visibility="hidden"/><circle id="xd" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>`;
   g += `<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="hit"/>`;
   svg.innerHTML = g;
-  const all = [...obs.map(o => ({ ...o, kind: "Observed" })), ...fc.slice(1).map(f => ({ ...f, kind: "Forecast" }))];
+  const pastAt = new Map(past.map(p => [p.t.getTime(), p.v]));
+  const all = [...obs.map(o => ({ ...o, kind: "Observed", was: pastAt.get(o.t.getTime()) })), ...fc.slice(1).map(f => ({ ...f, kind: "Forecast" }))];
   const hit = svg.querySelector("#hit"), xh = svg.querySelector("#xh"), xd = svg.querySelector("#xd");
   const move = ev => {
     const r = svg.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
@@ -253,7 +257,8 @@ function chart(buoy, key) {
     xd.setAttribute("fill", p.kind === "Observed" ? "var(--observed)" : "var(--series-1)");
     tip.style.display = "block";
     tip.innerHTML = `<b>${dayLabel(p.t.toISOString())} ${hourLabel(p.t.toISOString())}</b><br>${p.kind}: ${p.v.toFixed(1)} ft` +
-      (p.lo != null ? `<br>Likely ${p.lo.toFixed(1)}–${p.hi.toFixed(1)} ft` : "");
+      (p.lo != null ? `<br>Likely ${p.lo.toFixed(1)}–${p.hi.toFixed(1)} ft` : "") +
+      (p.was != null ? `<br>Forecast a day earlier: ${p.was.toFixed(1)} ft` : "");
     const left = x(p.t) / W * r.width;
     tip.style.left = Math.min(Math.max(left - 60, 0), r.width - 130) + "px"; tip.style.top = "0px";
   };
@@ -262,6 +267,14 @@ function chart(buoy, key) {
   hit.addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); });
 }
 
+
+function scoreText(b) {
+  const s = (b.scorecard || {})["24h"];
+  if (!s || s.n < 12) return `<div class="note">Live accuracy: collecting. Every forecast is saved and checked against the buoy.</div>`;
+  const days = Math.max(1, Math.round(s.n / 24));
+  const corr = Object.values(b.bias_correction_m || {}).some(x => Math.abs(x) > 0.01) ? " Recent errors are being used to correct the forecast." : "";
+  return `<div class="note">Live accuracy (last ${days} day${days > 1 ? "s" : ""}): 24 h forecasts were off by ${(s.mae_model * FT).toFixed(1)} ft on average, vs ${(s.mae_persistence * FT).toFixed(1)} ft for "waves stay the same".${corr}</div>`;
+}
 
 // ---- Day view: tap a day for an hourly breakdown and the tide graph ----
 const ymd = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");

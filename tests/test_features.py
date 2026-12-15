@@ -92,3 +92,18 @@ def test_alerts_dedupe_and_upgrade():
     assert new_alerts(g, {}) == g
     assert new_alerts(g, {"elwha|2026-12-19": "heads-up"}) == g
     assert new_alerts(g, {"elwha|2026-12-19": "confirmed"}) == []
+
+
+def test_verify_score_and_correction():
+    import pandas as pd
+
+    from waveforecaster import verify
+
+    t = pd.date_range("2026-12-01", periods=100, freq="h", tz="UTC")
+    v = pd.DataFrame({"issued_utc": t, "valid_utc": t + pd.Timedelta(hours=24), "lead_h": 24,
+                      "wave_m": 1.2, "wave_lo_m": 0.8, "wave_hi_m": 1.6, "obs": 1.0, "obs_at_issue": 0.7})
+    sc = verify.score(v)["24h"]
+    assert sc["n"] == 100 and abs(sc["bias_m"] - 0.2) < 1e-9 and sc["mae_persistence"] == 0.3
+    corr = verify.correction({"24h": sc})
+    assert 0 < corr[24] < 0.2 and corr[6] == 0.0  # shrunk; no data at 6 h
+    assert verify.correction({"24h": dict(sc, n=10)})[24] == 0.0  # too few
