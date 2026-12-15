@@ -53,6 +53,24 @@
   .d.t-maybe i { background: var(--maybe); } .d.t-poor i { background: var(--poor); }
   .d b { display: block; color: var(--text-primary); font-size: 12px; font-weight: 600; }
 
+  .d { cursor: pointer; border-radius: 6px; padding: 2px 0; }
+  .d.sel { background: var(--surface-0); outline: 1.5px solid var(--text-primary); }
+  .dayview h3 { margin-top: 12px; }
+  .best { font-size: 14px; font-weight: 600; margin: 2px 0 6px; }
+  .best.none { color: var(--text-secondary); font-weight: 500; }
+  .hrs { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .hrs td { padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: left; color: var(--text-primary); white-space: nowrap; }
+  .hrs td:last-child { text-align: right; color: var(--text-secondary); }
+  .hrs tr.top td { background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .hrs .pill { font-size: 11px; padding: 1px 7px; }
+  .src { font-size: 11px; color: var(--text-secondary); }
+  .tide-line { fill: none; stroke: var(--series-1); stroke-width: 2; }
+  .tide-area { fill: var(--band); opacity: .6; }
+  .night { fill: var(--text-primary); opacity: .06; }
+  .bestband { fill: var(--good); opacity: .18; }
+  .nowline { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .hl text { fill: var(--text-primary); font-size: 11px; font-weight: 600; }
+  .hl circle { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
   .more { padding: 0 12px 14px; border-top: 1px solid var(--line); }
   h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-secondary); font-weight: 600; }
   .buoy { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -138,7 +156,7 @@ function quick(data, key) {
   const days = (b.days[key] || []).slice(0, 7);
   const week = days.map(d => {
     const dt = localDate(d.date);
-    return `<div class="d t-${d.tier}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i></div>`;
+    return `<div class="d t-${d.tier}" data-date="${d.date}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i></div>`;
   }).join("");
   const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
@@ -163,6 +181,7 @@ function deep(data, key) {
   }).join("");
   const tides = (b.tides || []).map(t => `<tr><td>${t.type === "high" ? "High" : "Low"} · ${dayLabel(t.time_utc)} ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" })}</td><td>${(t.height_m * FT).toFixed(1)} ft</td></tr>`).join("");
   return `<div class="more">
+    <div class="dayview" id="dv-${key}"></div>
     <h3>Buoy ${b.station} at ${fmt(b.observed_utc, { weekday: "short", hour: "numeric", minute: "2-digit" })}</h3>
     <div class="buoy"><div><b>${n.wave_ft} ft</b><span class="sub">waves</span></div><div><b>${n.period_s ?? "–"} s</b><span class="sub">period</span></div><div><b>${n.direction_deg}° ${compass(n.direction_deg)}</b><span class="sub">from</span></div></div>
     <h3>Next 48 hours (tap an hour)</h3>
@@ -173,7 +192,6 @@ function deep(data, key) {
     <h3>Wave height at the buoy (ft)</h3>
     <div class="chart-wrap"><svg id="chart-${key}" role="img" aria-label="Observed and forecast wave height"></svg><div class="tip" id="tip-${key}"></div></div>
     <div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% range</span><span>Dashed: thresholds</span></div>
-    ${tides ? `<h3>Tides</h3><table>${tides}</table>` : ""}
     <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.</div>
   </div>`;
 }
@@ -245,9 +263,90 @@ function chart(buoy, key) {
 }
 
 
+// ---- Day view: tap a day for an hourly breakdown and the tide graph ----
+const ymd = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
+const hourNum = iso => Number(fmt(iso, { hour: "numeric", hour12: false })) % 24;
+const DAY_FROM = 6, DAY_TO = 18;   // daylight-ish hours used for "best time"
+
+function bestWindow(rows, key) {
+  const day = rows.filter(h => { const n = hourNum(h.time_utc); return n >= DAY_FROM && n <= DAY_TO; });
+  const top = Math.max(-1, ...day.map(h => RANK[h.spots[key].tier]));
+  if (top < RANK.small) return null;
+  let best = null, cur = null;
+  day.forEach(h => {
+    if (RANK[h.spots[key].tier] === top) { cur = cur ? { ...cur, end: h } : { start: h, end: h, n: 0 }; cur.n++; if (!best || cur.n > best.n) best = cur; }
+    else cur = null;
+  });
+  return { ...best, tier: day.find(h => RANK[h.spots[key].tier] === top).spots[key].tier };
+}
+
+function tideChart(b, date, best) {
+  const tc = b.tide_curve; if (!tc) return "";
+  const t0 = new Date(tc.start_utc).getTime();
+  const pts = tc.height_m.map((v, i) => ({ t: new Date(t0 + i * 3600e3).toISOString(), v }))
+    .filter(p => p.v != null && ymd(p.t) === date);
+  if (pts.length < 6) return "";
+  const W = 340, H = 120, L = 28, R = 8, T = 18, B = 18;
+  const vals = pts.map(p => p.v * FT), lo = Math.floor(Math.min(...vals)) - 0.5, hi = Math.ceil(Math.max(...vals)) + 0.5;
+  const x = h => L + (W - L - R) * h / 24, y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const xs = p => x(hourNum(p.t) + new Date(p.t).getMinutes() / 60);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${xs(p).toFixed(1)},${y(p.v * FT).toFixed(1)}`).join("");
+  const area = line + `L${xs(pts[pts.length - 1]).toFixed(1)},${H - B}L${xs(pts[0]).toFixed(1)},${H - B}Z`;
+  const night = `<rect class="night" x="${x(0)}" y="${T}" width="${x(7.5) - x(0)}" height="${H - T - B}"/><rect class="night" x="${x(16.5)}" y="${T}" width="${x(24) - x(16.5)}" height="${H - T - B}"/>`;
+  const band = best ? `<rect class="bestband" x="${x(hourNum(best.start.time_utc))}" y="${T}" width="${x(hourNum(best.end.time_utc) + 1) - x(hourNum(best.start.time_utc))}" height="${H - T - B}"/>` : "";
+  const hl = (b.tides || []).filter(t => ymd(t.time_utc) === date).map(t => {
+    const hx = x(hourNum(t.time_utc) + new Date(t.time_utc).getMinutes() / 60), hy = y(t.height_m * FT);
+    const lab = `${t.type === "high" ? "H" : "L"} ${(t.height_m * FT).toFixed(1)} ft ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase()}`;
+    const ty = t.type === "high" ? hy - 6 : hy + 14;
+    const anchor = hx < L + 40 ? "start" : hx > W - 50 ? "end" : "middle";
+    return `<g class="hl"><circle cx="${hx}" cy="${hy}" r="3.5"/><text x="${hx}" y="${ty}" text-anchor="${anchor}">${lab}</text></g>`;
+  }).join("");
+  const now = new Date().toISOString();
+  const nowl = ymd(now) === date ? `<line class="nowline" x1="${xs({ t: now })}" x2="${xs({ t: now })}" y1="${T}" y2="${H - B}"/>` : "";
+  const ticks = [0, 6, 12, 18, 24].map(h => `<text x="${x(h)}" y="${H - 4}" text-anchor="middle">${h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? h + "a" : (h - 12) + "p"}</text>`).join("");
+  const yt = [lo + 0.5, (lo + hi) / 2, hi - 0.5].map(v => `<text x="${L - 4}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(0)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tide height through the day">${night}${band}<path class="tide-area" d="${area}"/><path class="tide-line" d="${line}"/>${nowl}${hl}<g class="axis">${ticks}${yt}</g></svg>
+    <div class="legend"><span><i style="background:var(--band)"></i>Tide (ft)</span><span><i style="background:var(--good);opacity:.4"></i>Best time</span><span><i style="background:var(--text-primary);opacity:.15"></i>Dark</span></div>`;
+}
+
+function renderDay(data, key, date) {
+  const s = data.spots[key], b = data.buoys[s.station];
+  const rows = [...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === date);
+  const el = document.getElementById(`dv-${key}`); if (!el) return;
+  document.querySelectorAll(`details.spot[data-key="${key}"] .d`).forEach(d => d.classList.toggle("sel", d.dataset.date === date));
+  const title = localDate(date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  const best = bestWindow(rows, key);
+  const fromOutlook = rows.length && rows.every(h => h.src === "outlook");
+  const bestText = best
+    ? `Best: ${hourLabel(best.start.time_utc)}${best.end !== best.start ? "–" + hourLabel(new Date(new Date(best.end.time_utc).getTime() + 3600e3).toISOString()) : ""} · ${TIER[best.tier]}`
+    : (rows.length ? "No good window this day" : "No hourly forecast for this day yet");
+  const show = rows.filter(h => { const n = hourNum(h.time_utc); return n >= 5 && n <= 21; });
+  const inBest = h => best && h.time_utc >= best.start.time_utc && h.time_utc <= best.end.time_utc;
+  const table = show.map(h => {
+    const sp = h.spots[key], ft = h.wave_m * FT;
+    const wind = h.wind_kt == null ? "–" : `${Math.round(h.wind_kt)} kt ${h.wind_dir_deg == null ? "" : compass(h.wind_dir_deg)}`;
+    const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
+    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span></td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td>${wind}</td><td>${tide}</td></tr>`;
+  }).join("");
+  el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
+    <div class="best ${best ? "" : "none"}">${bestText}</div>
+    ${tideChart(b, date, best)}
+    ${table ? `<table class="hrs"><tr><td class="src">Time</td><td class="src">Rating</td><td class="src">Buoy</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table>` : ""}`;
+}
+
+function openSpot(data, el) {
+  const key = el.dataset.key;
+  if (el.querySelector(".more")) return;
+  el.insertAdjacentHTML("beforeend", deep(data, key));
+  showDetail(data, key, 0);
+  el.querySelectorAll(".cell").forEach(c => c.addEventListener("click", () => showDetail(data, key, +c.dataset.i)));
+  chart(data.buoys[data.spots[key].station], key);
+  renderDay(data, key, ymd(new Date().toISOString()));
+}
+
 fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   document.getElementById("updated").textContent =
-    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot for details";
+    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot or a day for details";
   const order = data.order || Object.keys(data.buoys);
   let html = "", lastRegion = null;
   order.forEach(st => {
@@ -260,14 +359,14 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
   });
   document.getElementById("content").innerHTML = html;
   document.querySelectorAll("details.spot").forEach(el => {
-    el.addEventListener("toggle", () => {
-      const key = el.dataset.key;
-      if (!el.open || el.querySelector(".more")) return;
-      el.insertAdjacentHTML("beforeend", deep(data, key));
-      showDetail(data, key, 0);
-      el.querySelectorAll(".cell").forEach(c => c.addEventListener("click", () => showDetail(data, key, +c.dataset.i)));
-      chart(data.buoys[data.spots[key].station], key);
-    });
+    el.addEventListener("toggle", () => { if (el.open) openSpot(data, el); });
+    // Tap a day in the week bar: open the spot on that day's hourly breakdown.
+    el.querySelectorAll(".d").forEach(d => d.addEventListener("click", e => {
+      e.preventDefault(); e.stopPropagation();
+      el.open = true; openSpot(data, el);
+      renderDay(data, el.dataset.key, d.dataset.date);
+      el.querySelector(".dayview").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   });
   // Link straight to a spot, e.g. ...#crescent
   const target = document.querySelector(`details.spot[data-key="${location.hash.slice(1)}"]`);

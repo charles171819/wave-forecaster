@@ -133,28 +133,8 @@ def status(p: float) -> str:
     return "waves" if p >= WAVES_P else "maybe" if p >= MAYBE_P else "flat"
 
 
-def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
-                  winds: pd.DataFrame | None = None, om: pd.DataFrame | None = None,
-                  tide_range: dict | None = None) -> dict:
-    feats_row, row, now_hour = latest_features(hourly, station)
-    spots = spots_for(station)
-    cal_path = MODELS_DIR / station / "ec_calibration.json"
-    cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
-    ec = seastate.features(seastate.calibrate(om, cal)) if om is not None else None
-    preds = predict(station, feats_row, ec, now_hour)
-    # Hour 0 = what the buoy reads now; interpolate between model horizons.
-    obs_h = float(row["t_wvht"])
-    # Dominant period flips between wind-sea and swell peaks reading to reading;
-    # use the median of the last 3 hours so "now" doesn't flicker.
-    recent_p = hourly[station]["dominant_period_s"].loc[:now_hour].dropna().tail(3)
-    obs_p = float(recent_p.median()) if len(recent_p) else float(row.get("t_dominant_period_s", np.nan))
-    obs_dir = float(np.rad2deg(np.arctan2(row["t_wave_dir_deg_sin"], row["t_wave_dir_deg_cos"])) % 360)
-    zero = {"h": 0, "lo": obs_h, "mid": obs_h, "hi": obs_h, "period": obs_p,
-            **{f"p_{s.key}": float(s.has_waves(obs_h, obs_p, obs_dir)) for s in spots}}
-    grid = pd.concat([pd.DataFrame([zero]), preds]).set_index("h")
-    grid = grid.reindex(range(0, max(HORIZONS) + 1)).interpolate()
-    grid.index = [now_hour + pd.Timedelta(hours=h) for h in grid.index]
-
+def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range) -> list[dict]:
+    """One record per hour: waves, wind, tide and each spot's rating."""
     hours = []
     for t, g in grid.iterrows():
         tide_m = None if tide is None or np.isnan(tide.get(t, np.nan)) else round(float(tide[t]), 2)
@@ -194,8 +174,35 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
             sp["tier"] = tier(sp["status"], sp["size"], wind_kt, wind_dir, spot, rec["wave_m"],
                               gust_kt, leftover)
         hours.append(rec)
+    return hours
+
+
+def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
+                  winds: pd.DataFrame | None = None, om: pd.DataFrame | None = None,
+                  tide_range: dict | None = None) -> dict:
+    feats_row, row, now_hour = latest_features(hourly, station)
+    spots = spots_for(station)
+    cal_path = MODELS_DIR / station / "ec_calibration.json"
+    cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
+    ec = seastate.features(seastate.calibrate(om, cal)) if om is not None else None
+    preds = predict(station, feats_row, ec, now_hour)
+    # Hour 0 = what the buoy reads now; interpolate between model horizons.
+    obs_h = float(row["t_wvht"])
+    # Dominant period flips between wind-sea and swell peaks reading to reading;
+    # use the median of the last 3 hours so "now" doesn't flicker.
+    recent_p = hourly[station]["dominant_period_s"].loc[:now_hour].dropna().tail(3)
+    obs_p = float(recent_p.median()) if len(recent_p) else float(row.get("t_dominant_period_s", np.nan))
+    obs_dir = float(np.rad2deg(np.arctan2(row["t_wave_dir_deg_sin"], row["t_wave_dir_deg_cos"])) % 360)
+    zero = {"h": 0, "lo": obs_h, "mid": obs_h, "hi": obs_h, "period": obs_p,
+            **{f"p_{s.key}": float(s.has_waves(obs_h, obs_p, obs_dir)) for s in spots}}
+    grid = pd.concat([pd.DataFrame([zero]), preds]).set_index("h")
+    grid = grid.reindex(range(0, max(HORIZONS) + 1)).interpolate()
+    grid.index = [now_hour + pd.Timedelta(hours=h) for h in grid.index]
+
+    hours = hour_records(grid, spots, tide, winds, tide_range)
 
     daily = daily_outlook(station, spots, om) if om is not None else []
+    hours_ext = outlook_hours(station, om, grid.index.max(), spots, tide, winds, tide_range)
 
     recent = hourly[station]["wave_height_m"].loc[now_hour - pd.Timedelta(hours=48):now_hour].dropna()
     metrics = json.loads((REPO_ROOT / "reports" / f"metrics_{station}.json").read_text())["horizons"]
@@ -205,6 +212,8 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         "now": {"wave_m": round(obs_h, 2), "wave_ft": round(obs_h * M_TO_FT, 1),
                 "period_s": None if np.isnan(obs_p) else obs_p, "direction_deg": round(obs_dir)},
         "hours": hours,
+        # Hourly beyond the 48 h buoy model, from the ECMWF-based outlook (days 3-7).
+        "hours_ext": hours_ext,
         "observed": [{"time_utc": t.strftime("%Y-%m-%dT%H:%MZ"), "wave_m": round(v, 2)}
                      for t, v in recent.items()],
         "thresholds_ft": sorted({round(s.min_height_m * M_TO_FT) for s in spots}
@@ -212,6 +221,30 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         "metrics_24h": metrics["24h"],
         "outlook": daily,
     }
+
+
+EXT_DAYS = 7
+
+
+def outlook_hours(station: str, om: pd.DataFrame | None, after: pd.Timestamp, spots, tide,
+                  winds, tide_range) -> list[dict]:
+    """Hourly records after the buoy model ends, out to EXT_DAYS local days, from the outlook."""
+    if om is None:
+        return []
+    try:
+        pred = outlook.predict(station, MODELS_DIR / station, om).astype(float)
+    except Exception:  # noqa: BLE001 - page still works without it
+        log.exception("outlook hours failed for %s", station)
+        return []
+    end = (pd.Timestamp.now(tz=LOCAL_TZ).normalize() + pd.Timedelta(days=EXT_DAYS)).tz_convert("UTC")
+    grid = pred[(pred.index > after) & (pred.index < end)]
+    for s in spots:  # outlook may lack a classifier: fall back to the rule on the median
+        if f"p_{s.key}" not in grid:
+            grid[f"p_{s.key}"] = s.has_waves(grid["mid"], grid["period"], 300).astype(float)
+    recs = hour_records(grid, spots, tide, winds, tide_range)
+    for r in recs:
+        r["src"] = "outlook"
+    return recs
 
 
 def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
@@ -252,13 +285,15 @@ def build() -> dict:
     hourly = {s: to_hourly(load_station(s)) for s in STATIONS}
     start = pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=12)
     tides_by, hilo_by, range_by = {}, {}, {}
+    # Tide curve from local midnight today, so the day view can draw the whole day.
+    start = min(start, pd.Timestamp.now(tz=LOCAL_TZ).normalize().tz_convert("UTC"))
     for target, tstation in TIDE_STATIONS.items():
         try:
-            tides_by[target] = tides.hourly(start, hours=72, station=tstation)
-            hl = tides.high_low(start - pd.Timedelta(hours=12), hours=84, station=tstation)
+            tides_by[target] = tides.hourly(start, hours=24 * (EXT_DAYS + 1), station=tstation)
+            hl = tides.high_low(start - pd.Timedelta(hours=12), hours=12 + 24 * (EXT_DAYS + 1), station=tstation)
             day = hl["time_utc"].dt.tz_convert(LOCAL_TZ).dt.date
             range_by[target] = hl.groupby(day)["height_m"].agg(lambda x: x.max() - x.min()).to_dict()
-            hilo_by[target] = hl[hl["time_utc"] >= start + pd.Timedelta(hours=12)]
+            hilo_by[target] = hl[hl["time_utc"] >= start]
         except Exception:  # noqa: BLE001 - forecast still useful without tides
             log.exception("tide fetch failed for %s", tstation)
     om_by = {}
@@ -278,6 +313,11 @@ def build() -> dict:
                                        om_by.get(OUTLOOK_POINTS[station]), range_by.get(station))
         for spot in spots_for(station):
             buoys[station].setdefault("days", {})[spot.key] = spot_days(buoys[station], spot.key)
+        tc = tides_by.get(station)
+        # Hourly tide heights (m) for the tide graph: [start time, values...].
+        buoys[station]["tide_curve"] = None if tc is None else {
+            "start_utc": tc.index[0].strftime("%Y-%m-%dT%H:%MZ"),
+            "height_m": [None if pd.isna(v) else round(float(v), 2) for v in tc.to_numpy()]}
         hl = hilo_by.get(station)
         buoys[station]["tides"] = [] if hl is None else [
             {"time_utc": r.time_utc.strftime("%Y-%m-%dT%H:%MZ"), "height_m": r.height_m, "type": r.type}
