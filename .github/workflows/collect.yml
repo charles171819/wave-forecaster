@@ -76,8 +76,12 @@ jobs:
             echo "No new data."
           else
             git commit -m "data: observations + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash
-            git push
+            # If another run pushed meanwhile, keep this run's (newer) data files on conflict.
+            for i in 1 2 3; do
+              git pull --rebase --autostash -X theirs && git push && break
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
           fi
 
       - uses: actions/upload-pages-artifact@v3
