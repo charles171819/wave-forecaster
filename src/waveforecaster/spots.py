@@ -85,8 +85,12 @@ SPOTS: dict[str, Spot] = {
         kind="point",
         min_height_m=2.4,   # ~8 ft (session 2026-02-14: waves at 8-9 ft @ 13 s)
         good_height_m=3.0,
+        # Dec 16 check: from 240-250 deg only ~15% of offshore swell reaches Port Angeles vs ~25-35%
+        # from 260-280; Jordan sits in between. Valentine's Day session worked at ~270-274.
+        swell_dir_range=(255, 360),
         offshore_dir_range=(315, 45),  # faces south: northerly wind is offshore
-        notes=["Vancouver Island. Needs a big swell: about 8 ft or more at the Neah Bay buoy."],
+        notes=["Vancouver Island. Needs a big swell: about 8 ft or more at the Neah Bay buoy, "
+               "from 255° or more (SW swell loses too much getting into the strait)."],
     ),
     "sombrio": Spot(
         key="sombrio",
