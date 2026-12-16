@@ -134,6 +134,7 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
                    "period_s": round(h["period_s"]),
                    "p_waves": None if p_day is None else round(p_day, 2),
+                   "swell_dir_deg": h.get("swell_dir_deg"),
                    "source": "buoy model" if d in model_days else "outlook"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
@@ -316,6 +317,26 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
     return out
 
 
+def add_swell_dir(buoy: dict, om: pd.DataFrame | None) -> None:
+    """Swell direction (deg, coming from) for every hour: the buoy's reading for the current hour,
+    ECMWF's offshore wave direction after that (the buoy-height model doesn't predict direction)."""
+    d = None
+    if om is not None and "wave_direction" in om:
+        d = pd.to_numeric(om["wave_direction"], errors="coerce")
+        d.index = pd.to_datetime(d.index, utc=True)
+        d = d.dropna()
+    now_dir = (buoy.get("now") or {}).get("direction_deg")
+    for i, h in enumerate(buoy["hours"] + buoy.get("hours_ext", [])):
+        v = None
+        if i == 0 and now_dir is not None:
+            v = now_dir
+        elif d is not None and len(d):
+            j = d.index.get_indexer([pd.Timestamp(h["time_utc"])], method="nearest")[0]
+            if abs(d.index[j] - pd.Timestamp(h["time_utc"])) <= pd.Timedelta(hours=2):
+                v = d.iloc[j]
+        h["swell_dir_deg"] = None if v is None or pd.isna(v) else int(round(float(v)))
+
+
 def build() -> dict:
     hourly = {s: to_hourly(load_station(s)) for s in STATIONS}
     start = pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=12)
@@ -346,6 +367,7 @@ def build() -> dict:
             winds = None
         buoys[station] = buoy_forecast(station, hourly, tides_by.get(station), winds,
                                        om_by.get(OUTLOOK_POINTS[station]), range_by.get(station))
+        add_swell_dir(buoys[station], om_by.get(OUTLOOK_POINTS[station]))
         for spot in spots_for(station):
             buoys[station].setdefault("days", {})[spot.key] = spot_days(buoys[station], spot.key)
         tc = tides_by.get(station)
@@ -365,7 +387,8 @@ def build() -> dict:
                       "min_ft": round(s.min_height_m * M_TO_FT),
                       "good_ft": round(s.good_height_m * M_TO_FT),
                       "min_period_s": s.min_period_s,
-                      "high_tide_best": k in HIGH_TIDE_BEST}
+                      "high_tide_best": k in HIGH_TIDE_BEST,
+                      "dir_range": list(s.swell_dir_range) if s.swell_dir_range else None}
                   for k, s in SPOTS.items()},
     }
 

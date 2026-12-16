@@ -29,6 +29,19 @@
   .sub { color: var(--text-secondary); font-size: 13px; }
   .key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); margin: 10px 0 4px; }
   .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .sw { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .sw svg { width: 14px; height: 14px; flex: none; }
+  .sw path { fill: currentColor; }
+  .sw-in { color: var(--good); } .sw-out { color: var(--text-secondary); } .sw-na { color: var(--series-1); }
+  .d .sw { justify-content: center; margin-top: 1px; } .d .sw svg { width: 12px; height: 12px; }
+  .bestbet { display: block; text-decoration: none; color: var(--text-primary); background: var(--surface-1);
+    border: 1px solid var(--line); border-left: 6px solid var(--good); border-radius: 12px;
+    padding: 12px 14px; margin: 12px 0 4px; cursor: pointer; }
+  .bestbet.none { border-left-color: var(--flat); }
+  .bestbet .lbl { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+  .bestbet .big { font-size: 20px; font-weight: 700; margin: 2px 0; }
+  .bestbet .meta { font-size: 13px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  @media (min-width: 640px) { .bestbet .big { font-size: 24px; } }
   .region { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); margin: 18px 4px 6px; }
 
   details.spot { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
@@ -65,6 +78,9 @@
   .hrs td:last-child { text-align: right; color: var(--text-secondary); }
   .hrs tr.top td { background: color-mix(in srgb, var(--good) 12%, transparent); }
   .hrs .pill { font-size: 11px; padding: 1px 7px; }
+  .hrs .sw { vertical-align: -2px; margin-left: 2px; }
+  .hrwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 480px) { .hrs { font-size: 12px; } .hrs td { padding: 4px 1px; } .hrs .pct { margin-left: 2px; } }
   .src { font-size: 11px; color: var(--text-secondary); }
   .tide-line { fill: none; stroke: var(--series-1); stroke-width: 2; }
   .tide-area { fill: var(--band); opacity: .6; }
@@ -113,6 +129,7 @@
 <main>
   <h1>Surf Forecast</h1>
   <div class="sub" id="updated">Loading…</div>
+  <div id="bestbet"></div>
   <div class="key">
     <span><i style="background:var(--good)"></i>Good</span>
     <span><i style="background:var(--small)"></i>Small</span>
@@ -134,6 +151,39 @@ const RANK = { good: 4, small: 3, maybe: 2, poor: 1, flat: 0 };
 const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", "46211": "Washington coast", "46224": "San Diego", "46258": "San Diego", "46254": "San Diego" };
 const compass = d => ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d / 22.5) % 16];
 const localDate = s => new Date(s + "T12:00:00");
+const inWindow = (deg, r) => !r ? null : (r[0] <= r[1] ? deg >= r[0] && deg < r[1] : deg >= r[0] || deg < r[1]);
+// Swell arrow: points where the swell is heading; green when it's in the spot's working window.
+function swellArrow(deg, key, data, withText = true) {
+  if (deg == null) return "";
+  const r = data.spots[key].dir_range, ok = inWindow(deg, r);
+  const cls = ok === null ? "sw-na" : ok ? "sw-in" : "sw-out";
+  const tip = `Swell from ${deg}° ${compass(deg)}` + (ok === null ? "" : ok ? " · in this spot's window" : ` · outside this spot's window (${r[0]}°+)`);
+  return `<span class="sw ${cls}" title="${tip}"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>${withText ? `${deg}° ${compass(deg)}` : ""}</span>`;
+}
+
+// The single best spot-day in the next week: highest rating, then most likely, then soonest.
+function bestBet(data) {
+  const today = ymd(new Date().toISOString());
+  let best = null;
+  Object.keys(data.spots).forEach(key => {
+    const b = data.buoys[data.spots[key].station]; if (!b) return;
+    (b.days[key] || []).slice(0, 8).forEach(d => {
+      if (d.date < today || !["good", "small"].includes(d.tier)) return;
+      const score = [RANK[d.tier], d.p_waves ?? 0.5, -Date.parse(d.date)];
+      if (!best || score[0] > best.score[0] || (score[0] === best.score[0] && (score[1] > best.score[1] + 0.05 ||
+          (Math.abs(score[1] - best.score[1]) <= 0.05 && score[2] > best.score[2])))) best = { key, d, score };
+    });
+  });
+  if (!best) return `<div class="bestbet none"><div class="lbl">Best bet this week</div><div class="big">Nothing worth the drive yet</div><div class="meta">Every spot looks flat, small or blown out for the next 7 days.</div></div>`;
+  const { key, d } = best, s = data.spots[key], b = data.buoys[s.station];
+  const rows = [...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === d.date);
+  const w = bestWindow(rows, key, data);
+  const when = w ? `${hourLabel(w.start.time_utc)}–${hourLabel(new Date(new Date(w.end.time_utc).getTime() + 3600e3).toISOString())}` : "";
+  const day = localDate(d.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  return `<a class="bestbet" href="#${key}" data-key="${key}" data-date="${d.date}"><div class="lbl">Best bet this week</div>
+    <div class="big">${s.name} · ${day}</div>
+    <div class="meta"><span class="pill t-${d.tier}">${TIER[d.tier]}</span>${when ? `<span>${when}</span>` : ""}<span>${d.wave_ft} ft @ ${d.period_s} s</span>${swellArrow(d.swell_dir_deg, key, data)}${d.p_waves == null ? "" : `<span>${pct(d.p_waves)} chance of waves</span>`}</div></a>`;
+}
 
 function nextText(buoy, key) {
   // Find the next run of good/small hours in the 48 h model.
@@ -161,11 +211,11 @@ function quick(data, key) {
   const days = (b.days[key] || []).slice(0, 7);
   const week = days.map(d => {
     const dt = localDate(d.date);
-    return `<div class="d t-${d.tier}" data-date="${d.date}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s${d.p_waves == null ? "" : " · " + pct(d.p_waves) + " chance of waves"}">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i>${d.p_waves == null ? "" : `<small>${pct(d.p_waves)}</small>`}</div>`;
+    return `<div class="d t-${d.tier}" data-date="${d.date}" title="${TIER[d.tier]} · ${d.wave_ft} ft @ ${d.period_s} s${d.p_waves == null ? "" : " · " + pct(d.p_waves) + " chance of waves"}">${dt.toLocaleDateString("en-US", { weekday: "short" })}<b>${dt.getDate()}</b><i></i>${d.p_waves == null ? "" : `<small>${pct(d.p_waves)}</small>`}${swellArrow(d.swell_dir_deg, key, data, false)}</div>`;
   }).join("");
   const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
-    <div class="next">${nextText(b, key)}</div><div class="week">${week}</div>`;
+    <div class="next">${nextText(b, key)}${b.now && b.now.direction_deg != null ? ` · swell ${swellArrow(b.now.direction_deg, key, data)}` : ""}</div><div class="week">${week}</div>`;
 }
 
 function deep(data, key) {
@@ -284,7 +334,7 @@ function scoreText(b) {
 // ---- Day view: tap a day for an hourly breakdown and the tide graph ----
 const ymd = iso => fmt(iso, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
 const hourNum = iso => Number(fmt(iso, { hour: "numeric", hour12: false })) % 24;
-const DAY_FROM = 6, DAY_TO = 18;   // daylight-ish hours used for "best time"
+const DAY_FROM = 7, DAY_TO = 16;   // winter daylight hours used for "best time"
 
 function bestWindow(rows, key, data) {
   const day = rows.filter(h => { const n = hourNum(h.time_utc); return n >= DAY_FROM && n <= DAY_TO; });
@@ -349,12 +399,12 @@ function renderDay(data, key, date) {
     const sp = h.spots[key], ft = h.wave_m * FT;
     const wind = h.wind_kt == null ? "–" : `${Math.round(h.wind_kt)} kt ${h.wind_dir_deg == null ? "" : compass(h.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
-    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td>${wind}</td><td>${tide}</td></tr>`;
+    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s ${swellArrow(h.swell_dir_deg, key, data, false)}</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
   el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
     <div class="best ${best ? "" : "none"}">${bestText}</div>
     ${tideChart(b, date, best)}
-    ${table ? `<table class="hrs"><tr><td class="src">Time</td><td class="src">Rating · chance of waves</td><td class="src">Buoy</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table>` : ""}`;
+    ${table ? `<div class="hrwrap"><table class="hrs"><tr><td class="src">Time</td><td class="src">Rating · chance of waves</td><td class="src">Buoy · swell</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table></div>` : ""}`;
 }
 
 function openSpot(data, el) {
@@ -381,6 +431,7 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
     keys.forEach(k => { html += `<details class="spot" data-key="${k}"><summary>${quick(data, k)}</summary></details>`; });
   });
   document.getElementById("content").innerHTML = html;
+  document.getElementById("bestbet").innerHTML = bestBet(data);
   document.querySelectorAll("details.spot").forEach(el => {
     el.addEventListener("toggle", () => { if (el.open) openSpot(data, el); });
     // Tap a day in the week bar: open the spot on that day's hourly breakdown.
@@ -390,6 +441,13 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
       renderDay(data, el.dataset.key, d.dataset.date);
       el.querySelector(".dayview").scrollIntoView({ behavior: "smooth", block: "start" });
     }));
+  });
+  const bb = document.querySelector(".bestbet[data-key]");
+  if (bb) bb.addEventListener("click", e => {
+    e.preventDefault();
+    const el = document.querySelector(`details.spot[data-key="${bb.dataset.key}"]`);
+    el.open = true; openSpot(data, el); renderDay(data, bb.dataset.key, bb.dataset.date);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   // Link straight to a spot, e.g. ...#crescent
   const target = document.querySelector(`details.spot[data-key="${location.hash.slice(1)}"]`);
