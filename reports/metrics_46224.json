@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 82677,
-      "n_test": 17061,
+      "n_test": 17063,
       "best_iteration": 999,
       "mae_model": 0.064,
       "mae_persistence": 0.071,
@@ -29,7 +29,7 @@
     },
     "6h": {
       "n_train": 82633,
-      "n_test": 17055,
+      "n_test": 17057,
       "best_iteration": 983,
       "mae_model": 0.083,
       "mae_persistence": 0.1,
@@ -53,7 +53,7 @@
     },
     "12h": {
       "n_train": 82582,
-      "n_test": 17043,
+      "n_test": 17045,
       "best_iteration": 772,
       "mae_model": 0.098,
       "mae_persistence": 0.139,
@@ -63,7 +63,7 @@
       "mae_improvement_vs_persistence_pct": 29.7,
       "trend_accuracy_model": 0.857,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
-      "interval_80_coverage": 0.609,
+      "interval_80_coverage": 0.61,
       "interval_80_mean_width_m": 0.198,
       "big_threshold_m": 1.5,
       "n_test_big": 1016,
@@ -77,7 +77,7 @@
     },
     "18h": {
       "n_train": 82552,
-      "n_test": 17031,
+      "n_test": 17033,
       "best_iteration": 623,
       "mae_model": 0.107,
       "mae_persistence": 0.168,
@@ -101,7 +101,7 @@
     },
     "24h": {
       "n_train": 82528,
-      "n_test": 17019,
+      "n_test": 17021,
       "best_iteration": 575,
       "mae_model": 0.114,
       "mae_persistence": 0.189,
@@ -125,7 +125,7 @@
     },
     "36h": {
       "n_train": 82481,
-      "n_test": 16995,
+      "n_test": 16997,
       "best_iteration": 536,
       "mae_model": 0.127,
       "mae_persistence": 0.228,
@@ -149,7 +149,7 @@
     },
     "48h": {
       "n_train": 82433,
-      "n_test": 16971,
+      "n_test": 16973,
       "best_iteration": 345,
       "mae_model": 0.131,
       "mae_persistence": 0.254,
@@ -186,10 +186,10 @@
   },
   "outlook": {
     "n_train": 16102,
-    "n_test": 8309,
+    "n_test": 8311,
     "mae_outlook": 0.107,
     "mae_scaled_raw_model": 0.124,
-    "mae_unscaled_raw_model": 0.229,
+    "mae_unscaled_raw_model": 0.23,
     "corr_outlook": 0.911,
     "interval_80_coverage": 0.715,
     "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",
