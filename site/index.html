@@ -78,7 +78,9 @@
   .hrs td:last-child { text-align: right; color: var(--text-secondary); }
   .hrs tr.top td { background: color-mix(in srgb, var(--good) 12%, transparent); }
   .hrs .pill { font-size: 11px; padding: 1px 7px; }
-  .hrs .sw { vertical-align: -2px; margin-left: 2px; }
+  .hrs td.swc { padding-right: 6px; }
+  .hrs .sw { display: inline; white-space: nowrap; }
+  .hrs .sw svg { display: inline-block; vertical-align: -2px; margin-right: 2px; }
   .hrwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   @media (max-width: 480px) { .hrs { font-size: 12px; } .hrs td { padding: 4px 1px; } .hrs .pct { margin-left: 2px; } }
   .src { font-size: 11px; color: var(--text-secondary); }
@@ -87,8 +89,8 @@
   .night { fill: var(--text-primary); opacity: .06; }
   .bestband { fill: var(--good); opacity: .18; }
   .nowline { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 3 3; }
-  .hl text { fill: var(--text-primary); font-size: 9px; font-weight: 600; }
-  [id^="dv-"] svg { display: block; width: 100%; max-width: 420px; }   /* don't let labels blow up on wide screens */
+  .hl text { fill: var(--text-primary); font-size: 9px; font-weight: 600; paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round; }
+  [id^="dv-"] svg[role="img"] { display: block; width: 100%; max-width: 420px; }   /* don't let labels blow up on wide screens */
   .hl circle { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
   .more { padding: 0 12px 14px; border-top: 1px solid var(--line); }
   h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-secondary); font-weight: 600; }
@@ -370,7 +372,7 @@ function tideChart(b, date, best) {
   const hl = (b.tides || []).filter(t => ymd(t.time_utc) === date).map(t => {
     const hx = x(hourNum(t.time_utc) + new Date(t.time_utc).getMinutes() / 60), hy = y(t.height_m * FT);
     const lab = `${t.type === "high" ? "H" : "L"} ${(t.height_m * FT).toFixed(1)} ft ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" }).replace(" ", "").toLowerCase()}`;
-    const ty = t.type === "high" ? hy - 6 : hy + 14;
+    const ty = t.type === "high" ? hy - 6 : (hy + 14 > H - B - 2 ? hy - 8 : hy + 14);   // keep low labels off the time axis
     const anchor = hx < L + 40 ? "start" : hx > W - 50 ? "end" : "middle";
     return `<g class="hl"><circle cx="${hx}" cy="${hy}" r="3.5"/><text x="${hx}" y="${ty}" text-anchor="${anchor}">${lab}</text></g>`;
   }).join("");
@@ -399,12 +401,12 @@ function renderDay(data, key, date) {
     const sp = h.spots[key], ft = h.wave_m * FT;
     const wind = h.wind_kt == null ? "–" : `${Math.round(h.wind_kt)} kt ${h.wind_dir_deg == null ? "" : compass(h.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
-    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s ${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
+    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
   el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
     <div class="best ${best ? "" : "none"}">${bestText}</div>
     ${tideChart(b, date, best)}
-    ${table ? `<div class="hrwrap"><table class="hrs"><tr><td class="src">Time</td><td class="src">Rating · chance of waves</td><td class="src">Buoy · swell</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table></div>` : ""}`;
+    ${table ? `<div class="hrwrap"><table class="hrs"><tr><td class="src">Time</td><td class="src">Rating · chance</td><td class="src">Buoy</td><td class="src">Swell</td><td class="src">Wind</td><td class="src">Tide</td></tr>${table}</table></div>` : ""}`;
 }
 
 function openSpot(data, el) {
