@@ -112,12 +112,14 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         for h in rows:
             t = pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)
             d = str(t.date())
+            if not 7 <= t.hour <= 17:
+                continue
+            # a day the buoy model covers in daylight uses only the model's hours
             if src == "buoy model":
                 model_days.add(d)
             elif d in model_days:
                 continue
-            if 7 <= t.hour <= 17:
-                by_day.setdefault(d, []).append(h)
+            by_day.setdefault(d, []).append(h)
     days: dict = {}
     for d, hs in by_day.items():
         ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
