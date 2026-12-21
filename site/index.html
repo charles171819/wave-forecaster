@@ -42,6 +42,7 @@
   .bestbet .big { font-size: 20px; font-weight: 700; margin: 2px 0; }
   .bestbet .meta { font-size: 13px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
   @media (min-width: 640px) { .bestbet .big { font-size: 24px; } }
+  .stale { font-size: 12px; color: var(--text-primary); background: color-mix(in srgb, var(--maybe) 18%, transparent); border-radius: 8px; padding: 6px 8px; margin: 6px 0 2px; }
   .region { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); margin: 18px 4px 6px; }
 
   details.spot { background: var(--surface-1); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
@@ -217,7 +218,8 @@ function quick(data, key) {
   }).join("");
   const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
-    <div class="next">${nextText(b, key)}${b.now && b.now.direction_deg != null ? ` · swell ${swellArrow(b.now.direction_deg, key, data)}` : ""}</div><div class="week">${week}</div>`;
+    ${b.stale ? `<div class="stale">Buoy ${b.station} wave sensor offline since ${fmt(b.observed_utc, { weekday: "short", hour: "numeric" })}: forecast uses the ECMWF wave model only, so it's less certain.</div>` : ""}
+    <div class="next">${nextText(b, key)}${!b.stale && b.now && b.now.direction_deg != null ? ` · swell ${swellArrow(b.now.direction_deg, key, data)}` : ""}</div><div class="week">${week}</div>`;
 }
 
 function deep(data, key) {

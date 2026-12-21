@@ -97,6 +97,8 @@ def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | Non
     return "small" if size == "small" else "good"
 
 
+STALE_AFTER_H = 6   # hours without a wave reading before we stop trusting the buoy model
+
 HIGH_TIDE_BEST = {"crescent", "westport"}   # Charlie: both are best around high tide
 
 
@@ -137,7 +139,7 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
                    "period_s": round(h["period_s"]),
                    "p_waves": None if p_day is None else round(p_day, 2),
                    "swell_dir_deg": h.get("swell_dir_deg"),
-                   "source": "buoy model" if d in model_days else "outlook"}
+                   "source": "outlook" if d not in model_days or h.get("src") == "outlook" else "buoy model"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
             continue
@@ -238,10 +240,23 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
     daily = daily_outlook(station, spots, om) if om is not None else []
     hours_ext = outlook_hours(station, om, grid.index.max(), spots, tide, winds, tide_range)
 
+    # If the buoy's wave sensor has gone quiet, its last reading is stale: forecast every hour
+    # from the ECMWF-based outlook instead, and don't archive stale model runs for verification.
+    cur = pd.Timestamp.now(tz="UTC").floor("h")
+    stale = now_hour < cur - pd.Timedelta(hours=STALE_AFTER_H)
+    if stale and om is not None:
+        allh = outlook_hours(station, om, cur - pd.Timedelta(hours=1), spots, tide, winds, tide_range)
+        if allh:
+            cut = cur + pd.Timedelta(hours=max(HORIZONS))
+            hours = [h for h in allh if pd.Timestamp(h["time_utc"]) <= cut]
+            hours_ext = [h for h in allh if pd.Timestamp(h["time_utc"]) > cut]
+            raw = []
+
     recent = hourly[station]["wave_height_m"].loc[now_hour - pd.Timedelta(hours=48):now_hour].dropna()
     metrics = json.loads((REPO_ROOT / "reports" / f"metrics_{station}.json").read_text())["horizons"]
     return {
         "station": station, "name": STATIONS[station],
+        "stale": bool(stale),  # wave sensor silent: hours come from the outlook
         "observed_utc": now_hour.strftime("%Y-%m-%dT%H:%MZ"),
         "now": {"wave_m": round(obs_h, 2), "wave_ft": round(obs_h * M_TO_FT, 1),
                 "period_s": None if np.isnan(obs_p) else obs_p, "direction_deg": round(obs_dir)},
@@ -327,7 +342,7 @@ def add_swell_dir(buoy: dict, om: pd.DataFrame | None) -> None:
         d = pd.to_numeric(om["wave_direction"], errors="coerce")
         d.index = pd.to_datetime(d.index, utc=True)
         d = d.dropna()
-    now_dir = (buoy.get("now") or {}).get("direction_deg")
+    now_dir = None if buoy.get("stale") else (buoy.get("now") or {}).get("direction_deg")
     for i, h in enumerate(buoy["hours"] + buoy.get("hours_ext", [])):
         v = None
         if i == 0 and now_dir is not None:
