@@ -12,6 +12,10 @@ they're flat, because the Strait of Juan de Fuca blocks most open-ocean swell.
 This project forecasts from the buoy right next to the breaks and applies local
 knowledge about each spot.
 
+It installs like an app: open the link on a phone, tap **Get the app**, and it gets
+its own icon, opens full screen, and keeps the last forecast for beaches with no
+signal. Share buttons send the whole page or a single spot.
+
 ## Results
 
 Test period: Jan 2025 – Dec 2026 (data the model never saw in training).
