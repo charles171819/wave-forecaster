@@ -2,9 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strait Surf Forecast</title>
 <meta name="description" content="Machine-learning surf forecast for Pacific Northwest spots from NOAA buoys.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Strait Surf">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strait Surf Forecast">
+<meta property="og:description" content="Are there waves, and when? Updated every hour.">
+<meta property="og:url" content="https://charles171819.github.io/wave-forecaster/">
+<meta property="og:image" content="https://charles171819.github.io/wave-forecaster/icons/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --surface-0: #f6f7f9; --surface-1: #ffffff; --line: #e3e5e8;
@@ -24,7 +38,20 @@
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
          background: var(--surface-0); color: var(--text-primary); }
-  main { max-width: 720px; margin: 0 auto; padding: 16px 12px 40px; }
+  main { max-width: 720px; margin: 0 auto; 
+         padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .top div { display: flex; gap: 8px; }
+  .btn { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+         border: 1px solid var(--line); background: var(--surface-1); color: var(--text-primary); white-space: nowrap; }
+  .btn.main { background: #1c6fcc; border-color: #1c6fcc; color: #fff; }
+  .btn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .btn[hidden], .panel[hidden], .toast[hidden] { display: none; }
+  .panel { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 14px; }
+  .panel ol { margin: 6px 0 0; padding-left: 20px; } .panel li { margin: 4px 0; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
+           background: var(--text-primary); color: var(--surface-0); border-radius: 999px; padding: 10px 18px; font-size: 14px; max-width: 90vw; }
+  .more > .btn { margin-top: 12px; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
   .sub { color: var(--text-secondary); font-size: 13px; }
   .key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); margin: 10px 0 4px; }
@@ -130,8 +157,13 @@
 </head>
 <body>
 <main>
-  <h1>Surf Forecast</h1>
+  <div class="top"><h1>Surf Forecast</h1><div>
+    <button class="btn main" id="install" type="button" aria-expanded="false" aria-controls="install-steps">Get the app</button>
+    <button class="btn" id="share" type="button">Share</button>
+  </div></div>
+  <div class="panel" id="install-steps" hidden></div>
   <div class="sub" id="updated">Loading…</div>
+  <div class="stale" id="saved" role="status" hidden></div>
   <div id="bestbet"></div>
   <div class="key">
     <span><i style="background:var(--good)"></i>Good</span>
@@ -143,6 +175,7 @@
   <div id="content"></div>
   <footer id="footer"></footer>
 </main>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
 const TZ = "America/Los_Angeles";
 const FT = 3.28084;
@@ -240,6 +273,7 @@ function deep(data, key) {
   }).join("");
   const tides = (b.tides || []).map(t => `<tr><td>${t.type === "high" ? "High" : "Low"} · ${dayLabel(t.time_utc)} ${fmt(t.time_utc, { hour: "numeric", minute: "2-digit" })}</td><td>${(t.height_m * FT).toFixed(1)} ft</td></tr>`).join("");
   return `<div class="more">
+    <button class="btn share-spot" type="button">Share ${s.name}</button>
     <div class="dayview" id="dv-${key}"></div>
     <h3>Buoy ${b.station} at ${fmt(b.observed_utc, { weekday: "short", hour: "numeric", minute: "2-digit" })}</h3>
     <div class="buoy"><div><b>${n.wave_ft} ft</b><span class="sub">waves</span></div><div><b>${n.period_s ?? "–"} s</b><span class="sub">period</span></div><div><b>${n.direction_deg}° ${compass(n.direction_deg)}</b><span class="sub">from</span></div></div>
@@ -417,11 +451,15 @@ function openSpot(data, el) {
   el.insertAdjacentHTML("beforeend", deep(data, key));
   showDetail(data, key, 0);
   el.querySelectorAll(".cell").forEach(c => c.addEventListener("click", () => showDetail(data, key, +c.dataset.i)));
+  el.querySelector(".share-spot").addEventListener("click", () => {
+    const now = el.querySelector("summary .pill").textContent.toLowerCase();
+    share(`${data.spots[key].name} surf: ${now}`, "#" + key);
+  });
   chart(data.buoys[data.spots[key].station], key);
   renderDay(data, key, ymd(new Date().toISOString()));
 }
 
-fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
+function render(data) {
   document.getElementById("updated").textContent =
     "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot or a day for details";
   const order = data.order || Object.keys(data.buoys);
@@ -453,15 +491,95 @@ fetch("forecast.json", { cache: "no-store" }).then(r => r.json()).then(data => {
     el.open = true; openSpot(data, el); renderDay(data, bb.dataset.key, bb.dataset.date);
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  // Link straight to a spot, e.g. ...#crescent
-  const target = document.querySelector(`details.spot[data-key="${location.hash.slice(1)}"]`);
-  if (target) { target.open = true; target.scrollIntoView(); }
   const m = data.buoys["46267"].metrics_24h;
   document.getElementById("footer").innerHTML =
     `Built from NOAA buoys, NOAA tides, ECMWF wind (the model Windy uses) and the ECMWF wave model, with machine-learning models trained on years of buoy data. ` +
     `24 h ahead, wave-height error is ${m.mae_improvement_vs_persistence_pct}% lower than assuming the waves stay the same. ` +
     `<a href="https://github.com/charles171819/wave-forecaster">How it works</a>`;
-}).catch(e => { document.getElementById("updated").textContent = "Couldn't load the forecast: " + e; });
+}
+
+// ---- App shell: loading and refreshing, sharing, installing ----
+const $ = id => document.getElementById(id);
+const spotEl = key => document.querySelector(`details.spot[data-key="${CSS.escape(key)}"]`);
+let shown = null, checkedAt = 0, loading = false;
+
+async function load() {
+  if (loading) return;
+  loading = true;
+  try {
+    const res = await fetch("forecast.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("server said " + res.status);
+    const data = await res.json(), first = !shown;
+    if (first || data.generated_utc !== shown) {
+      // Keep the spots (and the day) someone is reading open across a refresh.
+      const open = [...document.querySelectorAll("details.spot[open]")].map(el => [el.dataset.key, (el.querySelector(".d.sel") || { dataset: {} }).dataset.date]);
+      const y = scrollY;
+      render(data);
+      shown = data.generated_utc;
+      open.forEach(([key, date]) => {
+        const el = spotEl(key); if (!el) return;
+        el.open = true; openSpot(data, el);
+        if (date && date >= ymd(new Date().toISOString())) renderDay(data, key, date);
+      });
+      if (first) openLinked(); else scrollTo(0, y);
+    }
+    const offline = res.headers.has("X-Saved-Copy"), old = Date.now() - new Date(data.generated_utc) > 4 * 3600e3;
+    const when = fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" });
+    $("saved").hidden = !(offline || old);
+    $("saved").textContent = offline ? `No signal, or it's very slow. Showing the forecast saved ${when}.` : `This forecast hasn't updated since ${when}, so it may be out of date.`;
+    checkedAt = offline ? 0 : Date.now();
+  } catch (e) {
+    if (!shown) $("updated").textContent = "Couldn't load the forecast. Check your connection and reopen the page. (" + e.message + ")";
+  } finally { loading = false; }
+}
+
+// Link straight to a spot, e.g. ...#crescent
+function openLinked() {
+  const target = location.hash.length > 1 && spotEl(location.hash.slice(1));
+  if (target) { target.open = true; target.scrollIntoView(); }
+}
+
+// An installed app has no reload button, so check for a new forecast whenever it comes back on screen.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - checkedAt > 5 * 60e3) load(); });
+addEventListener("online", load);
+addEventListener("hashchange", openLinked);
+load();
+
+function toast(text) {
+  $("toast").textContent = text; $("toast").hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { $("toast").hidden = true; }, 2500);
+}
+
+async function share(text, hash = "") {
+  const url = location.origin + location.pathname + hash;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Strait Surf Forecast", text, url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast("Link copied"); }
+  catch (e) { toast(url); }
+}
+$("share").addEventListener("click", () => share("Are there waves? Check the surf forecast:"));
+
+// Android and desktop Chrome hand us an install prompt; iPhone has none, so show the steps.
+let installPrompt = null;
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+$("install").hidden = installed;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
+addEventListener("appinstalled", () => { $("install").hidden = true; $("install-steps").hidden = true; });
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+$("install-steps").innerHTML = isIOS
+  ? `<b>Add it to your Home Screen</b><ol><li>Tap Share in the browser bar. In Safari it may be under the ••• menu.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add.</li></ol><div class="note">Don't see it? Open this page in Safari first.</div>`
+  : /Android/.test(navigator.userAgent)
+  ? `<b>Add it to your Home screen</b><ol><li>Open this page in Chrome and tap the ⋮ menu.</li><li>Tap Add to Home screen, then Install.</li></ol>`
+  : `<b>Put it on your phone</b><ol><li>Open this page on your phone.</li><li>Tap Get the app and follow the steps.</li></ol>`;
+$("install").addEventListener("click", async () => {
+  if (installPrompt) { const p = installPrompt; installPrompt = null; p.prompt(); return; }
+  const open = $("install-steps").hidden;
+  $("install-steps").hidden = !open; $("install").setAttribute("aria-expanded", String(open));
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
