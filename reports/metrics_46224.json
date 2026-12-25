@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 82677,
-      "n_test": 17277,
+      "n_test": 17278,
       "best_iteration": 998,
       "mae_model": 0.065,
       "mae_persistence": 0.072,
@@ -29,7 +29,7 @@
     },
     "6h": {
       "n_train": 82633,
-      "n_test": 17271,
+      "n_test": 17272,
       "best_iteration": 983,
       "mae_model": 0.083,
       "mae_persistence": 0.102,
@@ -47,13 +47,13 @@
       "mae_persistence_big": 0.314,
       "tamarack_base_rate": 0.882,
       "tamarack_auc": 0.958,
-      "tamarack_brier": 0.05,
+      "tamarack_brier": 0.0499,
       "tamarack_accuracy": 0.93,
       "tamarack_accuracy_persistence": 0.921
     },
     "12h": {
       "n_train": 82582,
-      "n_test": 17259,
+      "n_test": 17260,
       "best_iteration": 828,
       "mae_model": 0.098,
       "mae_persistence": 0.141,
@@ -77,7 +77,7 @@
     },
     "18h": {
       "n_train": 82552,
-      "n_test": 17247,
+      "n_test": 17248,
       "best_iteration": 509,
       "mae_model": 0.108,
       "mae_persistence": 0.171,
@@ -101,7 +101,7 @@
     },
     "24h": {
       "n_train": 82528,
-      "n_test": 17235,
+      "n_test": 17236,
       "best_iteration": 575,
       "mae_model": 0.114,
       "mae_persistence": 0.192,
@@ -125,7 +125,7 @@
     },
     "36h": {
       "n_train": 82481,
-      "n_test": 17211,
+      "n_test": 17212,
       "best_iteration": 537,
       "mae_model": 0.127,
       "mae_persistence": 0.232,
@@ -149,7 +149,7 @@
     },
     "48h": {
       "n_train": 82433,
-      "n_test": 17187,
+      "n_test": 17188,
       "best_iteration": 346,
       "mae_model": 0.131,
       "mae_persistence": 0.258,
@@ -186,10 +186,10 @@
   },
   "outlook": {
     "n_train": 16102,
-    "n_test": 8525,
+    "n_test": 8526,
     "mae_outlook": 0.107,
     "mae_scaled_raw_model": 0.125,
-    "mae_unscaled_raw_model": 0.234,
+    "mae_unscaled_raw_model": 0.235,
     "corr_outlook": 0.915,
     "interval_80_coverage": 0.719,
     "note": "Mapping skill on ECMWF analysis (hindcast). Real forecasts add ECMWF's own error, which grows with lead time.",

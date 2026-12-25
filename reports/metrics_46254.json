@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 79851,
-      "n_test": 17369,
+      "n_test": 17370,
       "best_iteration": 999,
       "mae_model": 0.056,
       "mae_persistence": 0.066,
@@ -29,7 +29,7 @@
     },
     "6h": {
       "n_train": 79816,
-      "n_test": 17366,
+      "n_test": 17367,
       "best_iteration": 899,
       "mae_model": 0.078,
       "mae_persistence": 0.099,
@@ -47,13 +47,13 @@
       "mae_persistence_big": 0.277,
       "scripps_base_rate": 0.585,
       "scripps_auc": 0.89,
-      "scripps_brier": 0.132,
+      "scripps_brier": 0.1321,
       "scripps_accuracy": 0.813,
       "scripps_accuracy_persistence": 0.78
     },
     "12h": {
       "n_train": 79807,
-      "n_test": 17360,
+      "n_test": 17361,
       "best_iteration": 870,
       "mae_model": 0.091,
       "mae_persistence": 0.136,
@@ -77,7 +77,7 @@
     },
     "18h": {
       "n_train": 79724,
-      "n_test": 17354,
+      "n_test": 17355,
       "best_iteration": 599,
       "mae_model": 0.099,
       "mae_persistence": 0.167,
@@ -96,12 +96,12 @@
       "scripps_base_rate": 0.585,
       "scripps_auc": 0.849,
       "scripps_brier": 0.1558,
-      "scripps_accuracy": 0.766,
+      "scripps_accuracy": 0.765,
       "scripps_accuracy_persistence": 0.703
     },
     "24h": {
       "n_train": 79730,
-      "n_test": 17348,
+      "n_test": 17349,
       "best_iteration": 669,
       "mae_model": 0.101,
       "mae_persistence": 0.185,
@@ -125,7 +125,7 @@
     },
     "36h": {
       "n_train": 79668,
-      "n_test": 17336,
+      "n_test": 17337,
       "best_iteration": 350,
       "mae_model": 0.11,
       "mae_persistence": 0.227,
@@ -149,10 +149,10 @@
     },
     "48h": {
       "n_train": 79603,
-      "n_test": 17324,
+      "n_test": 17325,
       "best_iteration": 360,
       "mae_model": 0.111,
-      "mae_persistence": 0.244,
+      "mae_persistence": 0.245,
       "mae_climatology": 0.241,
       "rmse_model": 0.148,
       "rmse_persistence": 0.363,
@@ -186,7 +186,7 @@
   },
   "outlook": {
     "n_train": 16104,
-    "n_test": 8612,
+    "n_test": 8613,
     "mae_outlook": 0.104,
     "mae_scaled_raw_model": 0.155,
     "mae_unscaled_raw_model": 0.499,

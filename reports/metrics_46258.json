@@ -5,7 +5,7 @@
   "horizons": {
     "3h": {
       "n_train": 73608,
-      "n_test": 17300,
+      "n_test": 17301,
       "best_iteration": 999,
       "mae_model": 0.075,
       "mae_persistence": 0.083,
@@ -29,7 +29,7 @@
     },
     "6h": {
       "n_train": 73572,
-      "n_test": 17294,
+      "n_test": 17295,
       "best_iteration": 994,
       "mae_model": 0.099,
       "mae_persistence": 0.12,
@@ -53,7 +53,7 @@
     },
     "12h": {
       "n_train": 73525,
-      "n_test": 17282,
+      "n_test": 17283,
       "best_iteration": 999,
       "mae_model": 0.121,
       "mae_persistence": 0.169,
@@ -63,7 +63,7 @@
       "mae_improvement_vs_persistence_pct": 28.7,
       "trend_accuracy_model": 0.84,
       "trend_accuracy_persistence_note": "persistence cannot call a trend",
-      "interval_80_coverage": 0.618,
+      "interval_80_coverage": 0.617,
       "interval_80_mean_width_m": 0.254,
       "big_threshold_m": 1.5,
       "n_test_big": 2747,
@@ -77,7 +77,7 @@
     },
     "18h": {
       "n_train": 73487,
-      "n_test": 17270,
+      "n_test": 17271,
       "best_iteration": 991,
       "mae_model": 0.136,
       "mae_persistence": 0.21,
@@ -101,11 +101,11 @@
     },
     "24h": {
       "n_train": 73462,
-      "n_test": 17258,
+      "n_test": 17259,
       "best_iteration": 651,
       "mae_model": 0.137,
       "mae_persistence": 0.239,
-      "mae_climatology": 0.311,
+      "mae_climatology": 0.31,
       "rmse_model": 0.188,
       "rmse_persistence": 0.366,
       "mae_improvement_vs_persistence_pct": 42.6,
@@ -125,9 +125,9 @@
     },
     "36h": {
       "n_train": 73416,
-      "n_test": 17234,
+      "n_test": 17235,
       "best_iteration": 795,
-      "mae_model": 0.148,
+      "mae_model": 0.149,
       "mae_persistence": 0.293,
       "mae_climatology": 0.311,
       "rmse_model": 0.199,
@@ -149,7 +149,7 @@
     },
     "48h": {
       "n_train": 73369,
-      "n_test": 17210,
+      "n_test": 17211,
       "best_iteration": 659,
       "mae_model": 0.153,
       "mae_persistence": 0.32,
@@ -186,7 +186,7 @@
   },
   "outlook": {
     "n_train": 16038,
-    "n_test": 8612,
+    "n_test": 8613,
     "mae_outlook": 0.107,
     "mae_scaled_raw_model": 0.105,
     "mae_unscaled_raw_model": 0.104,
