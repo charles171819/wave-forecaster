@@ -153,6 +153,8 @@ NOAA tides + ECMWF wind (NWS backup)───► spot rules (spots.py) ◄──
 | Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ |
 | Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ (tide notes: biggest at high tide, big swell + high tide closes out) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
+| Neah Bay (Hobuck Beach) | beach | 46087 | ≥ 3 ft, ≥ 8 s, any direction; poor from 7 kt of wind unless offshore; "too big" over ~500 kJ (size and wind limits are first guesses) |
+| La Push (First Beach) | beach | 46041 | ≥ 3 ft, ≥ 8 s, south swell only (160–235°); "too big" over ~500 kJ (size and direction limits are first guesses) |
 | Westport (the jetty) | jetty | 46211 | ≥ 3 ft, ≥ 8 s; "too big" over ~500 kJ; notes for big tide swings and offshore wind + long period |
 | Tamarack (Carlsbad) | beach | 46224 | ≥ 2 ft, ≥ 8 s (first guess) |
 | Pacific Beach Pier | beach | 46258 | ≥ 2 ft, ≥ 8 s (first guess) |
@@ -169,7 +171,7 @@ session log ([`data/sessions.csv`](data/sessions.csv)).
 | **46267** | Angeles Point, WA | Forecast target |
 | 46087 | Neah Bay, WA | Strait entrance: swell arrives here first |
 | 46088 | New Dungeness, WA | Eastern strait: local wind-wave signal |
-| 46041 | Cape Elizabeth, WA | Outer coast: open-ocean swell |
+| **46041** | Cape Elizabeth, WA | Outer coast: open-ocean swell, and forecast target for La Push |
 | **46211** | Grays Harbor, WA | Forecast target for Westport |
 
 Swell reaching the target passes the outer-coast buoys hours earlier, so they

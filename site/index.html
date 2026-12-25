@@ -251,7 +251,7 @@ const hourLabel = iso => fmt(iso, { hour: "numeric" }).replace(" ", "").toLowerC
 const dayLabel = iso => fmt(iso, { weekday: "short" });
 const TIER = { good: "Good", small: "Small", maybe: "Maybe", poor: "Poor", flat: "Flat" };
 const RANK = { good: 4, small: 3, maybe: 2, poor: 1, flat: 0 };
-const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", "46211": "Washington coast", "46224": "San Diego", "46258": "San Diego", "46254": "San Diego" };
+const REGION = { "46267": "Port Angeles", "46087": "Vancouver Island (Juan de Fuca)", hobuck: "Washington coast", "46041": "Washington coast", "46211": "Washington coast", "46224": "San Diego", "46258": "San Diego", "46254": "San Diego" };
 const compass = d => ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(d / 22.5) % 16];
 const localDate = s => new Date(s + "T12:00:00");
 const inWindow = (deg, r) => !r ? null : (r[0] <= r[1] ? deg >= r[0] && deg < r[1] : deg >= r[0] || deg < r[1]);
@@ -260,7 +260,7 @@ function swellArrow(deg, key, data, withText = true) {
   if (deg == null) return "";
   const r = data.spots[key].dir_range, ok = inWindow(deg, r);
   const cls = ok === null ? "sw-na" : ok ? "sw-in" : "sw-out";
-  const tip = `Swell from ${deg}° ${compass(deg)}` + (ok === null ? "" : ok ? " · in this spot's window" : ` · outside this spot's window (${r[0]}°+)`);
+  const tip = `Swell from ${deg}° ${compass(deg)}` + (ok === null ? "" : ok ? " · in this spot's window" : ` · outside this spot's window (${r[0]}°${r[1] >= 360 ? "+" : `–${r[1]}°`})`);
   return `<span class="sw ${cls}" title="${tip}"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>${withText === "short" ? `${deg}°` : withText ? `${deg}° ${compass(deg)}` : ""}</span>`;
 }
 
@@ -327,6 +327,9 @@ const PHOTOS = { elwha: "img/elwha.jpg", crescent: "img/crescent.jpg", jordan: "
 
 const pct = p => `${Math.round(p * 10) * 10}%`;   // round to 10s: the model isn't more precise than that
 
+// Wind for one spot: its own where it has one (Neah Bay), otherwise its station's.
+const windFor = (h, key) => "wind_kt" in h.spots[key] ? h.spots[key] : h;
+
 // "Now" = the forecast hour closest to the current time (buoys can report late).
 function nowHour(b) {
   const t = Date.now();
@@ -384,9 +387,9 @@ function deep(data, key) {
 }
 
 function showDetail(data, key, i) {
-  const h = data.buoys[data.spots[key].station].hours[i], sp = h.spots[key];
+  const h = data.buoys[data.spots[key].station].hours[i], sp = h.spots[key], w = windFor(h, key);
   const extra = (h.tide_m == null ? "" : ` · tide ${(h.tide_m * FT).toFixed(1)} ft`) +
-    (h.wind_kt == null ? "" : ` · wind ${Math.round(h.wind_kt)} kt${h.gust_kt ? ` (gusts ${Math.round(h.gust_kt)})` : ""}${h.wind_dir_deg == null ? "" : " " + compass(h.wind_dir_deg)}`);
+    (w.wind_kt == null ? "" : ` · wind ${Math.round(w.wind_kt)} kt${w.gust_kt ? ` (gusts ${Math.round(w.gust_kt)})` : ""}${w.wind_dir_deg == null ? "" : " " + compass(w.wind_dir_deg)}`);
   document.getElementById("detail-" + key).innerHTML =
     `<b>${dayLabel(h.time_utc)} ${hourLabel(h.time_utc)}: ${TIER[sp.tier]}</b> (${Math.round(sp.p_waves * 100)}% chance of waves) · ` +
     `${(h.wave_m * FT).toFixed(1)} ft (${(h.wave_lo_m * FT).toFixed(1)}–${(h.wave_hi_m * FT).toFixed(1)}) @ ${h.period_s.toFixed(0)} s${extra}` +
@@ -527,8 +530,8 @@ function renderDay(data, key, date) {
   const show = rows.filter(h => { const n = hourNum(h.time_utc); return n >= 5 && n <= 21; });
   const inBest = h => best && h.time_utc >= best.start.time_utc && h.time_utc <= best.end.time_utc;
   const table = show.map(h => {
-    const sp = h.spots[key], ft = h.wave_m * FT;
-    const wind = h.wind_kt == null ? "–" : `${Math.round(h.wind_kt)} kt ${h.wind_dir_deg == null ? "" : compass(h.wind_dir_deg)}`;
+    const sp = h.spots[key], w = windFor(h, key), ft = h.wave_m * FT;
+    const wind = w.wind_kt == null ? "–" : `${Math.round(w.wind_kt)} kt ${w.wind_dir_deg == null ? "" : compass(w.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
     return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
@@ -560,10 +563,11 @@ function render(data) {
   order.forEach(st => {
     const keys = Object.keys(data.spots).filter(k => data.spots[k].station === st);
     if (!keys.length) return;
-    const region = REGION[st] || st;
-    if (region !== lastRegion) html += `<div class="region">${region}</div>`;
-    lastRegion = region;
-    keys.forEach(k => { html += `<details class="spot" data-key="${k}"><summary>${quick(data, k)}</summary></details>`; });
+    keys.forEach(k => {
+      const region = REGION[k] || REGION[st] || st;
+      if (region !== lastRegion) html += `<div class="region">${region}</div>`;
+      lastRegion = region;
+      html += `<details class="spot" data-key="${k}"><summary>${quick(data, k)}</summary></details>`; });
   });
   document.getElementById("content").innerHTML = html;
   document.getElementById("bestbet").innerHTML = bestBet(data);
@@ -596,11 +600,12 @@ function render(data) {
 const PLACES = {
   elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "left down" },
   jordan: { at: [48.421, -124.056], label: "Jordan River", side: "up" }, sombrio: { at: [48.502, -124.300], label: "Sombrio", side: "left up" },
+  hobuck: { at: [48.330, -124.667], label: "Neah Bay", side: "left down" }, lapush: { at: [47.902, -124.634], label: "La Push", side: "left" },
   westport: { at: [46.905, -124.128], label: "Westport" },
   tamarack: { at: [33.147, -117.346], label: "Tamarack" }, scripps: { at: [32.867, -117.257], label: "Scripps" }, pb_pier: { at: [32.796, -117.258], label: "PB Pier" },
 };
 const REGIONS = {
-  north: { label: "Washington & BC", spots: ["elwha", "crescent", "jordan", "sombrio", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
+  north: { label: "Washington & BC", spots: ["elwha", "crescent", "jordan", "sombrio", "hobuck", "lapush", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
   south: { label: "San Diego", spots: ["tamarack", "scripps", "pb_pier"], bounds: [[32.31, -118.59], [33.79, -116.41]] },
 };
 let map = null, pins = {}, region = "north", picked = null, mapData = null, moved = false;   // moved: they touched the map, so stop re-framing it
@@ -641,8 +646,8 @@ function frame() {
   document.querySelectorAll("#regions .btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.region === region)));
   map.setMaxBounds(null);
   // Side room is for the labels, bottom room for the color key.
-  const pad = Math.min(125, map.getSize().x * 0.3);
-  map.fitBounds(L.latLngBounds(g.spots.map(k => PLACES[k].at)), { paddingTopLeft: [pad, 122], paddingBottomRight: [pad, 110], maxZoom: 11, animate: false });
+  const w = map.getSize().x, left = Math.min(135, w * 0.36), right = Math.min(115, w * 0.3);
+  map.fitBounds(L.latLngBounds(g.spots.map(k => PLACES[k].at)), { paddingTopLeft: [left, 122], paddingBottomRight: [right, 110], maxZoom: 11, animate: false });
   map.setMaxBounds(g.bounds);
 }
 
@@ -651,9 +656,9 @@ function drawPins(data) {
   if (!map) return;
   Object.values(pins).forEach(p => p.remove()); pins = {};
   Object.keys(PLACES).filter(k => data.spots[k]).forEach(key => {
-    const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, place = PLACES[key];
-    const wind = h.wind_kt == null ? "" : `<span>${windArrow(h.wind_dir_deg)}${Math.round(h.wind_kt)} kt</span>`;
-    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (h.wind_kt == null ? "" : `, wind ${windText(h)}`);
+    const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key), place = PLACES[key];
+    const wind = w.wind_kt == null ? "" : `<span>${windArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt</span>`;
+    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`);
     pins[key] = L.marker(place.at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: `spotpin p-${tier}${key === picked ? " sel" : ""}`, iconSize: [0, 0],
       html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b>${wind}</div>` }) })
       .on("click", () => pick(key)).addTo(map);
@@ -672,10 +677,10 @@ function pick(key) {
   el.hidden = !key;
   document.querySelector(".mapkey").hidden = !!key;
   if (!key) return;
-  const h = nowHour(mapData.buoys[mapData.spots[key].station]), tier = h.spots[key].tier;
+  const h = nowHour(mapData.buoys[mapData.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key);
   el.innerHTML = `<div class="row1"><span class="name">${mapData.spots[key].name}</span><span class="pill t-${tier}">${TIER[tier]} now</span></div>
     ${nextGoodText(mapData, key)}
-    ${h.wind_kt == null ? "" : `<div class="facts">Wind ${windArrow(h.wind_dir_deg)} ${windText(h)} (${hourLabel(h.time_utc)} forecast)</div>`}
+    ${w.wind_kt == null ? "" : `<div class="facts">Wind ${windArrow(w.wind_dir_deg)} ${windText(w)} (${hourLabel(h.time_utc)} forecast)</div>`}
     <div class="acts"><a class="btn main" href="#${key}">Full forecast</a><button class="btn" type="button">Close</button></div>`;
   el.querySelector("button").addEventListener("click", () => pick(null));
 }
