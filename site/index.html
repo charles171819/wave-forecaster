@@ -89,15 +89,14 @@
   .leaflet-container .leaflet-control-attribution a { color: #fff; }
   .spotpin { width: 0 !important; height: 0 !important; }
   .spotpin::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #fff; background: var(--c); box-shadow: 0 0 4px rgba(0,0,0,.6); }
-  .tag { position: absolute; top: -22px; left: 12px; min-height: 44px; padding: 4px 10px; border-radius: 10px; background: var(--c); color: var(--ink); border: 2px solid #fff;
+  .tag { position: absolute; top: -30px; left: 12px; min-height: 44px; padding: 4px 10px; border-radius: 10px; background: var(--c); color: var(--ink); border: 2px solid #fff;
          font-size: 13px; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
-  .tag.up { top: -34px; } .tag.down { top: -10px; }
+  .tag.up { top: -50px; } .tag.down { top: -10px; } .tag.mid { top: -20px; }
   .tag.left { left: auto; right: 12px; }
   .tag b { display: block; }
   .tag span { display: flex; align-items: center; gap: 4px; }
-  .tag .sea { margin-left: 8px; }
   .tag svg, .facts svg, #windnote svg { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
-  @media (max-width: 479px) { .tag { font-size: 12px; padding: 4px 6px; } .tag span { gap: 2px; } .tag .sea { margin-left: 5px; } .tag svg { width: 13px; height: 13px; } }
+  @media (max-width: 479px) { .tag { font-size: 12px; padding: 4px 6px; } .tag span { gap: 2px; } .tag svg { width: 13px; height: 13px; } }
   @media (max-width: 359px) { h1 { font-size: 18px; } .btn { padding: 0 11px; } .tag { font-size: 11px; padding: 4px 7px; min-height: 38px; } }
   .spotpin.sel { z-index: 900 !important; } .spotpin.sel .tag { outline: 3px solid #fff; }
   .spotpin:focus-visible { outline: none; } .spotpin:focus-visible .tag { outline: 3px solid var(--series-1); }
@@ -600,11 +599,11 @@ function render(data) {
 // ---- Map: the first screen ----
 // side: where the label sits by its dot, so neighbors don't cover each other.
 const PLACES = {
-  elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "left down" },
+  elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "left mid" },
   jordan: { at: [48.421, -124.056], label: "Jordan River", side: "up" }, sombrio: { at: [48.502, -124.300], label: "Sombrio", side: "left up" },
-  hobuck: { at: [48.330, -124.667], label: "Neah Bay", side: "left down" }, lapush: { at: [47.902, -124.634], label: "La Push", side: "left" },
+  hobuck: { at: [48.330, -124.667], label: "Neah Bay", side: "left down" }, lapush: { at: [47.902, -124.634], label: "La Push", side: "left down" },
   westport: { at: [46.905, -124.128], label: "Westport" },
-  tamarack: { at: [33.147, -117.346], label: "Tamarack" }, scripps: { at: [32.867, -117.257], label: "Scripps" }, pb_pier: { at: [32.796, -117.258], label: "PB Pier" },
+  tamarack: { at: [33.147, -117.346], label: "Tamarack" }, scripps: { at: [32.867, -117.257], label: "Scripps", side: "up" }, pb_pier: { at: [32.796, -117.258], label: "PB Pier" },
 };
 const REGIONS = {
   north: { label: "Washington & BC", spots: ["elwha", "crescent", "jordan", "sombrio", "hobuck", "lapush", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
@@ -653,7 +652,7 @@ function frame() {
   map.setMaxBounds(null);
   // Side room is for the labels, bottom room for the color key.
   const w = map.getSize().x, left = Math.min(135, w * 0.36), right = Math.min(115, w * 0.3);
-  map.fitBounds(L.latLngBounds(g.spots.map(k => PLACES[k].at)), { paddingTopLeft: [left, 122], paddingBottomRight: [right, 110], maxZoom: 11, animate: false });
+  map.fitBounds(L.latLngBounds(g.spots.map(k => PLACES[k].at)), { paddingTopLeft: [left, 138], paddingBottomRight: [right, 110], maxZoom: 11, animate: false });
   map.setMaxBounds(g.bounds);
 }
 
@@ -663,15 +662,15 @@ function drawPins(data) {
   Object.values(pins).forEach(p => p.remove()); pins = {};
   Object.keys(PLACES).filter(k => data.spots[k]).forEach(key => {
     const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key), place = PLACES[key];
-    const wind = w.wind_kt == null ? "" : `${WIND_ICON}${headingArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt`;
-    const swell = h.swell_dir_deg == null ? "" : `<span class="sea">${SWELL_ICON}${headingArrow(h.swell_dir_deg)}</span>`;
+    const wind = w.wind_kt == null ? "" : `<span>${WIND_ICON}${headingArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt</span>`;
+    const swell = h.swell_dir_deg == null ? "" : `<span>${SWELL_ICON}${headingArrow(h.swell_dir_deg)}${h.swell_dir_deg}°</span>`;
     const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`) + (h.swell_dir_deg == null ? "" : `, swell from ${compass(h.swell_dir_deg)}`);
     pins[key] = L.marker(place.at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: `spotpin p-${tier}${key === picked ? " sel" : ""}`, iconSize: [0, 0],
-      html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b><span>${wind}${swell}</span></div>` }) })
+      html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b>${wind}${swell}</div>` }) })
       .on("click", () => pick(key)).addTo(map);
   });
   const h = nowHour(data.buoys[data.spots.elwha.station]);
-  $("windnote").innerHTML = `Heading of ${WIND_ICON} wind and ${SWELL_ICON} swell, ${hourLabel(h.time_utc)} forecast`;
+  $("windnote").innerHTML = `${WIND_ICON} wind, ${SWELL_ICON} swell and where it comes from, ${hourLabel(h.time_utc)} forecast`;
   if (picked) pick(picked);
 }
 
