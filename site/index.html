@@ -40,6 +40,9 @@
          background: var(--surface-0); color: var(--text-primary); }
   main { max-width: 720px; margin: 0 auto; 
          padding: calc(16px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+  /* Installed on iPhone, the page scrolls under the clock and battery: keep that strip solid. */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--surface-0); z-index: 4; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top) + 8px); }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .top div { display: flex; gap: 8px; }
   .btn { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
@@ -87,6 +90,10 @@
   .pill.t-poor { background: var(--poor); color: #3d1400; }
   .pill.t-flat { background: var(--flat); color: var(--text-primary); }
   .next { font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px; }
+  .nextgood { font-size: 15px; font-weight: 600; margin: 6px 0 0; }
+  .nextgood b { color: var(--good-ink); }
+  .nextgood span { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+  .nextgood.none { color: var(--text-secondary); font-weight: 500; }
   .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .d { text-align: center; font-size: 11px; color: var(--text-secondary); }
   .d i { display: block; height: 8px; border-radius: 4px; margin-top: 3px; background: var(--flat); }
@@ -214,24 +221,45 @@ function bestBet(data) {
   const { key, d } = best, s = data.spots[key], b = data.buoys[s.station];
   const rows = [...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === d.date);
   const w = bestWindow(rows, key, data);
-  const when = w ? `${hourLabel(w.start.time_utc)}–${hourLabel(new Date(new Date(w.end.time_utc).getTime() + 3600e3).toISOString())}` : "";
+  const when = w ? timeRange(w) : "";
   const day = localDate(d.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
   return `<a class="bestbet" href="#${key}" data-key="${key}" data-date="${d.date}"><div class="lbl">Best bet this week</div>
     <div class="big">${s.name} · ${day}</div>
     <div class="meta"><span class="pill t-${d.tier}">${TIER[d.tier]}</span>${when ? `<span>${when}</span>` : ""}<span>${d.wave_ft} ft @ ${d.period_s} s</span>${swellArrow(d.swell_dir_deg, key, data)}${d.p_waves == null ? "" : `<span>${pct(d.p_waves)} chance of waves</span>`}</div></a>`;
 }
 
+const timeRange = w => `${hourLabel(w.start.time_utc)}–${hourLabel(new Date(new Date(w.end.time_utc).getTime() + 3600e3).toISOString())}`;
+
+// The first day rated good, skipping today once its daylight is over.
+function nextGoodDay(buoy, key) {
+  const now = new Date().toISOString(), today = ymd(now), dark = hourNum(now) > DAY_TO;
+  return (buoy.days[key] || []).find(d => d.tier === "good" && (dark ? d.date > today : d.date >= today));
+}
+
+function nextGoodText(data, key) {
+  const b = data.buoys[data.spots[key].station], d = nextGoodDay(b, key);
+  if (!d) return `<div class="nextgood none">No good days in the next 2 weeks</div>`;
+  const away = Math.round((localDate(d.date) - localDate(ymd(new Date().toISOString()))) / 864e5);
+  const date = localDate(d.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const w = bestWindow([...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === d.date), key, data);
+  const extra = (w && w.tier === "good" ? ` · ${timeRange(w)}` : "") + (away > 3 ? " · less certain" : "");
+  return `<div class="nextgood">Next good day: <b>${away === 0 ? "Today" : away === 1 ? "Tomorrow" : date}</b><span>${extra}</span></div>`;
+}
+
+// The next run of good/small hours in the 48 h model, then the outlook. Empty if it only repeats the next good day.
 function nextText(buoy, key) {
-  // Find the next run of good/small hours in the 48 h model.
   const hrs = buoy.hours, ok = h => ["good", "small"].includes(h.spots[key].tier);
-  const i = hrs.findIndex(ok);
+  const i = hrs.findIndex(ok), good = nextGoodDay(buoy, key);
   if (i === 0) {
     let j = i; while (j + 1 < hrs.length && ok(hrs[j + 1])) j++;
     return `Surfable now until ${dayLabel(hrs[j].time_utc)} ${hourLabel(hrs[j].time_utc)}`;
   }
   if (i > 0) return `Next waves: ${dayLabel(hrs[i].time_utc)} ${hourLabel(hrs[i].time_utc)}`;
-  const d = (buoy.days ? buoy.days[key] : []).find(x => ["good", "small"].includes(x.tier));
-  return d ? `Next waves: ${localDate(d.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} (outlook)` : "No waves in sight";
+  const today = ymd(new Date().toISOString());
+  const d = (buoy.days[key] || []).find(x => x.date > today && ["good", "small"].includes(x.tier));
+  if (!d) return "No waves in sight";
+  if (good && good.date === d.date) return "";
+  return `Next ${d.tier === "small" ? "small " : ""}waves: ${localDate(d.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`;
 }
 
 // Spot photos (Charlie's own). Add a spot here when there's a photo in img/.
@@ -252,7 +280,8 @@ function quick(data, key) {
   const photo = PHOTOS[key] ? `<img class="photo" src="${PHOTOS[key]}" alt="${s.name}" loading="lazy">` : "";
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
     ${b.stale ? `<div class="stale">Buoy ${b.station} wave sensor offline since ${fmt(b.observed_utc, { weekday: "short", hour: "numeric" })}: forecast uses the ECMWF wave model only, so it's less certain.</div>` : ""}
-    <div class="next">${nextText(b, key)}${!b.stale && b.now && b.now.direction_deg != null ? ` · swell ${swellArrow(b.now.direction_deg, key, data)}` : ""}</div><div class="week">${week}</div>`;
+    ${nextGoodText(data, key)}
+    <div class="next">${[nextText(b, key), !b.stale && b.now && b.now.direction_deg != null ? `Swell ${swellArrow(b.now.direction_deg, key, data)}` : ""].filter(Boolean).join(" · ")}</div><div class="week">${week}</div>`;
 }
 
 function deep(data, key) {
