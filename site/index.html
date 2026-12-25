@@ -92,11 +92,13 @@
   .tag { position: absolute; top: -22px; left: 12px; min-height: 44px; padding: 4px 10px; border-radius: 10px; background: var(--c); color: var(--ink); border: 2px solid #fff;
          font-size: 13px; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
   .tag.up { top: -34px; } .tag.down { top: -10px; }
-  @media (max-width: 359px) { h1 { font-size: 18px; } .btn { padding: 0 11px; } .tag { font-size: 11px; padding: 4px 7px; min-height: 38px; } }
   .tag.left { left: auto; right: 12px; }
   .tag b { display: block; }
   .tag span { display: flex; align-items: center; gap: 4px; }
-  .tag svg, .facts svg { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
+  .tag .sea { margin-left: 8px; }
+  .tag svg, .facts svg, #windnote svg { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
+  @media (max-width: 479px) { .tag { font-size: 12px; padding: 4px 6px; } .tag span { gap: 2px; } .tag .sea { margin-left: 5px; } .tag svg { width: 13px; height: 13px; } }
+  @media (max-width: 359px) { h1 { font-size: 18px; } .btn { padding: 0 11px; } .tag { font-size: 11px; padding: 4px 7px; min-height: 38px; } }
   .spotpin.sel { z-index: 900 !important; } .spotpin.sel .tag { outline: 3px solid #fff; }
   .spotpin:focus-visible { outline: none; } .spotpin:focus-visible .tag { outline: 3px solid var(--series-1); }
   .p-good { --c: var(--good); --ink: #fff; } .p-small { --c: var(--small); --ink: #0b2d10; } .p-maybe { --c: var(--maybe); --ink: #332500; }
@@ -610,8 +612,12 @@ const REGIONS = {
 };
 let map = null, pins = {}, region = "north", picked = null, mapData = null, moved = false;   // moved: they touched the map, so stop re-framing it
 
-// Points the way the wind is blowing, like the swell arrows.
-const windArrow = deg => deg == null ? "" : `<svg viewBox="-8 -8 16 16" aria-hidden="true"><path fill="currentColor" transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>`;
+// Icons that say which arrow is which.
+const lineIcon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
+const WIND_ICON = lineIcon("M1.5 5.5H9.5A2.2 2.2 0 1 0 7.4 2.6M1.5 9H12.5A2.2 2.2 0 1 1 10.4 12M1.5 12.5H6.5");
+const SWELL_ICON = lineIcon("M1 6Q3.3 2.5 5.7 6T10.4 6T15 6M1 11.5Q3.3 8 5.7 11.5T10.4 11.5T15 11.5");
+// Points the way the wind or swell is heading.
+const headingArrow = deg => deg == null ? "" : `<svg viewBox="-8 -8 16 16" aria-hidden="true"><path fill="currentColor" transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>`;
 
 function startMap() {
   const hi = devicePixelRatio > 1 ? 1 : 0;   // sharp screens: next zoom's tiles at half size
@@ -657,14 +663,15 @@ function drawPins(data) {
   Object.values(pins).forEach(p => p.remove()); pins = {};
   Object.keys(PLACES).filter(k => data.spots[k]).forEach(key => {
     const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key), place = PLACES[key];
-    const wind = w.wind_kt == null ? "" : `<span>${windArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt</span>`;
-    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`);
+    const wind = w.wind_kt == null ? "" : `${WIND_ICON}${headingArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt`;
+    const swell = h.swell_dir_deg == null ? "" : `<span class="sea">${SWELL_ICON}${headingArrow(h.swell_dir_deg)}</span>`;
+    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`) + (h.swell_dir_deg == null ? "" : `, swell from ${compass(h.swell_dir_deg)}`);
     pins[key] = L.marker(place.at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: `spotpin p-${tier}${key === picked ? " sel" : ""}`, iconSize: [0, 0],
-      html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b>${wind}</div>` }) })
+      html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b><span>${wind}${swell}</span></div>` }) })
       .on("click", () => pick(key)).addTo(map);
   });
   const h = nowHour(data.buoys[data.spots.elwha.station]);
-  $("windnote").textContent = `Arrows: where the wind is blowing, ${hourLabel(h.time_utc)} forecast`;
+  $("windnote").innerHTML = `Heading of ${WIND_ICON} wind and ${SWELL_ICON} swell, ${hourLabel(h.time_utc)} forecast`;
   if (picked) pick(picked);
 }
 
@@ -680,7 +687,8 @@ function pick(key) {
   const h = nowHour(mapData.buoys[mapData.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key);
   el.innerHTML = `<div class="row1"><span class="name">${mapData.spots[key].name}</span><span class="pill t-${tier}">${TIER[tier]} now</span></div>
     ${nextGoodText(mapData, key)}
-    ${w.wind_kt == null ? "" : `<div class="facts">Wind ${windArrow(w.wind_dir_deg)} ${windText(w)} (${hourLabel(h.time_utc)} forecast)</div>`}
+    ${w.wind_kt == null ? "" : `<div class="facts">Wind ${headingArrow(w.wind_dir_deg)} ${windText(w)} (${hourLabel(h.time_utc)} forecast)</div>`}
+    ${h.swell_dir_deg == null ? "" : `<div class="facts">Swell ${headingArrow(h.swell_dir_deg)} from ${compass(h.swell_dir_deg)} (${h.swell_dir_deg}°), ${Math.round(h.wave_m * FT)} ft @ ${Math.round(h.period_s)} s at the buoy</div>`}
     <div class="acts"><a class="btn main" href="#${key}">Full forecast</a><button class="btn" type="button">Close</button></div>`;
   el.querySelector("button").addEventListener("click", () => pick(null));
 }
