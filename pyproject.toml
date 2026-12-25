@@ -13,7 +13,7 @@ dependencies = ["pandas>=2.1", "requests>=2.31"]
 
 [project.optional-dependencies]
 ml = ["xgboost>=2.0", "scikit-learn>=1.4", "matplotlib>=3.8"]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "xgboost>=2.0", "scikit-learn>=1.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
