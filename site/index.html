@@ -281,7 +281,7 @@ function quick(data, key) {
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
     ${b.stale ? `<div class="stale">Buoy ${b.station} wave sensor offline since ${fmt(b.observed_utc, { weekday: "short", hour: "numeric" })}: forecast uses the ECMWF wave model only, so it's less certain.</div>` : ""}
     ${nextGoodText(data, key)}
-    <div class="next">${[nextText(b, key), !b.stale && b.now && b.now.direction_deg != null ? `Swell now ${swellArrow(b.now.direction_deg, key, data)}` : ""].filter(Boolean).join(" · ")}</div><div class="week">${week}</div>`;
+    <div class="next">${[nextText(b, key), !b.stale && b.now && b.now.direction_deg != null ? `Swell ${swellArrow(b.now.direction_deg, key, data)}` : ""].filter(Boolean).join(" · ")}</div><div class="week">${week}</div>`;
 }
 
 function deep(data, key) {
