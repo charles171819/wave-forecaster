@@ -34,3 +34,11 @@ def test_too_big_is_never_maybe():
 def test_la_push_needs_south_swell():
     ok = SPOTS["lapush"].has_waves([1.5, 1.5, 1.5], [12, 12, 12], [200, 280, 320])
     assert list(ok) == [True, False, False]
+
+
+def test_sombrio_needs_west_to_northwest_swell():
+    # Charlie Dec 25: a big southwest swell was rated too well. Valentine's Day (269 deg) did work.
+    s = SPOTS["sombrio"]
+    assert list(s.has_waves([3.5, 2.5, 2.5, 3.5], [13, 13, 13, 13], [247, 269, 300, 320])) == [False, True, True, False]
+    assert tier("flat", "good size", spot=s, height_m=3.5) == "poor"
+    assert tier("flat", "flat", spot=s, height_m=1.5) == "flat"
