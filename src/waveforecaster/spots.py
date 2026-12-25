@@ -103,8 +103,12 @@ SPOTS: dict[str, Spot] = {
         good_height_m=2.5,  # session 2026-02-14: 8-9 ft Neah Bay @ 13 s from 274 = "good but not great"
         offshore_dir_range=(315, 45),
         min_period_s=8.0,   # session 2026-05-23: tiny but rideable at 7-8 ft @ 8-9 s
-        notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
-               "first guess, tuned from session logs)."],
+        # Charlie Dec 25: ratings were too optimistic; needs a W to NW swell (guide: 270-315 deg).
+        # Starts at 265 because the 2026-02-14 session worked with the buoy at 260-280 (median 269).
+        swell_dir_range=(265, 315),
+        chop_is_poor=True,  # a big southwest swell isn't flat, it's just wrong for this spot
+        notes=["Vancouver Island. Works with less swell than Jordan River, but the swell has to come "
+               "from the west to northwest (about 265° to 315°)."],
     ),
     # Charlie (Dec 25): works with south and north swell, wide open with no protection, very wind
     # sensitive. The size and wind limits are guesses until sessions tune them.
