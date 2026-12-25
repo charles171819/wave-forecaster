@@ -16,6 +16,13 @@ It installs like an app: open the link on a phone, tap **Get the app**, and it g
 its own icon, opens full screen, and keeps the last forecast for beaches with no
 signal. Share buttons send the whole page or a single spot.
 
+The first screen is a satellite map with each spot colored from dark green (best) to
+red (worst), plus an arrow for this hour's forecast wind. The imagery is © ESA WorldCover
+project 2021 / contains modified Copernicus Sentinel data (2021) processed by the ESA
+WorldCover consortium ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)),
+recolored, with open water filled in
+([`scripts/build_map_tiles.py`](scripts/build_map_tiles.py)).
+
 ## Results
 
 Test period: Jan 2025 – Dec 2026 (data the model never saw in training).
