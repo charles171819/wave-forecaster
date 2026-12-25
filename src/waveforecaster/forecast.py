@@ -85,10 +85,12 @@ def tier(st: str, size: str, wind_kt: float | None = None, wind_dir: float | Non
             and height_m >= spot.min_height_m):
         return "poor"  # open coast: big but short-period = messy wind swell, not flat
     # Over 10 kt sustained is bad from any direction except offshore (Charlie, Dec 13).
-    strong_not_offshore = (wind_kt is not None and wind_kt >= wind.STRONG_KT
+    # Wind-sensitive spots set a lower limit.
+    limits = (spot.max_wind_kt, spot.max_gust_kt) if spot is not None else (wind.STRONG_KT, wind.STRONG_GUST_KT)
+    strong_not_offshore = (wind_kt is not None and wind_kt >= limits[0]
                            and not (spot is not None and is_offshore(spot, wind_dir)))
-    windy = leftover_chop or strong_not_offshore or wind.strong_onshore(wind_kt, wind_dir, gust_kt)
-    if st == "maybe" and windy:
+    windy = leftover_chop or strong_not_offshore or wind.strong_onshore(wind_kt, wind_dir, gust_kt, *limits)
+    if st == "maybe" and (windy or size == "too big"):
         return "poor"
     if st != "waves":
         return st
@@ -155,23 +157,36 @@ def status(p: float) -> str:
     return "waves" if p >= WAVES_P else "maybe" if p >= MAYBE_P else "flat"
 
 
-def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range) -> list[dict]:
-    """One record per hour: waves, wind, tide and each spot's rating."""
+def wind_at(winds: pd.DataFrame | None, t: pd.Timestamp) -> tuple:
+    """Wind speed, direction and gusts at hour `t`."""
+    w = winds.loc[t] if winds is not None and t in winds.index else None
+    kt = None if w is None else float(w["wind_kt"])
+    direction = None if w is None or pd.isna(w["wind_dir_deg"]) else float(w["wind_dir_deg"])
+    gust = None if w is None or pd.isna(w["gust_kt"]) else float(w["gust_kt"])
+    return kt, direction, gust
+
+
+def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=None) -> list[dict]:
+    """One record per hour: waves, wind, tide and each spot's rating.
+
+    `spot_winds` maps a spot key to its own wind, for spots far from the station's wind point."""
     hours = []
     for t, g in grid.iterrows():
         tide_m = None if tide is None or np.isnan(tide.get(t, np.nan)) else round(float(tide[t]), 2)
-        w = winds.loc[t] if winds is not None and t in winds.index else None
-        wind_kt = None if w is None else float(w["wind_kt"])
-        wind_dir = None if w is None or pd.isna(w["wind_dir_deg"]) else float(w["wind_dir_deg"])
-        gust_kt = None if w is None or pd.isna(w["gust_kt"]) else float(w["gust_kt"])
-        leftover = wind.leftover_chop(winds, t) and not wind.strong_onshore(wind_kt, wind_dir, gust_kt)
+        shared = wind_at(winds, t)
         t_range = (tide_range or {}).get(t.tz_convert(LOCAL_TZ).date())
         rec = {"time_utc": t.strftime("%Y-%m-%dT%H:%MZ"),
                "wave_m": round(g["mid"], 2), "wave_lo_m": round(g["lo"], 2),
                "wave_hi_m": round(g["hi"], 2), "period_s": round(g["period"], 1),
-               "tide_m": tide_m, "wind_kt": wind_kt, "gust_kt": gust_kt, "wind_dir_deg": wind_dir,
+               "tide_m": tide_m, "wind_kt": shared[0], "gust_kt": shared[2], "wind_dir_deg": shared[1],
                "spots": {}}
         for spot in spots:
+            own = spot.key in (spot_winds or {})
+            spot_wind = spot_winds[spot.key] if own else winds
+            wind_kt, wind_dir, gust_kt = wind_at(spot_wind, t)
+            limits = (spot.max_wind_kt, spot.max_gust_kt)
+            leftover = (wind.leftover_chop(spot_wind, t, *limits)
+                        and not wind.strong_onshore(wind_kt, wind_dir, gust_kt, *limits))
             p = float(np.clip(g[f"p_{spot.key}"], 0, 1))
             st = status(p)
             # Strong east wind blowing out of the strait kills the swell: downgrade a level.
@@ -185,14 +200,15 @@ def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range) -> list[dic
                                     size_label(g["mid"], spot, g["period"]))),
                 "note": "; ".join(n for n in (tide_note(spot, g["mid"], tide_m),
                                               period_note(g["period"]),
-                                              wind.wind_note(wind_kt, wind_dir, gust_kt),
+                                              wind.wind_note(wind_kt, wind_dir, gust_kt, *limits),
                                               "still choppy from earlier onshore wind" if leftover else None,
                                               *spot_notes(spot, g["mid"], g["period"], t_range,
                                                           wind_kt, wind_dir, tide_m)) if n) or None
                         if p >= MAYBE_P else None,
             }
-        for spot in spots:
             sp = rec["spots"][spot.key]
+            if own:
+                sp.update(wind_kt=wind_kt, gust_kt=gust_kt, wind_dir_deg=wind_dir)
             sp["tier"] = tier(sp["status"], sp["size"], wind_kt, wind_dir, spot, rec["wave_m"],
                               gust_kt, leftover)
         hours.append(rec)
@@ -201,7 +217,7 @@ def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range) -> list[dic
 
 def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                   winds: pd.DataFrame | None = None, om: pd.DataFrame | None = None,
-                  tide_range: dict | None = None) -> dict:
+                  tide_range: dict | None = None, spot_winds: dict | None = None) -> dict:
     feats_row, row, now_hour = latest_features(hourly, station)
     spots = spots_for(station)
     cal_path = MODELS_DIR / station / "ec_calibration.json"
@@ -235,17 +251,17 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
     for c in ("lo", "mid", "hi"):
         grid[c] = np.clip(grid[c].to_numpy() - shift, 0, None)
 
-    hours = hour_records(grid, spots, tide, winds, tide_range)
+    hours = hour_records(grid, spots, tide, winds, tide_range, spot_winds)
 
     daily = daily_outlook(station, spots, om) if om is not None else []
-    hours_ext = outlook_hours(station, om, grid.index.max(), spots, tide, winds, tide_range)
+    hours_ext = outlook_hours(station, om, grid.index.max(), spots, tide, winds, tide_range, spot_winds)
 
     # If the buoy's wave sensor has gone quiet, its last reading is stale: forecast every hour
     # from the ECMWF-based outlook instead, and don't archive stale model runs for verification.
     cur = pd.Timestamp.now(tz="UTC").floor("h")
     stale = now_hour < cur - pd.Timedelta(hours=STALE_AFTER_H)
     if stale and om is not None:
-        allh = outlook_hours(station, om, cur - pd.Timedelta(hours=1), spots, tide, winds, tide_range)
+        allh = outlook_hours(station, om, cur - pd.Timedelta(hours=1), spots, tide, winds, tide_range, spot_winds)
         if allh:
             cut = cur + pd.Timedelta(hours=max(HORIZONS))
             hours = [h for h in allh if pd.Timestamp(h["time_utc"]) <= cut]
@@ -280,7 +296,7 @@ EXT_DAYS = 7
 
 
 def outlook_hours(station: str, om: pd.DataFrame | None, after: pd.Timestamp, spots, tide,
-                  winds, tide_range) -> list[dict]:
+                  winds, tide_range, spot_winds=None) -> list[dict]:
     """Hourly records after the buoy model ends, out to EXT_DAYS local days, from the outlook."""
     if om is None:
         return []
@@ -294,7 +310,7 @@ def outlook_hours(station: str, om: pd.DataFrame | None, after: pd.Timestamp, sp
     for s in spots:  # outlook may lack a classifier: fall back to the rule on the median
         if f"p_{s.key}" not in grid:
             grid[f"p_{s.key}"] = s.has_waves(grid["mid"], grid["period"], 300).astype(float)
-    recs = hour_records(grid, spots, tide, winds, tide_range)
+    recs = hour_records(grid, spots, tide, winds, tide_range, spot_winds)
     for r in recs:
         r["src"] = "outlook"
     return recs
@@ -382,8 +398,16 @@ def build() -> dict:
         except Exception:  # noqa: BLE001
             log.exception("wind fetch failed for %s", station)
             winds = None
+        spot_winds = {}
+        for spot in spots_for(station):
+            if spot.key in wind.POINTS:
+                try:
+                    spot_winds[spot.key] = wind.hourly(spot.key)
+                except Exception:  # noqa: BLE001 - no wind shown beats another place's wind
+                    log.exception("wind fetch failed for %s", spot.key)
+                    spot_winds[spot.key] = None
         buoys[station] = buoy_forecast(station, hourly, tides_by.get(station), winds,
-                                       om_by.get(OUTLOOK_POINTS[station]), range_by.get(station))
+                                       om_by.get(OUTLOOK_POINTS[station]), range_by.get(station), spot_winds)
         add_swell_dir(buoys[station], om_by.get(OUTLOOK_POINTS[station]))
         for spot in spots_for(station):
             buoys[station].setdefault("days", {})[spot.key] = spot_days(buoys[station], spot.key)

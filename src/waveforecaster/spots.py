@@ -36,6 +36,8 @@ class Spot:
     max_energy_kj: float | None = None          # above this it's too much for the spot
     big_tide_swing_m: float | None = None       # daily tide range that makes it bad
     offshore_dir_range: tuple[float, float] | None = None  # wind FROM these degrees is offshore
+    max_wind_kt: float = 10.0       # sustained wind that ruins it, unless offshore
+    max_gust_kt: float = 12.0       # onshore gusts that ruin it
     chop_is_poor: bool = False      # open coast: short-period swell still breaks, just messy
     notes: list[str] = field(default_factory=list)
 
@@ -103,6 +105,41 @@ SPOTS: dict[str, Spot] = {
         min_period_s=8.0,   # session 2026-05-23: tiny but rideable at 7-8 ft @ 8-9 s
         notes=["Vancouver Island. Works with less swell than Jordan River (threshold is a "
                "first guess, tuned from session logs)."],
+    ),
+    # Charlie (Dec 25): works with south and north swell, wide open with no protection, very wind
+    # sensitive. The size and wind limits are guesses until sessions tune them.
+    "hobuck": Spot(
+        key="hobuck",
+        name="Neah Bay (Hobuck Beach)",
+        station="46087",
+        kind="beach",
+        min_height_m=0.9,
+        good_height_m=1.2,
+        min_period_s=8.0,
+        max_energy_kj=500,
+        max_wind_kt=7.0,
+        max_gust_kt=10.0,
+        offshore_dir_range=(45, 135),  # faces west
+        chop_is_poor=True,
+        notes=["Wide open beach. Takes south and north swell, but it's very sensitive to wind. "
+               "The size and wind limits are a first guess until your sessions tune them."],
+    ),
+    # Charlie (Dec 25, map pin): works only with south swell, not too much onshore wind, can't be too large.
+    # The exact direction window and size limits are guesses until sessions tune them.
+    "lapush": Spot(
+        key="lapush",
+        name="La Push (First Beach)",
+        station="46041",    # nearest open-coast buoy
+        kind="beach",
+        min_height_m=0.9,
+        good_height_m=1.2,
+        min_period_s=8.0,
+        swell_dir_range=(160, 235),  # south through southwest
+        max_energy_kj=500,
+        offshore_dir_range=(0, 90),  # faces southwest
+        chop_is_poor=True,  # a big west swell isn't flat, it's just wrong for this spot
+        notes=["Open coast. Works only with south swell that isn't too large, without much onshore wind. "
+               "The size limits are a first guess until your sessions tune them."],
     ),
     "westport": Spot(
         key="westport",

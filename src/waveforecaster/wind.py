@@ -13,10 +13,12 @@ import time
 import pandas as pd
 import requests
 
-# NWS forecast grid cells near each target buoy's spots.
+# NWS forecast grid cells near each target buoy's spots (same keys as POINTS).
 GRIDPOINTS = {
     "46267": "SEW/91,102",  # Port Angeles / Elwha / Crescent
     "46087": "SEW/61,118",  # Neah Bay, across the strait from Sombrio and Jordan River
+    "46041": "SEW/55,97",   # First Beach, La Push
+    "hobuck": "SEW/58,118",  # Hobuck Beach, on the open coast
     "46211": "SEW/61,47",   # Westport
     "46224": "SGX/53,34",   # Tamarack, Carlsbad
     "46258": "SGX/54,18",   # Pacific Beach
@@ -43,10 +45,13 @@ def _expand(values: list[dict], scale: float = 1.0) -> pd.Series:
     return pd.Series(out, dtype=float)
 
 
-# Spot locations for the ECMWF wind (one point per target buoy's spots).
+# Spot locations for the ECMWF wind: one point per target buoy's spots, plus any spot
+# (by its key) too far from the others to share their wind.
 POINTS = {
     "46267": (48.16, -123.68),  # between Elwha and Crescent
     "46087": (48.45, -124.20),  # Jordan River / Sombrio side of the strait
+    "46041": (47.90, -124.64),  # First Beach, La Push
+    "hobuck": (48.33, -124.68),  # Hobuck Beach, on the open coast
     "46211": (46.91, -124.12),  # Westport
     "46224": (33.15, -117.35),  # Tamarack
     "46258": (32.80, -117.26),  # Pacific Beach
@@ -105,16 +110,17 @@ def nws_hourly(station: str) -> pd.DataFrame:
     }).sort_index()
 
 
-def wind_note(speed_kt: float | None, dir_deg: float | None, gust_kt: float | None = None) -> str | None:
-    if strong_onshore(speed_kt, dir_deg, gust_kt) and (speed_kt is None or speed_kt < STRONG_KT):
+def wind_note(speed_kt: float | None, dir_deg: float | None, gust_kt: float | None = None,
+              limit_kt: float = STRONG_KT, gust_limit_kt: float = STRONG_GUST_KT) -> str | None:
+    if strong_onshore(speed_kt, dir_deg, gust_kt, limit_kt, gust_limit_kt) and (speed_kt is None or speed_kt < limit_kt):
         return f"gusty onshore wind (gusts {gust_kt:.0f} kt): choppy"
-    if speed_kt is None or pd.isna(speed_kt) or speed_kt < STRONG_KT:
+    if speed_kt is None or pd.isna(speed_kt) or speed_kt < limit_kt:
         return None
     if dir_deg is not None and not pd.isna(dir_deg):
-        if 45 <= dir_deg <= 135:
+        if strong_east(speed_kt, dir_deg):
             return f"strong east wind ({speed_kt:.0f} kt): can knock the swell down"
         if 200 <= dir_deg <= 340:
-            return f"strong onshore wind ({speed_kt:.0f} kt): choppy"
+            return f"{'strong ' if speed_kt >= STRONG_KT else ''}onshore wind ({speed_kt:.0f} kt): choppy"
     return f"windy ({speed_kt:.0f} kt)"
 
 
@@ -123,17 +129,19 @@ def strong_east(speed_kt: float | None, dir_deg: float | None) -> bool:
             and dir_deg is not None and not pd.isna(dir_deg) and 45 <= dir_deg <= 135)
 
 
-def strong_onshore(speed_kt: float | None, dir_deg: float | None, gust_kt: float | None = None) -> bool:
+def strong_onshore(speed_kt: float | None, dir_deg: float | None, gust_kt: float | None = None,
+                   limit_kt: float = STRONG_KT, gust_limit_kt: float = STRONG_GUST_KT) -> bool:
     if dir_deg is None or pd.isna(dir_deg) or not 200 <= dir_deg <= 340:
         return False
-    strong = speed_kt is not None and not pd.isna(speed_kt) and speed_kt >= STRONG_KT
-    gusty = gust_kt is not None and not pd.isna(gust_kt) and gust_kt >= STRONG_GUST_KT
+    strong = speed_kt is not None and not pd.isna(speed_kt) and speed_kt >= limit_kt
+    gusty = gust_kt is not None and not pd.isna(gust_kt) and gust_kt >= gust_limit_kt
     return strong or gusty
 
 
-def leftover_chop(winds: pd.DataFrame | None, t: pd.Timestamp) -> bool:
+def leftover_chop(winds: pd.DataFrame | None, t: pd.Timestamp,
+                  limit_kt: float = STRONG_KT, gust_limit_kt: float = STRONG_GUST_KT) -> bool:
     """True if a strong onshore wind blew in the hours before `t`."""
     if winds is None or winds.empty:
         return False
     w = winds.loc[t - pd.Timedelta(hours=LEFTOVER_HOURS):t - pd.Timedelta(hours=1)]
-    return any(strong_onshore(r.wind_kt, r.wind_dir_deg, r.gust_kt) for r in w.itertuples())
+    return any(strong_onshore(r.wind_kt, r.wind_dir_deg, r.gust_kt, limit_kt, gust_limit_kt) for r in w.itertuples())
