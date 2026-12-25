@@ -2,13 +2,20 @@
 // Page and forecast: newest from the network, saved copy if the network fails or is slow.
 // Photos and icons: saved copy first, refreshed in the background.
 const PREFIX = "strait-surf-";   // other projects share this github.io origin, so only touch our own caches
-const CACHE = PREFIX + "v1";
+const CACHE = PREFIX + "v2";
 const SHELL = ["./", "forecast.json", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png",
+  "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "img/elwha.jpg", "img/crescent.jpg", "img/jordan.jpg"];
 const SLOW_MS = 5000;
 
+// Satellite tiles for the opening map view, so it works offline from the start. Others are saved as they're seen.
+const TILES = [];
+for (let x = 38; x <= 41; x++) for (let y = 87; y <= 91; y++) TILES.push(`tiles/8/${x}/${y}.webp`);
+for (let x = 76; x <= 82; x++) for (let y = 174; y <= 182; y++) TILES.push(`tiles/9/${x}/${y}.webp`);
+
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(TILES.map(t => c.add(t)))));
 });
 
 self.addEventListener("activate", e => {
@@ -49,6 +56,8 @@ self.addEventListener("fetch", event => {
     if (url.pathname === new URL(self.registration.scope).pathname || url.pathname.endsWith("/index.html")) event.respondWith(newest(event, "./"));
   } else if (url.pathname.endsWith("/forecast.json")) {
     event.respondWith(newest(event, "forecast.json"));
+  } else if (/\/(tiles|vendor)\//.test(url.pathname)) {   // these never change under the same name
+    event.respondWith(caches.match(request).then(hit => hit || fetchAndSave(request, request)));
   } else {
     const update = fetchAndSave(request, request);
     event.waitUntil(update.catch(() => {}));

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strait Surf Forecast</title>
 <meta name="description" content="Machine-learning surf forecast for Pacific Northwest spots from NOAA buoys.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -24,7 +25,7 @@
     --surface-0: #f6f7f9; --surface-1: #ffffff; --line: #e3e5e8;
     --text-primary: #191919; --text-secondary: #666666;
     --series-1: #257de0; --band: #cce3fd; --observed: #191919;
-    --good: #0aac23; --small: #8fdc9a; --maybe: #fbb315; --poor: #f18a59; --flat: #d5d8dd;
+    --good: #0b6b2a; --small: #7cc96b; --maybe: #f5c22e; --poor: #ee7d2b; --flat: #c62828;   /* best to worst */
     --good-ink: #006c10; --maybe-ink: #8a5a00; --poor-ink: #a8461a;
   }
   @media (prefers-color-scheme: dark) {
@@ -32,7 +33,7 @@
       --surface-0: #111111; --surface-1: #191919; --line: #2c2c2c;
       --text-primary: #efefef; --text-secondary: #9c9c9c;
       --series-1: #338ced; --band: #1b3a5e; --observed: #efefef;
-      --small: #2f6e39; --flat: #383838; --good-ink: #5fd36f; --maybe-ink: #fbb315; --poor-ink: #f18a59;
+      --good-ink: #5fd36f; --maybe-ink: #fbb315; --poor-ink: #f18a59;
     }
   }
   * { box-sizing: border-box; }
@@ -55,6 +56,51 @@
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
            background: var(--text-primary); color: var(--surface-0); border-radius: 999px; padding: 10px 18px; font-size: 14px; max-width: 90vw; }
   .more > .btn { margin-top: 12px; }
+
+  /* Map (first screen) and list share the header. */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 10px 0; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--line); }
+  .seg a { display: grid; place-items: center; min-height: 40px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--text-secondary); }
+  .seg a[aria-current] { background: var(--text-primary); color: var(--surface-0); }
+  .seg a:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  #mapview { display: none; }
+  html:has(body.on-map), body.on-map { height: 100%; overflow: hidden; }
+  .on-map main { max-width: none; height: 100%; display: flex; flex-direction: column; padding-bottom: 0; }
+  .on-map #listview { display: none; }
+  .on-map #mapview { display: block; position: relative; flex: 1; min-height: 0;
+    margin: 0 calc(-12px - env(safe-area-inset-right)) 0 calc(-12px - env(safe-area-inset-left)); }
+  #map { position: absolute; inset: 0; background: #18364e; font: inherit; }
+  .maptop { position: absolute; z-index: 1000; top: 26px; left: 10px; display: flex; gap: 6px; }
+  .maptop .btn { box-shadow: 0 1px 6px rgba(0,0,0,.35); border: 0; }
+  .maptop .btn[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-0); }
+  .mapfoot { position: absolute; z-index: 1000; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; pointer-events: none; }
+  .mapfoot > * { pointer-events: auto; }
+  .mapkey[hidden] { display: none; }
+  .mapkey { background: var(--surface-1); border-radius: 12px; padding: 8px 12px; font-size: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .mapkey .scale { display: flex; flex-wrap: wrap; gap: 4px 10px; font-weight: 600; }
+  .mapkey .scale i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .mapkey .src { margin-top: 4px; }
+  .peek { width: 100%; max-width: 420px; background: var(--surface-1); border-radius: 14px; padding: 12px 14px; box-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .peek[hidden] { display: none; }
+  .peek .row1 { margin-bottom: 4px; }
+  .peek .facts { font-size: 14px; margin-top: 4px; color: var(--text-secondary); }
+  .peek .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .peek .acts a { flex: 1; display: grid; place-items: center; text-decoration: none; }
+  .leaflet-container .leaflet-control-attribution { font-size: 10px; background: rgba(0,0,0,.45); color: #fff; }
+  .leaflet-container .leaflet-control-attribution a { color: #fff; }
+  .spotpin { width: 0 !important; height: 0 !important; }
+  .spotpin::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #fff; background: var(--c); box-shadow: 0 0 4px rgba(0,0,0,.6); }
+  .tag { position: absolute; top: -22px; left: 12px; min-height: 44px; padding: 4px 10px; border-radius: 10px; background: var(--c); color: var(--ink); border: 2px solid #fff;
+         font-size: 13px; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .tag.up { top: -34px; } .tag.down { top: -10px; }
+  @media (max-width: 359px) { h1 { font-size: 18px; } .btn { padding: 0 11px; } .tag { font-size: 11px; padding: 4px 7px; min-height: 38px; } }
+  .tag.left { left: auto; right: 12px; }
+  .tag b { display: block; }
+  .tag span { display: flex; align-items: center; gap: 4px; }
+  .tag svg, .facts svg { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
+  .spotpin.sel { z-index: 900 !important; } .spotpin.sel .tag { outline: 3px solid #fff; }
+  .spotpin:focus-visible { outline: none; } .spotpin:focus-visible .tag { outline: 3px solid var(--series-1); }
+  .p-good { --c: var(--good); --ink: #fff; } .p-small { --c: var(--small); --ink: #0b2d10; } .p-maybe { --c: var(--maybe); --ink: #332500; }
+  .p-poor { --c: var(--poor); --ink: #2e1200; } .p-flat { --c: var(--flat); --ink: #fff; }
   h1 { font-size: 22px; margin: 4px 0 2px; }
   .sub { color: var(--text-secondary); font-size: 13px; }
   .key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); margin: 10px 0 4px; }
@@ -62,12 +108,12 @@
   .sw { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
   .sw svg { width: 14px; height: 14px; flex: none; }
   .sw path { fill: currentColor; }
-  .sw-in { color: var(--good); } .sw-out { color: var(--text-secondary); } .sw-na { color: var(--series-1); }
+  .sw-in { color: var(--good-ink); } .sw-out { color: var(--text-secondary); } .sw-na { color: var(--series-1); }
   .d .sw { justify-content: center; margin-top: 1px; font-size: 10px; gap: 1px; } .d .sw svg { width: 12px; height: 12px; }
   .bestbet { display: block; text-decoration: none; color: var(--text-primary); background: var(--surface-1);
     border: 1px solid var(--line); border-left: 6px solid var(--good); border-radius: 12px;
     padding: 12px 14px; margin: 12px 0 4px; cursor: pointer; }
-  .bestbet.none { border-left-color: var(--flat); }
+  .bestbet.none { border-left-color: var(--line); }
   .bestbet .lbl { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
   .bestbet .big { font-size: 20px; font-weight: 700; margin: 2px 0; }
   .bestbet .meta { font-size: 13px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
@@ -88,7 +134,7 @@
   .pill.t-small { background: var(--small); color: #0b3d14; }
   .pill.t-maybe { background: var(--maybe); color: #3d2a00; }
   .pill.t-poor { background: var(--poor); color: #3d1400; }
-  .pill.t-flat { background: var(--flat); color: var(--text-primary); }
+  .pill.t-flat { background: var(--flat); color: #fff; }
   .next { font-size: 13px; color: var(--text-secondary); margin: 4px 0 8px; }
   .nextgood { font-size: 15px; font-weight: 600; margin: 6px 0 0; }
   .nextgood b { color: var(--good-ink); }
@@ -171,6 +217,17 @@
   <div class="panel" id="install-steps" hidden></div>
   <div class="sub" id="updated">Loading…</div>
   <div class="stale" id="saved" role="status" hidden></div>
+  <nav class="seg" aria-label="View"><a href="#map" id="tab-map">Map</a><a href="#list" id="tab-list">List</a></nav>
+  <div id="mapview">
+    <div id="map"></div>
+    <div class="maptop" id="regions"></div>
+    <div class="mapfoot">
+      <div class="mapkey"><div class="scale"><span><i style="background:var(--good)"></i>Good</span><span><i style="background:var(--small)"></i>Small</span><span><i style="background:var(--maybe)"></i>Maybe</span><span><i style="background:var(--poor)"></i>Poor</span><span><i style="background:var(--flat)"></i>Flat</span></div>
+        <div class="src" id="windnote"></div></div>
+      <div class="peek" id="peek" role="region" aria-live="polite" hidden></div>
+    </div>
+  </div>
+  <div id="listview">
   <div id="bestbet"></div>
   <div class="key">
     <span><i style="background:var(--good)"></i>Good</span>
@@ -181,9 +238,12 @@
   </div>
   <div id="content"></div>
   <footer id="footer"></footer>
+  </div>
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
+const $ = id => document.getElementById(id);
 const TZ = "America/Los_Angeles";
 const FT = 3.28084;
 const fmt = (iso, opts) => new Date(iso).toLocaleString("en-US", { timeZone: TZ, ...opts });
@@ -267,11 +327,15 @@ const PHOTOS = { elwha: "img/elwha.jpg", crescent: "img/crescent.jpg", jordan: "
 
 const pct = p => `${Math.round(p * 10) * 10}%`;   // round to 10s: the model isn't more precise than that
 
+// "Now" = the forecast hour closest to the current time (buoys can report late).
+function nowHour(b) {
+  const t = Date.now();
+  return b.hours.reduce((a, h) => Math.abs(new Date(h.time_utc) - t) < Math.abs(new Date(a.time_utc) - t) ? h : a);
+}
+
 function quick(data, key) {
   const s = data.spots[key], b = data.buoys[s.station];
-  // "Now" = the forecast hour closest to the current time (buoys can report late).
-  const t = Date.now(), cur = b.hours.reduce((a, h) => Math.abs(new Date(h.time_utc) - t) < Math.abs(new Date(a.time_utc) - t) ? h : a);
-  const now = cur.spots[key].tier;
+  const now = nowHour(b).spots[key].tier;
   const days = (b.days[key] || []).slice(0, 7);
   const week = days.map(d => {
     const dt = localDate(d.date);
@@ -490,7 +554,7 @@ function openSpot(data, el) {
 
 function render(data) {
   document.getElementById("updated").textContent =
-    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot or a day for details";
+    "Updated " + fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" }) + " · tap a spot for details";
   const order = data.order || Object.keys(data.buoys);
   let html = "", lastRegion = null;
   order.forEach(st => {
@@ -527,8 +591,108 @@ function render(data) {
     `<a href="https://github.com/charles171819/wave-forecaster">How it works</a>`;
 }
 
+// ---- Map: the first screen ----
+// side: where the label sits by its dot, so neighbors don't cover each other.
+const PLACES = {
+  elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "left down" },
+  jordan: { at: [48.421, -124.056], label: "Jordan River", side: "up" }, sombrio: { at: [48.502, -124.300], label: "Sombrio", side: "left up" },
+  westport: { at: [46.905, -124.128], label: "Westport" },
+  tamarack: { at: [33.147, -117.346], label: "Tamarack" }, scripps: { at: [32.867, -117.257], label: "Scripps" }, pb_pier: { at: [32.796, -117.258], label: "PB Pier" },
+};
+const REGIONS = {
+  north: { label: "Washington & BC", spots: ["elwha", "crescent", "jordan", "sombrio", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
+  south: { label: "San Diego", spots: ["tamarack", "scripps", "pb_pier"], bounds: [[32.31, -118.59], [33.79, -116.41]] },
+};
+let map = null, pins = {}, region = "north", picked = null, mapData = null, moved = false;   // moved: they touched the map, so stop re-framing it
+
+// Points the way the wind is blowing, like the swell arrows.
+const windArrow = deg => deg == null ? "" : `<svg viewBox="-8 -8 16 16" aria-hidden="true"><path fill="currentColor" transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>`;
+
+function startMap() {
+  const hi = devicePixelRatio > 1 ? 1 : 0;   // sharp screens: next zoom's tiles at half size
+  map = L.map("map", { zoomControl: false, minZoom: 6, maxZoom: 12, zoomSnap: 0, maxBoundsViscosity: 1 });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').setPosition("topright")
+    .addAttribution('<a href="https://esa-worldcover.org">© ESA WorldCover 2021</a>, modified Copernicus Sentinel data');
+  const layer = (bounds, minZoom, maxNativeZoom, minNativeZoom) => L.tileLayer("tiles/{z}/{x}/{y}.webp",
+    { bounds, minZoom, maxZoom: 12, tileSize: 256 >> hi, zoomOffset: hi, minNativeZoom: minNativeZoom - hi, maxNativeZoom: maxNativeZoom - hi }).addTo(map);
+  layer([[45.8, -128], [49.8, -119]], 6, 9, 6);
+  layer([[46.5, -125.4], [48.9, -122.6]], 9.5 - hi, 11, 10);   // detail along the coast and strait
+  layer([[32.3, -118.6], [33.8, -116.4]], 6, 11, 8);
+  if (matchMedia("(pointer: fine)").matches) L.control.zoom({ position: "bottomright" }).addTo(map);
+  map.on("click", () => pick(null));
+  ["pointerdown", "wheel", "keydown"].forEach(t => map.getContainer().addEventListener(t, () => { moved = true; }, { passive: true }));
+  Object.entries(REGIONS).forEach(([id, g]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = g.label; b.dataset.region = id;
+    b.addEventListener("click", () => { region = id; moved = false; pick(null); frame(); });
+    $("regions").append(b);
+  });
+}
+
+// The map's space changed (a notice, the install steps, turning the phone).
+function refit() {
+  if (!map || !document.body.classList.contains("on-map")) return;
+  map.invalidateSize();
+  if (!moved) frame();
+}
+
+function frame() {
+  const g = REGIONS[region];
+  document.querySelectorAll("#regions .btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.region === region)));
+  map.setMaxBounds(null);
+  // Side room is for the labels, bottom room for the color key.
+  const pad = Math.min(125, map.getSize().x * 0.3);
+  map.fitBounds(L.latLngBounds(g.spots.map(k => PLACES[k].at)), { paddingTopLeft: [pad, 122], paddingBottomRight: [pad, 110], maxZoom: 11, animate: false });
+  map.setMaxBounds(g.bounds);
+}
+
+function drawPins(data) {
+  mapData = data;
+  if (!map) return;
+  Object.values(pins).forEach(p => p.remove()); pins = {};
+  Object.keys(PLACES).filter(k => data.spots[k]).forEach(key => {
+    const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, place = PLACES[key];
+    const wind = h.wind_kt == null ? "" : `<span>${windArrow(h.wind_dir_deg)}${Math.round(h.wind_kt)} kt</span>`;
+    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (h.wind_kt == null ? "" : `, wind ${windText(h)}`);
+    pins[key] = L.marker(place.at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: `spotpin p-${tier}${key === picked ? " sel" : ""}`, iconSize: [0, 0],
+      html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b>${wind}</div>` }) })
+      .on("click", () => pick(key)).addTo(map);
+  });
+  const h = nowHour(data.buoys[data.spots.elwha.station]);
+  $("windnote").textContent = `Arrows: where the wind is blowing, ${hourLabel(h.time_utc)} forecast`;
+  if (picked) pick(picked);
+}
+
+const windText = h => `${Math.round(h.wind_kt)} kt${h.wind_dir_deg == null ? "" : ` from ${compass(h.wind_dir_deg)}`}${h.gust_kt > h.wind_kt + 3 ? `, gusts ${Math.round(h.gust_kt)}` : ""}`;
+
+function pick(key) {
+  picked = key;
+  Object.entries(pins).forEach(([k, p]) => p.getElement().classList.toggle("sel", k === key));
+  const el = $("peek");
+  el.hidden = !key;
+  document.querySelector(".mapkey").hidden = !!key;
+  if (!key) return;
+  const h = nowHour(mapData.buoys[mapData.spots[key].station]), tier = h.spots[key].tier;
+  el.innerHTML = `<div class="row1"><span class="name">${mapData.spots[key].name}</span><span class="pill t-${tier}">${TIER[tier]} now</span></div>
+    ${nextGoodText(mapData, key)}
+    ${h.wind_kt == null ? "" : `<div class="facts">Wind ${windArrow(h.wind_dir_deg)} ${windText(h)} (${hourLabel(h.time_utc)} forecast)</div>`}
+    <div class="acts"><a class="btn main" href="#${key}">Full forecast</a><button class="btn" type="button">Close</button></div>`;
+  el.querySelector("button").addEventListener("click", () => pick(null));
+}
+
+// #map (or nothing) = map, #list = all spots, #crescent = the list with that spot open.
+function route() {
+  const hash = location.hash.slice(1), onMap = !!window.L && (hash === "" || hash === "map");
+  document.body.classList.toggle("on-map", onMap);
+  $("tab-map").toggleAttribute("aria-current", onMap);
+  $("tab-list").toggleAttribute("aria-current", !onMap);
+  if (!onMap) { openLinked(); return; }
+  scrollTo(0, 0);
+  if (!map) { startMap(); frame(); new ResizeObserver(refit).observe($("map")); if (mapData) drawPins(mapData); }
+  else refit();
+}
+
 // ---- App shell: loading and refreshing, sharing, installing ----
-const $ = id => document.getElementById(id);
 const spotEl = key => document.querySelector(`details.spot[data-key="${CSS.escape(key)}"]`);
 let shown = null, checkedAt = 0, loading = false;
 
@@ -544,13 +708,14 @@ async function load() {
       const open = [...document.querySelectorAll("details.spot[open]")].map(el => [el.dataset.key, (el.querySelector(".d.sel") || { dataset: {} }).dataset.date]);
       const y = scrollY;
       render(data);
+      drawPins(data);
       shown = data.generated_utc;
       open.forEach(([key, date]) => {
         const el = spotEl(key); if (!el) return;
         el.open = true; openSpot(data, el);
         if (date && date >= ymd(new Date().toISOString())) renderDay(data, key, date);
       });
-      if (first) openLinked(); else scrollTo(0, y);
+      if (first) route(); else scrollTo(0, y);
     }
     const offline = res.headers.has("X-Saved-Copy"), old = Date.now() - new Date(data.generated_utc) > 4 * 3600e3;
     const when = fmt(data.generated_utc, { weekday: "short", hour: "numeric", minute: "2-digit" });
@@ -571,8 +736,11 @@ function openLinked() {
 // An installed app has no reload button, so check for a new forecast whenever it comes back on screen.
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - checkedAt > 5 * 60e3) load(); });
 addEventListener("online", load);
-addEventListener("hashchange", openLinked);
+addEventListener("hashchange", route);
+route();
 load();
+// The ratings and wind move to the next hour even if no new forecast has arrived.
+setInterval(() => { if (mapData && !document.hidden) drawPins(mapData); }, 10 * 60e3);
 
 function toast(text) {
   $("toast").textContent = text; $("toast").hidden = false;
