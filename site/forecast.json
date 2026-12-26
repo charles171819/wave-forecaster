@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T03:56Z",
+ "generated_utc": "2026-12-26T04:56Z",
  "order": [
   "46267",
   "46087",
@@ -14,232 +14,204 @@
    "station": "46267",
    "name": "Angeles Point, WA (target)",
    "stale": false,
-   "observed_utc": "2026-12-26T03:00Z",
+   "observed_utc": "2026-12-26T04:00Z",
    "now": {
-    "wave_m": 0.65,
-    "wave_ft": 2.1,
+    "wave_m": 0.45,
+    "wave_ft": 1.5,
     "period_s": 13.5,
-    "direction_deg": 301
+    "direction_deg": 298
    },
    "hours": [
     {
-     "time_utc": "2026-12-26T03:00Z",
-     "wave_m": 0.65,
-     "wave_lo_m": 0.65,
-     "wave_hi_m": 0.65,
-     "period_s": 13.5,
-     "tide_m": 0.34,
-     "wind_kt": 7.3,
-     "gust_kt": 10.5,
-     "wind_dir_deg": 79.0,
-     "spots": {
-      "elwha": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "small",
-       "note": null,
-       "tier": "small"
-      },
-      "crescent": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "small",
-       "note": null,
-       "tier": "small"
-      }
-     },
-     "swell_dir_deg": 301
-    },
-    {
      "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 0.64,
-     "wave_lo_m": 0.59,
-     "wave_hi_m": 0.72,
-     "period_s": 13.3,
+     "wave_m": 0.45,
+     "wave_lo_m": 0.45,
+     "wave_hi_m": 0.45,
+     "period_s": 13.5,
      "tide_m": -0.27,
      "wind_kt": 8.0,
      "gust_kt": 11.3,
      "wind_dir_deg": 76.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.85,
-       "status": "waves",
-       "size": "small",
+       "p_waves": 0.0,
+       "status": "flat",
+       "size": "flat",
        "note": null,
-       "tier": "small"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.85,
-       "status": "waves",
-       "size": "small",
+       "p_waves": 0.0,
+       "status": "flat",
+       "size": "flat",
        "note": null,
-       "tier": "small"
+       "tier": "flat"
       }
      },
-     "swell_dir_deg": 245
+     "swell_dir_deg": 298
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 0.64,
-     "wave_lo_m": 0.53,
-     "wave_hi_m": 0.79,
-     "period_s": 13.0,
+     "wave_m": 0.47,
+     "wave_lo_m": 0.43,
+     "wave_hi_m": 0.52,
+     "period_s": 13.1,
      "tide_m": -0.72,
      "wind_kt": 9.3,
      "gust_kt": 12.8,
      "wind_dir_deg": 73.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.69,
-       "status": "waves",
-       "size": "small",
+       "p_waves": 0.07,
+       "status": "flat",
+       "size": "flat",
        "note": null,
-       "tier": "small"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.69,
-       "status": "waves",
-       "size": "small",
+       "p_waves": 0.07,
+       "status": "flat",
+       "size": "flat",
        "note": null,
-       "tier": "small"
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 244
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.47,
-     "wave_hi_m": 0.86,
-     "period_s": 12.8,
+     "wave_m": 0.49,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 0.6,
+     "period_s": 12.7,
      "tide_m": -0.87,
      "wind_kt": 11.3,
      "gust_kt": 15.2,
      "wind_dir_deg": 74.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.54,
-       "status": "maybe",
-       "size": "small",
-       "note": "strong east wind (11 kt): can knock the swell down",
-       "tier": "poor"
+       "p_waves": 0.14,
+       "status": "flat",
+       "size": "flat",
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.54,
-       "status": "maybe",
-       "size": "small",
-       "note": "strong east wind (11 kt): can knock the swell down",
-       "tier": "poor"
+       "p_waves": 0.14,
+       "status": "flat",
+       "size": "flat",
+       "note": null,
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 242
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.46,
-     "wave_hi_m": 0.86,
-     "period_s": 12.5,
+     "wave_m": 0.5,
+     "wave_lo_m": 0.38,
+     "wave_hi_m": 0.67,
+     "period_s": 12.3,
      "tide_m": -0.67,
      "wind_kt": 14.7,
      "gust_kt": 18.9,
      "wind_dir_deg": 79.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.6,
-       "status": "maybe",
-       "size": "small",
-       "note": "strong east wind (15 kt): can knock the swell down",
-       "tier": "poor"
+       "p_waves": 0.21,
+       "status": "flat",
+       "size": "flat",
+       "note": null,
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.6,
-       "status": "maybe",
-       "size": "small",
-       "note": "strong east wind (15 kt): can knock the swell down",
-       "tier": "poor"
+       "p_waves": 0.21,
+       "status": "flat",
+       "size": "flat",
+       "note": null,
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 239
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.45,
-     "wave_hi_m": 0.87,
-     "period_s": 12.2,
+     "wave_m": 0.52,
+     "wave_lo_m": 0.39,
+     "wave_hi_m": 0.72,
+     "period_s": 12.0,
      "tide_m": -0.19,
      "wind_kt": 18.8,
      "gust_kt": 23.7,
      "wind_dir_deg": 82.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.66,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.31,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (19 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.66,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.31,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (19 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 237
     },
     {
      "time_utc": "2026-12-26T09:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.45,
-     "wave_hi_m": 0.87,
-     "period_s": 11.9,
+     "wave_m": 0.53,
+     "wave_lo_m": 0.39,
+     "wave_hi_m": 0.77,
+     "period_s": 11.6,
      "tide_m": 0.42,
      "wind_kt": 22.0,
      "gust_kt": 27.8,
      "wind_dir_deg": 85.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.73,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.41,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (22 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.73,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.41,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (22 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 234
     },
     {
      "time_utc": "2026-12-26T10:00Z",
-     "wave_m": 0.62,
-     "wave_lo_m": 0.44,
-     "wave_hi_m": 0.86,
-     "period_s": 11.8,
+     "wave_m": 0.55,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 0.83,
+     "period_s": 11.2,
      "tide_m": 1.03,
      "wind_kt": 23.7,
      "gust_kt": 31.3,
      "wind_dir_deg": 89.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.66,
+       "p_waves": 0.52,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.66,
+       "p_waves": 0.52,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
        "tier": "poor"
       }
@@ -248,82 +220,82 @@
     },
     {
      "time_utc": "2026-12-26T11:00Z",
-     "wave_m": 0.62,
-     "wave_lo_m": 0.43,
-     "wave_hi_m": 0.86,
-     "period_s": 11.6,
+     "wave_m": 0.55,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 0.82,
+     "period_s": 11.1,
      "tide_m": 1.58,
      "wind_kt": 24.3,
      "gust_kt": 34.2,
      "wind_dir_deg": 93.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.59,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.47,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.59,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.47,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 224
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 0.61,
-     "wave_lo_m": 0.42,
-     "wave_hi_m": 0.85,
-     "period_s": 11.4,
+     "wave_m": 0.54,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 0.82,
+     "period_s": 11.1,
      "tide_m": 1.98,
      "wind_kt": 24.4,
      "gust_kt": 36.0,
      "wind_dir_deg": 95.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.51,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.42,
+       "status": "flat",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.51,
-       "status": "maybe",
-       "size": "small",
+       "p_waves": 0.42,
+       "status": "flat",
+       "size": "flat",
        "note": "high tide: should be at its biggest; strong east wind (24 kt): can knock the swell down",
-       "tier": "poor"
+       "tier": "flat"
       }
      },
      "swell_dir_deg": 219
     },
     {
      "time_utc": "2026-12-26T13:00Z",
-     "wave_m": 0.6,
-     "wave_lo_m": 0.41,
-     "wave_hi_m": 0.85,
-     "period_s": 11.3,
+     "wave_m": 0.54,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 0.81,
+     "period_s": 11.0,
      "tide_m": 2.19,
      "wind_kt": 23.6,
      "gust_kt": 36.3,
      "wind_dir_deg": 94.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.44,
+       "p_waves": 0.37,
        "status": "flat",
-       "size": "small",
+       "size": "flat",
        "note": "strong east wind (24 kt): can knock the swell down",
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.44,
+       "p_waves": 0.37,
        "status": "flat",
-       "size": "small",
+       "size": "flat",
        "note": "high tide: should be at its biggest; strong east wind (24 kt): can knock the swell down",
        "tier": "flat"
       }
@@ -332,24 +304,24 @@
     },
     {
      "time_utc": "2026-12-26T14:00Z",
-     "wave_m": 0.6,
+     "wave_m": 0.54,
      "wave_lo_m": 0.4,
-     "wave_hi_m": 0.84,
-     "period_s": 11.1,
+     "wave_hi_m": 0.8,
+     "period_s": 11.0,
      "tide_m": 2.24,
      "wind_kt": 21.8,
      "gust_kt": 35.6,
      "wind_dir_deg": 92.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.37,
+       "p_waves": 0.32,
        "status": "flat",
        "size": "flat",
        "note": "strong east wind (22 kt): can knock the swell down",
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.37,
+       "p_waves": 0.32,
        "status": "flat",
        "size": "flat",
        "note": "high tide: should be at its biggest; strong east wind (22 kt): can knock the swell down",
@@ -360,9 +332,9 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 0.59,
+     "wave_m": 0.54,
      "wave_lo_m": 0.39,
-     "wave_hi_m": 0.84,
+     "wave_hi_m": 0.8,
      "period_s": 10.9,
      "tide_m": 2.2,
      "wind_kt": 19.6,
@@ -370,17 +342,17 @@
      "wind_dir_deg": 89.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.3,
+       "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": "strong east wind (20 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.3,
+       "p_waves": 0.27,
        "status": "flat",
        "size": "flat",
-       "note": "high tide: should be at its biggest; strong east wind (20 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       }
      },
@@ -388,27 +360,27 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 0.6,
-     "wave_lo_m": 0.42,
-     "wave_hi_m": 0.85,
-     "period_s": 11.0,
+     "wave_m": 0.54,
+     "wave_lo_m": 0.39,
+     "wave_hi_m": 0.79,
+     "period_s": 10.9,
      "tide_m": 2.1,
      "wind_kt": 17.1,
      "gust_kt": 28.6,
      "wind_dir_deg": 87.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.33,
+       "p_waves": 0.22,
        "status": "flat",
        "size": "flat",
-       "note": "strong east wind (17 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.33,
+       "p_waves": 0.22,
        "status": "flat",
        "size": "flat",
-       "note": "high tide: should be at its biggest; strong east wind (17 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       }
      },
@@ -416,9 +388,9 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 0.61,
-     "wave_lo_m": 0.45,
-     "wave_hi_m": 0.86,
+     "wave_m": 0.55,
+     "wave_lo_m": 0.41,
+     "wave_hi_m": 0.8,
      "period_s": 11.0,
      "tide_m": 1.99,
      "wind_kt": 14.0,
@@ -426,17 +398,17 @@
      "wind_dir_deg": 85.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.37,
+       "p_waves": 0.26,
        "status": "flat",
-       "size": "small",
-       "note": "strong east wind (14 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.37,
+       "p_waves": 0.26,
        "status": "flat",
-       "size": "small",
-       "note": "high tide: should be at its biggest; strong east wind (14 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       }
      },
@@ -444,27 +416,27 @@
     },
     {
      "time_utc": "2026-12-26T18:00Z",
-     "wave_m": 0.62,
-     "wave_lo_m": 0.47,
-     "wave_hi_m": 0.87,
-     "period_s": 11.1,
+     "wave_m": 0.56,
+     "wave_lo_m": 0.43,
+     "wave_hi_m": 0.82,
+     "period_s": 11.2,
      "tide_m": 1.94,
      "wind_kt": 10.4,
      "gust_kt": 17.1,
      "wind_dir_deg": 81.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.4,
+       "p_waves": 0.3,
        "status": "flat",
-       "size": "small",
-       "note": "strong east wind (10 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.4,
+       "p_waves": 0.3,
        "status": "flat",
-       "size": "small",
-       "note": "high tide: should be at its biggest; strong east wind (10 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       }
      },
@@ -472,26 +444,26 @@
     },
     {
      "time_utc": "2026-12-26T19:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.5,
-     "wave_hi_m": 0.88,
-     "period_s": 11.1,
+     "wave_m": 0.58,
+     "wave_lo_m": 0.45,
+     "wave_hi_m": 0.83,
+     "period_s": 11.4,
      "tide_m": 2.01,
      "wind_kt": 6.0,
      "gust_kt": 12.8,
      "wind_dir_deg": 69.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.43,
+       "p_waves": 0.34,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.43,
+       "p_waves": 0.34,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": "high tide: should be at its biggest",
        "tier": "maybe"
       }
@@ -500,26 +472,26 @@
     },
     {
      "time_utc": "2026-12-26T20:00Z",
-     "wave_m": 0.64,
-     "wave_lo_m": 0.53,
-     "wave_hi_m": 0.89,
-     "period_s": 11.2,
+     "wave_m": 0.59,
+     "wave_lo_m": 0.47,
+     "wave_hi_m": 0.84,
+     "period_s": 11.5,
      "tide_m": 2.18,
      "wind_kt": 2.6,
      "gust_kt": 9.3,
      "wind_dir_deg": 13.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.47,
+       "p_waves": 0.38,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.47,
+       "p_waves": 0.38,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": "high tide: should be at its biggest",
        "tier": "maybe"
       }
@@ -528,24 +500,24 @@
     },
     {
      "time_utc": "2026-12-26T21:00Z",
-     "wave_m": 0.65,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.9,
-     "period_s": 11.2,
+     "wave_m": 0.6,
+     "wave_lo_m": 0.49,
+     "wave_hi_m": 0.85,
+     "period_s": 11.7,
      "tide_m": 2.36,
      "wind_kt": 4.3,
      "gust_kt": 8.0,
      "wind_dir_deg": 300.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.5,
+       "p_waves": 0.42,
        "status": "maybe",
        "size": "small",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.5,
+       "p_waves": 0.42,
        "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -556,53 +528,53 @@
     },
     {
      "time_utc": "2026-12-26T22:00Z",
-     "wave_m": 0.65,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.9,
-     "period_s": 11.5,
+     "wave_m": 0.62,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.86,
+     "period_s": 11.9,
      "tide_m": 2.46,
      "wind_kt": 7.0,
      "gust_kt": 10.5,
      "wind_dir_deg": 273.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.52,
-       "status": "waves",
+       "p_waves": 0.45,
+       "status": "maybe",
        "size": "small",
        "note": null,
-       "tier": "small"
+       "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.52,
-       "status": "waves",
+       "p_waves": 0.45,
+       "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest",
-       "tier": "small"
+       "tier": "maybe"
       }
      },
      "swell_dir_deg": 225
     },
     {
      "time_utc": "2026-12-26T23:00Z",
-     "wave_m": 0.66,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.91,
-     "period_s": 11.8,
+     "wave_m": 0.62,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.86,
+     "period_s": 12.0,
      "tide_m": 2.45,
      "wind_kt": 9.8,
      "gust_kt": 15.2,
      "wind_dir_deg": 257.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.54,
-       "status": "waves",
+       "p_waves": 0.47,
+       "status": "maybe",
        "size": "small",
        "note": "gusty onshore wind (gusts 15 kt): choppy",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.54,
-       "status": "waves",
+       "p_waves": 0.47,
+       "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest; gusty onshore wind (gusts 15 kt): choppy",
        "tier": "poor"
@@ -612,25 +584,25 @@
     },
     {
      "time_utc": "2026-12-27T00:00Z",
-     "wave_m": 0.66,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.91,
-     "period_s": 12.1,
+     "wave_m": 0.62,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.86,
+     "period_s": 12.2,
      "tide_m": 2.3,
      "wind_kt": 11.1,
      "gust_kt": 18.1,
      "wind_dir_deg": 248.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.56,
-       "status": "waves",
+       "p_waves": 0.48,
+       "status": "maybe",
        "size": "small",
        "note": "strong onshore wind (11 kt): choppy",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.56,
-       "status": "waves",
+       "p_waves": 0.48,
+       "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest; strong onshore wind (11 kt): choppy",
        "tier": "poor"
@@ -640,25 +612,25 @@
     },
     {
      "time_utc": "2026-12-27T01:00Z",
-     "wave_m": 0.67,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.92,
-     "period_s": 12.4,
+     "wave_m": 0.63,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.86,
+     "period_s": 12.3,
      "tide_m": 1.97,
      "wind_kt": 9.1,
      "gust_kt": 17.3,
      "wind_dir_deg": 239.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.58,
-       "status": "waves",
+       "p_waves": 0.49,
+       "status": "maybe",
        "size": "small",
        "note": "gusty onshore wind (gusts 17 kt): choppy",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.58,
-       "status": "waves",
+       "p_waves": 0.49,
+       "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest; gusty onshore wind (gusts 17 kt): choppy",
        "tier": "poor"
@@ -668,25 +640,25 @@
     },
     {
      "time_utc": "2026-12-27T02:00Z",
-     "wave_m": 0.67,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.92,
-     "period_s": 12.7,
+     "wave_m": 0.63,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.87,
+     "period_s": 12.5,
      "tide_m": 1.47,
      "wind_kt": 5.7,
      "gust_kt": 14.8,
      "wind_dir_deg": 218.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.6,
-       "status": "waves",
+       "p_waves": 0.5,
+       "status": "maybe",
        "size": "small",
        "note": "gusty onshore wind (gusts 15 kt): choppy",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.6,
-       "status": "waves",
+       "p_waves": 0.5,
+       "status": "maybe",
        "size": "small",
        "note": "gusty onshore wind (gusts 15 kt): choppy",
        "tier": "poor"
@@ -696,24 +668,24 @@
     },
     {
      "time_utc": "2026-12-27T03:00Z",
-     "wave_m": 0.68,
-     "wave_lo_m": 0.55,
-     "wave_hi_m": 0.93,
-     "period_s": 13.0,
+     "wave_m": 0.63,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.87,
+     "period_s": 12.6,
      "tide_m": 0.88,
      "wind_kt": 3.9,
      "gust_kt": 12.2,
      "wind_dir_deg": 183.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.62,
+       "p_waves": 0.51,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.62,
+       "p_waves": 0.51,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -724,24 +696,24 @@
     },
     {
      "time_utc": "2026-12-27T04:00Z",
-     "wave_m": 0.68,
-     "wave_lo_m": 0.54,
-     "wave_hi_m": 0.95,
-     "period_s": 12.9,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.51,
+     "wave_hi_m": 0.87,
+     "period_s": 12.8,
      "tide_m": 0.29,
      "wind_kt": 2.7,
      "gust_kt": 10.3,
      "wind_dir_deg": 159.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.64,
+       "p_waves": 0.52,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.64,
+       "p_waves": 0.52,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -752,9 +724,9 @@
     },
     {
      "time_utc": "2026-12-27T05:00Z",
-     "wave_m": 0.68,
-     "wave_lo_m": 0.53,
-     "wave_hi_m": 0.97,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.5,
+     "wave_hi_m": 0.89,
      "period_s": 12.8,
      "tide_m": -0.23,
      "wind_kt": 1.3,
@@ -762,14 +734,14 @@
      "wind_dir_deg": 117.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.65,
+       "p_waves": 0.54,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.65,
+       "p_waves": 0.54,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -780,24 +752,24 @@
     },
     {
      "time_utc": "2026-12-27T06:00Z",
-     "wave_m": 0.69,
-     "wave_lo_m": 0.53,
-     "wave_hi_m": 0.99,
-     "period_s": 12.8,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.49,
+     "wave_hi_m": 0.91,
+     "period_s": 12.9,
      "tide_m": -0.59,
      "wind_kt": 0.6,
      "gust_kt": 7.4,
      "wind_dir_deg": 72.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.67,
+       "p_waves": 0.56,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.67,
+       "p_waves": 0.56,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -808,24 +780,24 @@
     },
     {
      "time_utc": "2026-12-27T07:00Z",
-     "wave_m": 0.69,
-     "wave_lo_m": 0.52,
-     "wave_hi_m": 1.01,
-     "period_s": 12.7,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.48,
+     "wave_hi_m": 0.93,
+     "period_s": 12.9,
      "tide_m": -0.65,
      "wind_kt": 2.1,
      "gust_kt": 7.6,
      "wind_dir_deg": 214.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.69,
+       "p_waves": 0.58,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.69,
+       "p_waves": 0.58,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -836,24 +808,24 @@
     },
     {
      "time_utc": "2026-12-27T08:00Z",
-     "wave_m": 0.69,
-     "wave_lo_m": 0.51,
-     "wave_hi_m": 1.03,
-     "period_s": 12.6,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.48,
+     "wave_hi_m": 0.95,
+     "period_s": 12.9,
      "tide_m": -0.39,
      "wind_kt": 6.1,
      "gust_kt": 8.6,
      "wind_dir_deg": 217.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.71,
+       "p_waves": 0.6,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
        "tier": "poor"
       },
       "crescent": {
-       "p_waves": 0.71,
+       "p_waves": 0.6,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -864,24 +836,24 @@
     },
     {
      "time_utc": "2026-12-27T09:00Z",
-     "wave_m": 0.7,
-     "wave_lo_m": 0.5,
-     "wave_hi_m": 1.05,
-     "period_s": 12.6,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.47,
+     "wave_hi_m": 0.97,
+     "period_s": 13.0,
      "tide_m": 0.1,
      "wind_kt": 7.4,
      "gust_kt": 9.7,
      "wind_dir_deg": 215.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.73,
+       "p_waves": 0.61,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.73,
+       "p_waves": 0.61,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -892,24 +864,24 @@
     },
     {
      "time_utc": "2026-12-27T10:00Z",
-     "wave_m": 0.7,
-     "wave_lo_m": 0.49,
-     "wave_hi_m": 1.06,
-     "period_s": 12.5,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.46,
+     "wave_hi_m": 0.99,
+     "period_s": 13.0,
      "tide_m": 0.68,
      "wind_kt": 3.2,
      "gust_kt": 11.1,
      "wind_dir_deg": 205.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.74,
+       "p_waves": 0.63,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.74,
+       "p_waves": 0.63,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -920,24 +892,24 @@
     },
     {
      "time_utc": "2026-12-27T11:00Z",
-     "wave_m": 0.7,
-     "wave_lo_m": 0.48,
-     "wave_hi_m": 1.08,
-     "period_s": 12.4,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.45,
+     "wave_hi_m": 1.01,
+     "period_s": 13.0,
      "tide_m": 1.25,
      "wind_kt": 3.9,
      "gust_kt": 12.8,
      "wind_dir_deg": 57.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.76,
+       "p_waves": 0.65,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.76,
+       "p_waves": 0.65,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -948,24 +920,24 @@
     },
     {
      "time_utc": "2026-12-27T12:00Z",
-     "wave_m": 0.71,
-     "wave_lo_m": 0.48,
-     "wave_hi_m": 1.1,
-     "period_s": 12.3,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.45,
+     "wave_hi_m": 1.03,
+     "period_s": 13.1,
      "tide_m": 1.74,
      "wind_kt": 8.6,
      "gust_kt": 13.6,
      "wind_dir_deg": 51.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.78,
+       "p_waves": 0.67,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.78,
+       "p_waves": 0.67,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -976,24 +948,24 @@
     },
     {
      "time_utc": "2026-12-27T13:00Z",
-     "wave_m": 0.71,
-     "wave_lo_m": 0.47,
-     "wave_hi_m": 1.12,
-     "period_s": 12.3,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.44,
+     "wave_hi_m": 1.05,
+     "period_s": 13.1,
      "tide_m": 2.08,
      "wind_kt": 8.7,
      "gust_kt": 12.8,
      "wind_dir_deg": 56.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.8,
+       "p_waves": 0.69,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.8,
+       "p_waves": 0.69,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1004,24 +976,24 @@
     },
     {
      "time_utc": "2026-12-27T14:00Z",
-     "wave_m": 0.71,
-     "wave_lo_m": 0.46,
-     "wave_hi_m": 1.14,
-     "period_s": 12.2,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.43,
+     "wave_hi_m": 1.08,
+     "period_s": 13.1,
      "tide_m": 2.23,
      "wind_kt": 7.1,
      "gust_kt": 11.3,
      "wind_dir_deg": 69.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.82,
+       "p_waves": 0.71,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.82,
+       "p_waves": 0.71,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1032,24 +1004,24 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 0.72,
-     "wave_lo_m": 0.45,
-     "wave_hi_m": 1.16,
-     "period_s": 12.1,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.42,
+     "wave_hi_m": 1.1,
+     "period_s": 13.2,
      "tide_m": 2.23,
      "wind_kt": 6.1,
      "gust_kt": 10.1,
      "wind_dir_deg": 83.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.83,
+       "p_waves": 0.72,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.83,
+       "p_waves": 0.72,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1060,24 +1032,24 @@
     },
     {
      "time_utc": "2026-12-27T16:00Z",
-     "wave_m": 0.7,
-     "wave_lo_m": 0.45,
-     "wave_hi_m": 1.14,
-     "period_s": 12.0,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.42,
+     "wave_hi_m": 1.12,
+     "period_s": 13.2,
      "tide_m": 2.14,
      "wind_kt": 6.1,
      "gust_kt": 9.9,
      "wind_dir_deg": 84.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.78,
+       "p_waves": 0.74,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.78,
+       "p_waves": 0.74,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1088,24 +1060,24 @@
     },
     {
      "time_utc": "2026-12-27T17:00Z",
-     "wave_m": 0.69,
-     "wave_lo_m": 0.44,
-     "wave_hi_m": 1.11,
-     "period_s": 12.0,
+     "wave_m": 0.65,
+     "wave_lo_m": 0.41,
+     "wave_hi_m": 1.1,
+     "period_s": 13.0,
      "tide_m": 2.0,
      "wind_kt": 6.1,
      "gust_kt": 10.1,
      "wind_dir_deg": 81.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.73,
+       "p_waves": 0.69,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.73,
+       "p_waves": 0.69,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1116,24 +1088,24 @@
     },
     {
      "time_utc": "2026-12-27T18:00Z",
-     "wave_m": 0.68,
-     "wave_lo_m": 0.43,
-     "wave_hi_m": 1.09,
-     "period_s": 11.9,
+     "wave_m": 0.64,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 1.08,
+     "period_s": 12.8,
      "tide_m": 1.85,
      "wind_kt": 6.0,
      "gust_kt": 10.1,
      "wind_dir_deg": 77.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.68,
+       "p_waves": 0.64,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.68,
+       "p_waves": 0.64,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1144,24 +1116,24 @@
     },
     {
      "time_utc": "2026-12-27T19:00Z",
-     "wave_m": 0.67,
-     "wave_lo_m": 0.43,
-     "wave_hi_m": 1.07,
-     "period_s": 11.8,
+     "wave_m": 0.63,
+     "wave_lo_m": 0.4,
+     "wave_hi_m": 1.06,
+     "period_s": 12.6,
      "tide_m": 1.77,
      "wind_kt": 5.7,
      "gust_kt": 9.9,
      "wind_dir_deg": 68.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.63,
+       "p_waves": 0.59,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.63,
+       "p_waves": 0.59,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -1172,24 +1144,24 @@
     },
     {
      "time_utc": "2026-12-27T20:00Z",
-     "wave_m": 0.66,
-     "wave_lo_m": 0.42,
-     "wave_hi_m": 1.05,
-     "period_s": 11.7,
+     "wave_m": 0.63,
+     "wave_lo_m": 0.39,
+     "wave_hi_m": 1.04,
+     "period_s": 12.4,
      "tide_m": 1.81,
      "wind_kt": 5.6,
      "gust_kt": 9.5,
      "wind_dir_deg": 56.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.57,
+       "p_waves": 0.54,
        "status": "waves",
        "size": "small",
        "note": null,
        "tier": "small"
       },
       "crescent": {
-       "p_waves": 0.57,
+       "p_waves": 0.54,
        "status": "waves",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1200,52 +1172,52 @@
     },
     {
      "time_utc": "2026-12-27T21:00Z",
-     "wave_m": 0.64,
-     "wave_lo_m": 0.41,
+     "wave_m": 0.62,
+     "wave_lo_m": 0.39,
      "wave_hi_m": 1.02,
-     "period_s": 11.6,
+     "period_s": 12.3,
      "tide_m": 1.95,
      "wind_kt": 5.4,
      "gust_kt": 9.3,
      "wind_dir_deg": 55.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.52,
-       "status": "waves",
-       "size": "small",
-       "note": null,
-       "tier": "small"
-      },
-      "crescent": {
-       "p_waves": 0.52,
-       "status": "waves",
-       "size": "small",
-       "note": "high tide: should be at its biggest",
-       "tier": "small"
-      }
-     },
-     "swell_dir_deg": 234
-    },
-    {
-     "time_utc": "2026-12-27T22:00Z",
-     "wave_m": 0.63,
-     "wave_lo_m": 0.41,
-     "wave_hi_m": 1.0,
-     "period_s": 11.5,
-     "tide_m": 2.09,
-     "wind_kt": 5.3,
-     "gust_kt": 9.1,
-     "wind_dir_deg": 73.0,
-     "spots": {
-      "elwha": {
-       "p_waves": 0.47,
+       "p_waves": 0.49,
        "status": "maybe",
        "size": "small",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.47,
+       "p_waves": 0.49,
+       "status": "maybe",
+       "size": "small",
+       "note": "high tide: should be at its biggest",
+       "tier": "maybe"
+      }
+     },
+     "swell_dir_deg": 234
+    },
+    {
+     "time_utc": "2026-12-27T22:00Z",
+     "wave_m": 0.61,
+     "wave_lo_m": 0.38,
+     "wave_hi_m": 1.0,
+     "period_s": 12.1,
+     "tide_m": 2.09,
+     "wind_kt": 5.3,
+     "gust_kt": 9.1,
+     "wind_dir_deg": 73.0,
+     "spots": {
+      "elwha": {
+       "p_waves": 0.44,
+       "status": "maybe",
+       "size": "small",
+       "note": null,
+       "tier": "maybe"
+      },
+      "crescent": {
+       "p_waves": 0.44,
        "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1256,24 +1228,24 @@
     },
     {
      "time_utc": "2026-12-27T23:00Z",
-     "wave_m": 0.62,
-     "wave_lo_m": 0.4,
+     "wave_m": 0.6,
+     "wave_lo_m": 0.37,
      "wave_hi_m": 0.98,
-     "period_s": 11.4,
+     "period_s": 11.9,
      "tide_m": 2.17,
      "wind_kt": 6.5,
      "gust_kt": 9.1,
      "wind_dir_deg": 99.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.42,
+       "p_waves": 0.39,
        "status": "maybe",
        "size": "small",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.42,
+       "p_waves": 0.39,
        "status": "maybe",
        "size": "small",
        "note": "high tide: should be at its biggest",
@@ -1284,26 +1256,26 @@
     },
     {
      "time_utc": "2026-12-28T00:00Z",
-     "wave_m": 0.61,
-     "wave_lo_m": 0.4,
-     "wave_hi_m": 0.95,
-     "period_s": 11.3,
+     "wave_m": 0.6,
+     "wave_lo_m": 0.37,
+     "wave_hi_m": 0.96,
+     "period_s": 11.7,
      "tide_m": 2.16,
      "wind_kt": 8.6,
      "gust_kt": 10.3,
      "wind_dir_deg": 111.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.37,
+       "p_waves": 0.34,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": null,
        "tier": "maybe"
       },
       "crescent": {
-       "p_waves": 0.37,
+       "p_waves": 0.34,
        "status": "maybe",
-       "size": "small",
+       "size": "flat",
        "note": "high tide: should be at its biggest",
        "tier": "maybe"
       }
@@ -1312,27 +1284,27 @@
     },
     {
      "time_utc": "2026-12-28T01:00Z",
-     "wave_m": 0.6,
-     "wave_lo_m": 0.39,
-     "wave_hi_m": 0.93,
-     "period_s": 11.2,
+     "wave_m": 0.59,
+     "wave_lo_m": 0.36,
+     "wave_hi_m": 0.94,
+     "period_s": 11.5,
      "tide_m": 2.03,
      "wind_kt": 11.3,
      "gust_kt": 13.8,
      "wind_dir_deg": 112.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.31,
+       "p_waves": 0.28,
        "status": "flat",
        "size": "flat",
-       "note": "strong east wind (11 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.31,
+       "p_waves": 0.28,
        "status": "flat",
        "size": "flat",
-       "note": "high tide: should be at its biggest; strong east wind (11 kt): can knock the swell down",
+       "note": null,
        "tier": "flat"
       }
      },
@@ -1341,23 +1313,23 @@
     {
      "time_utc": "2026-12-28T02:00Z",
      "wave_m": 0.58,
-     "wave_lo_m": 0.38,
-     "wave_hi_m": 0.91,
-     "period_s": 11.1,
+     "wave_lo_m": 0.36,
+     "wave_hi_m": 0.92,
+     "period_s": 11.3,
      "tide_m": 1.74,
      "wind_kt": 14.3,
      "gust_kt": 18.3,
      "wind_dir_deg": 111.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.26,
+       "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
        "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.26,
+       "p_waves": 0.23,
        "status": "flat",
        "size": "flat",
        "note": null,
@@ -1368,24 +1340,24 @@
     },
     {
      "time_utc": "2026-12-28T03:00Z",
-     "wave_m": 0.57,
-     "wave_lo_m": 0.38,
-     "wave_hi_m": 0.89,
-     "period_s": 11.0,
+     "wave_m": 0.58,
+     "wave_lo_m": 0.35,
+     "wave_hi_m": 0.9,
+     "period_s": 11.1,
      "tide_m": 1.3,
      "wind_kt": 16.2,
      "gust_kt": 21.4,
      "wind_dir_deg": 110.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.21,
+       "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
        "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.21,
+       "p_waves": 0.18,
        "status": "flat",
        "size": "flat",
        "note": null,
@@ -1393,38 +1365,37 @@
       }
      },
      "swell_dir_deg": 221
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T04:00Z",
-     "wave_m": 0.66,
-     "wave_lo_m": 0.5,
-     "wave_hi_m": 1.01,
-     "period_s": 6.1,
+     "wave_m": 0.57,
+     "wave_lo_m": 0.34,
+     "wave_hi_m": 0.88,
+     "period_s": 11.0,
      "tide_m": 0.81,
      "wind_kt": 16.2,
      "gust_kt": 21.4,
      "wind_dir_deg": 111.0,
      "spots": {
       "elwha": {
-       "p_waves": 0.36,
+       "p_waves": 0.13,
        "status": "flat",
-       "size": "small",
-       "note": "strong east wind (16 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       },
       "crescent": {
-       "p_waves": 0.36,
+       "p_waves": 0.13,
        "status": "flat",
-       "size": "small",
-       "note": "strong east wind (16 kt): can knock the swell down",
+       "size": "flat",
+       "note": null,
        "tier": "flat"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 220
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 0.66,
@@ -4299,10 +4270,6 @@
    ],
    "observed": [
     {
-     "time_utc": "2026-12-24T03:00Z",
-     "wave_m": 0.8
-    },
-    {
      "time_utc": "2026-12-24T04:00Z",
      "wave_m": 0.7
     },
@@ -4493,6 +4460,10 @@
     {
      "time_utc": "2026-12-26T03:00Z",
      "wave_m": 0.65
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 0.45
     }
    ],
    "thresholds_ft": [
@@ -4530,45 +4501,41 @@
    },
    "scorecard": {
     "6h": {
-     "n": 265,
-     "mae_model": 0.188,
+     "n": 266,
+     "mae_model": 0.187,
      "mae_persistence": 0.219,
      "bias_m": 0.041,
-     "in_range": 0.736
+     "in_range": 0.737
     },
     "12h": {
-     "n": 260,
-     "mae_model": 0.202,
+     "n": 261,
+     "mae_model": 0.201,
      "mae_persistence": 0.258,
      "bias_m": 0.059,
-     "in_range": 0.742
+     "in_range": 0.743
     },
     "24h": {
-     "n": 250,
-     "mae_model": 0.182,
+     "n": 251,
+     "mae_model": 0.181,
      "mae_persistence": 0.303,
      "bias_m": 0.004,
-     "in_range": 0.772
+     "in_range": 0.773
     },
     "48h": {
-     "n": 228,
-     "mae_model": 0.218,
+     "n": 229,
+     "mae_model": 0.217,
      "mae_persistence": 0.311,
-     "bias_m": 0.028,
-     "in_range": 0.732
+     "bias_m": 0.029,
+     "in_range": 0.734
     }
    },
    "bias_correction_m": {
     "6h": 0.03,
     "12h": 0.043,
     "24h": 0.003,
-    "48h": 0.019
+    "48h": 0.02
    },
    "past_24h": [
-    {
-     "time_utc": "2026-12-24T04:00Z",
-     "wave_m": 0.63
-    },
     {
      "time_utc": "2026-12-24T05:00Z",
      "wave_m": 0.67
@@ -4744,6 +4711,10 @@
     {
      "time_utc": "2026-12-26T03:00Z",
      "wave_m": 0.59
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 0.57
     }
    ],
    "outlook": [
@@ -5062,7 +5033,7 @@
       "tier": "maybe",
       "wave_ft": 2,
       "period_s": 11,
-      "p_waves": 0.56,
+      "p_waves": 0.48,
       "swell_dir_deg": 216,
       "source": "buoy model"
      },
@@ -5070,8 +5041,8 @@
       "date": "2026-12-27",
       "tier": "small",
       "wave_ft": 2,
-      "period_s": 12,
-      "p_waves": 0.78,
+      "period_s": 13,
+      "p_waves": 0.72,
       "swell_dir_deg": 249,
       "source": "buoy model"
      },
@@ -5181,7 +5152,7 @@
       "tier": "maybe",
       "wave_ft": 2,
       "period_s": 11,
-      "p_waves": 0.56,
+      "p_waves": 0.48,
       "swell_dir_deg": 216,
       "source": "buoy model"
      },
@@ -5189,8 +5160,8 @@
       "date": "2026-12-27",
       "tier": "small",
       "wave_ft": 2,
-      "period_s": 12,
-      "p_waves": 0.78,
+      "period_s": 13,
+      "p_waves": 0.72,
       "swell_dir_deg": 249,
       "source": "buoy model"
      },
@@ -5641,45 +5612,6 @@
     "direction_deg": 246
    },
    "hours": [
-    {
-     "time_utc": "2026-12-26T03:00Z",
-     "wave_m": 3.24,
-     "wave_lo_m": 2.7,
-     "wave_hi_m": 3.69,
-     "period_s": 12.5,
-     "tide_m": -0.47,
-     "wind_kt": 7.5,
-     "gust_kt": 16.3,
-     "wind_dir_deg": 80.0,
-     "spots": {
-      "jordan": {
-       "p_waves": 0.42,
-       "status": "maybe",
-       "size": "good size",
-       "note": null,
-       "tier": "maybe"
-      },
-      "sombrio": {
-       "p_waves": 0.01,
-       "status": "flat",
-       "size": "good size",
-       "note": null,
-       "tier": "poor"
-      },
-      "hobuck": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "too big",
-       "note": "windy (8 kt); too much energy (~800 kJ)",
-       "wind_kt": 7.6,
-       "gust_kt": 16.3,
-       "wind_dir_deg": 109.0,
-       "tier": "poor"
-      }
-     },
-     "src": "outlook",
-     "swell_dir_deg": 247
-    },
     {
      "time_utc": "2026-12-26T04:00Z",
      "wave_m": 3.15,
@@ -7551,9 +7483,7 @@
      },
      "src": "outlook",
      "swell_dir_deg": 221
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T04:00Z",
      "wave_m": 3.39,
@@ -7592,7 +7522,9 @@
      },
      "src": "outlook",
      "swell_dir_deg": 220
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 3.23,
@@ -12776,24 +12708,24 @@
    "station": "46041",
    "name": "Cape Elizabeth, WA (outer coast, La Push)",
    "stale": false,
-   "observed_utc": "2026-12-26T03:00Z",
+   "observed_utc": "2026-12-26T04:00Z",
    "now": {
     "wave_m": 3.8,
     "wave_ft": 12.5,
     "period_s": 13.5,
-    "direction_deg": 268
+    "direction_deg": 261
    },
    "hours": [
     {
-     "time_utc": "2026-12-26T03:00Z",
+     "time_utc": "2026-12-26T04:00Z",
      "wave_m": 3.8,
      "wave_lo_m": 3.8,
      "wave_hi_m": 3.8,
      "period_s": 13.5,
-     "tide_m": -0.55,
-     "wind_kt": 9.7,
-     "gust_kt": 19.4,
-     "wind_dir_deg": 118.0,
+     "tide_m": -0.6,
+     "wind_kt": 10.2,
+     "gust_kt": 20.4,
+     "wind_dir_deg": 116.0,
      "spots": {
       "lapush": {
        "p_waves": 0.0,
@@ -12803,42 +12735,21 @@
        "tier": "poor"
       }
      },
-     "swell_dir_deg": 268
-    },
-    {
-     "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 3.8,
-     "wave_lo_m": 3.69,
-     "wave_hi_m": 3.94,
-     "period_s": 13.9,
-     "tide_m": -0.6,
-     "wind_kt": 10.2,
-     "gust_kt": 20.4,
-     "wind_dir_deg": 116.0,
-     "spots": {
-      "lapush": {
-       "p_waves": 0.01,
-       "status": "flat",
-       "size": "too big",
-       "note": null,
-       "tier": "poor"
-      }
-     },
-     "swell_dir_deg": 245
+     "swell_dir_deg": 261
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 3.79,
-     "wave_lo_m": 3.58,
-     "wave_hi_m": 4.08,
-     "period_s": 14.2,
+     "wave_m": 3.74,
+     "wave_lo_m": 3.64,
+     "wave_hi_m": 3.88,
+     "period_s": 13.0,
      "tide_m": -0.27,
      "wind_kt": 10.8,
      "gust_kt": 21.6,
      "wind_dir_deg": 116.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.02,
+       "p_waves": 0.05,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -12849,17 +12760,17 @@
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 3.79,
+     "wave_m": 3.68,
      "wave_lo_m": 3.47,
-     "wave_hi_m": 4.22,
-     "period_s": 14.6,
+     "wave_hi_m": 3.97,
+     "period_s": 12.4,
      "tide_m": 0.35,
      "wind_kt": 11.0,
      "gust_kt": 22.5,
      "wind_dir_deg": 113.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.03,
+       "p_waves": 0.1,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -12870,17 +12781,17 @@
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 3.74,
-     "wave_lo_m": 3.41,
-     "wave_hi_m": 4.2,
-     "period_s": 14.3,
+     "wave_m": 3.62,
+     "wave_lo_m": 3.31,
+     "wave_hi_m": 4.05,
+     "period_s": 11.9,
      "tide_m": 1.12,
      "wind_kt": 10.5,
      "gust_kt": 22.5,
      "wind_dir_deg": 102.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.07,
+       "p_waves": 0.15,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -12891,17 +12802,17 @@
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 3.7,
-     "wave_lo_m": 3.35,
-     "wave_hi_m": 4.19,
-     "period_s": 14.0,
+     "wave_m": 3.65,
+     "wave_lo_m": 3.29,
+     "wave_hi_m": 4.11,
+     "period_s": 11.8,
      "tide_m": 1.85,
      "wind_kt": 10.5,
      "gust_kt": 22.2,
      "wind_dir_deg": 87.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.11,
+       "p_waves": 0.26,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -12912,20 +12823,20 @@
     },
     {
      "time_utc": "2026-12-26T09:00Z",
-     "wave_m": 3.65,
-     "wave_lo_m": 3.29,
-     "wave_hi_m": 4.17,
-     "period_s": 13.7,
+     "wave_m": 3.69,
+     "wave_lo_m": 3.27,
+     "wave_hi_m": 4.18,
+     "period_s": 11.7,
      "tide_m": 2.39,
      "wind_kt": 10.8,
      "gust_kt": 22.9,
      "wind_dir_deg": 82.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.15,
+       "p_waves": 0.37,
        "status": "flat",
        "size": "too big",
-       "note": null,
+       "note": "strong east wind (11 kt): can knock the swell down; too much energy (~904 kJ)",
        "tier": "poor"
       }
      },
@@ -12933,20 +12844,20 @@
     },
     {
      "time_utc": "2026-12-26T10:00Z",
-     "wave_m": 3.87,
-     "wave_lo_m": 3.49,
-     "wave_hi_m": 4.38,
-     "period_s": 13.4,
+     "wave_m": 3.72,
+     "wave_lo_m": 3.26,
+     "wave_hi_m": 4.24,
+     "period_s": 11.5,
      "tide_m": 2.64,
      "wind_kt": 11.1,
      "gust_kt": 25.9,
      "wind_dir_deg": 95.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.26,
+       "p_waves": 0.47,
        "status": "flat",
        "size": "too big",
-       "note": null,
+       "note": "strong east wind (11 kt): can knock the swell down; too much energy (~906 kJ)",
        "tier": "poor"
       }
      },
@@ -12954,20 +12865,20 @@
     },
     {
      "time_utc": "2026-12-26T11:00Z",
-     "wave_m": 4.09,
-     "wave_lo_m": 3.69,
-     "wave_hi_m": 4.58,
-     "period_s": 13.2,
+     "wave_m": 3.94,
+     "wave_lo_m": 3.47,
+     "wave_hi_m": 4.46,
+     "period_s": 11.6,
      "tide_m": 2.57,
      "wind_kt": 12.9,
      "gust_kt": 29.9,
      "wind_dir_deg": 115.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.37,
-       "status": "flat",
+       "p_waves": 0.52,
+       "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (13 kt): can knock the swell down; too much energy (~1419 kJ)",
+       "note": "strong east wind (13 kt): can knock the swell down; too much energy (~1021 kJ)",
        "tier": "poor"
       }
      },
@@ -12975,20 +12886,20 @@
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 4.31,
-     "wave_lo_m": 3.89,
-     "wave_hi_m": 4.78,
-     "period_s": 12.9,
+     "wave_m": 4.16,
+     "wave_lo_m": 3.68,
+     "wave_hi_m": 4.68,
+     "period_s": 11.6,
      "tide_m": 2.25,
      "wind_kt": 15.1,
      "gust_kt": 33.2,
      "wind_dir_deg": 128.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.48,
-       "status": "flat",
+       "p_waves": 0.57,
+       "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1515 kJ)",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1143 kJ)",
        "tier": "poor"
       }
      },
@@ -12996,20 +12907,20 @@
     },
     {
      "time_utc": "2026-12-26T13:00Z",
-     "wave_m": 4.53,
-     "wave_lo_m": 4.09,
-     "wave_hi_m": 4.98,
-     "period_s": 12.6,
+     "wave_m": 4.38,
+     "wave_lo_m": 3.89,
+     "wave_hi_m": 4.91,
+     "period_s": 11.6,
      "tide_m": 1.8,
      "wind_kt": 16.5,
      "gust_kt": 35.2,
      "wind_dir_deg": 135.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.59,
+       "p_waves": 0.62,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (16 kt): can knock the swell down; too much energy (~1608 kJ)",
+       "note": "strong east wind (16 kt): can knock the swell down; too much energy (~1273 kJ)",
        "tier": "poor"
       }
      },
@@ -13017,20 +12928,20 @@
     },
     {
      "time_utc": "2026-12-26T14:00Z",
-     "wave_m": 4.75,
-     "wave_lo_m": 4.29,
-     "wave_hi_m": 5.18,
-     "period_s": 12.4,
+     "wave_m": 4.61,
+     "wave_lo_m": 4.11,
+     "wave_hi_m": 5.13,
+     "period_s": 11.6,
      "tide_m": 1.37,
      "wind_kt": 17.4,
      "gust_kt": 36.3,
      "wind_dir_deg": 140.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.7,
+       "p_waves": 0.67,
        "status": "waves",
        "size": "too big",
-       "note": "windy (17 kt); too much energy (~1698 kJ)",
+       "note": "windy (17 kt); too much energy (~1410 kJ)",
        "tier": "poor"
       }
      },
@@ -13038,20 +12949,20 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 4.97,
-     "wave_lo_m": 4.49,
-     "wave_hi_m": 5.38,
-     "period_s": 12.1,
+     "wave_m": 4.83,
+     "wave_lo_m": 4.32,
+     "wave_hi_m": 5.35,
+     "period_s": 11.7,
      "tide_m": 1.1,
      "wind_kt": 17.7,
      "gust_kt": 36.5,
      "wind_dir_deg": 144.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.81,
+       "p_waves": 0.72,
        "status": "waves",
        "size": "too big",
-       "note": "windy (18 kt); too much energy (~1783 kJ)",
+       "note": "windy (18 kt); too much energy (~1555 kJ)",
        "tier": "poor"
       }
      },
@@ -13059,20 +12970,20 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 5.17,
-     "wave_lo_m": 4.66,
-     "wave_hi_m": 5.64,
-     "period_s": 12.2,
+     "wave_m": 5.05,
+     "wave_lo_m": 4.53,
+     "wave_hi_m": 5.57,
+     "period_s": 11.7,
      "tide_m": 1.08,
      "wind_kt": 17.3,
      "gust_kt": 35.0,
      "wind_dir_deg": 147.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.75,
+       "p_waves": 0.77,
        "status": "waves",
        "size": "too big",
-       "note": "windy (17 kt); too much energy (~1960 kJ)",
+       "note": "windy (17 kt); too much energy (~1708 kJ)",
        "tier": "poor"
       }
      },
@@ -13080,20 +12991,20 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 5.36,
-     "wave_lo_m": 4.83,
-     "wave_hi_m": 5.89,
-     "period_s": 12.3,
+     "wave_m": 5.24,
+     "wave_lo_m": 4.7,
+     "wave_hi_m": 5.8,
+     "period_s": 11.9,
      "tide_m": 1.33,
      "wind_kt": 16.4,
      "gust_kt": 32.3,
      "wind_dir_deg": 150.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.69,
+       "p_waves": 0.72,
        "status": "waves",
        "size": "too big",
-       "note": "windy (16 kt); too much energy (~2148 kJ)",
+       "note": "windy (16 kt); too much energy (~1905 kJ)",
        "tier": "poor"
       }
      },
@@ -13101,20 +13012,20 @@
     },
     {
      "time_utc": "2026-12-26T18:00Z",
-     "wave_m": 5.56,
-     "wave_lo_m": 5.0,
-     "wave_hi_m": 6.15,
-     "period_s": 12.4,
+     "wave_m": 5.44,
+     "wave_lo_m": 4.86,
+     "wave_hi_m": 6.03,
+     "period_s": 12.1,
      "tide_m": 1.8,
      "wind_kt": 15.4,
      "gust_kt": 30.7,
      "wind_dir_deg": 155.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.64,
+       "p_waves": 0.66,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~2346 kJ)",
+       "note": "windy (15 kt); too much energy (~2117 kJ)",
        "tier": "poor"
       }
      },
@@ -13122,20 +13033,20 @@
     },
     {
      "time_utc": "2026-12-26T19:00Z",
-     "wave_m": 5.76,
-     "wave_lo_m": 5.17,
-     "wave_hi_m": 6.41,
-     "period_s": 12.5,
+     "wave_m": 5.63,
+     "wave_lo_m": 5.02,
+     "wave_hi_m": 6.26,
+     "period_s": 12.3,
      "tide_m": 2.37,
      "wind_kt": 14.9,
      "gust_kt": 31.5,
      "wind_dir_deg": 165.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.58,
+       "p_waves": 0.61,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~2557 kJ)",
+       "note": "windy (15 kt); too much energy (~2346 kJ)",
        "tier": "poor"
       }
      },
@@ -13143,20 +13054,20 @@
     },
     {
      "time_utc": "2026-12-26T20:00Z",
-     "wave_m": 5.95,
-     "wave_lo_m": 5.34,
-     "wave_hi_m": 6.66,
-     "period_s": 12.7,
+     "wave_m": 5.83,
+     "wave_lo_m": 5.18,
+     "wave_hi_m": 6.48,
+     "period_s": 12.5,
      "tide_m": 2.87,
      "wind_kt": 15.0,
      "gust_kt": 33.4,
      "wind_dir_deg": 176.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.52,
+       "p_waves": 0.55,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~2780 kJ)",
+       "note": "windy (15 kt); too much energy (~2592 kJ)",
        "tier": "poor"
       }
      },
@@ -13164,20 +13075,20 @@
     },
     {
      "time_utc": "2026-12-26T21:00Z",
-     "wave_m": 6.15,
-     "wave_lo_m": 5.51,
-     "wave_hi_m": 6.92,
-     "period_s": 12.8,
+     "wave_m": 6.03,
+     "wave_lo_m": 5.34,
+     "wave_hi_m": 6.71,
+     "period_s": 12.7,
      "tide_m": 3.17,
      "wind_kt": 15.0,
      "gust_kt": 34.2,
      "wind_dir_deg": 185.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.46,
+       "p_waves": 0.5,
        "status": "maybe",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~3015 kJ)",
+       "note": "windy (15 kt); too much energy (~2857 kJ)",
        "tier": "poor"
       }
      },
@@ -13185,9 +13096,9 @@
     },
     {
      "time_utc": "2026-12-26T22:00Z",
-     "wave_m": 6.18,
-     "wave_lo_m": 5.52,
-     "wave_hi_m": 6.93,
+     "wave_m": 6.22,
+     "wave_lo_m": 5.5,
+     "wave_hi_m": 6.94,
      "period_s": 12.9,
      "tide_m": 3.15,
      "wind_kt": 14.1,
@@ -13195,10 +13106,10 @@
      "wind_dir_deg": 192.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.41,
+       "p_waves": 0.44,
        "status": "maybe",
        "size": "too big",
-       "note": "windy (14 kt); too much energy (~3141 kJ)",
+       "note": "windy (14 kt); too much energy (~3140 kJ)",
        "tier": "poor"
       }
      },
@@ -13206,8 +13117,8 @@
     },
     {
      "time_utc": "2026-12-26T23:00Z",
-     "wave_m": 6.22,
-     "wave_lo_m": 5.54,
+     "wave_m": 6.24,
+     "wave_lo_m": 5.52,
      "wave_hi_m": 6.94,
      "period_s": 13.1,
      "tide_m": 2.79,
@@ -13216,10 +13127,10 @@
      "wind_dir_deg": 199.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.36,
+       "p_waves": 0.39,
        "status": "maybe",
        "size": "too big",
-       "note": "windy (12 kt); too much energy (~3271 kJ)",
+       "note": "windy (12 kt); too much energy (~3255 kJ)",
        "tier": "poor"
       }
      },
@@ -13228,7 +13139,7 @@
     {
      "time_utc": "2026-12-27T00:00Z",
      "wave_m": 6.26,
-     "wave_lo_m": 5.55,
+     "wave_lo_m": 5.54,
      "wave_hi_m": 6.94,
      "period_s": 13.3,
      "tide_m": 2.13,
@@ -13237,10 +13148,10 @@
      "wind_dir_deg": 206.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.31,
+       "p_waves": 0.33,
        "status": "maybe",
        "size": "too big",
-       "note": "strong onshore wind (12 kt): choppy; too much energy (~3405 kJ)",
+       "note": "strong onshore wind (12 kt): choppy; too much energy (~3373 kJ)",
        "tier": "poor"
       }
      },
@@ -13248,8 +13159,8 @@
     },
     {
      "time_utc": "2026-12-27T01:00Z",
-     "wave_m": 6.29,
-     "wave_lo_m": 5.57,
+     "wave_m": 6.27,
+     "wave_lo_m": 5.56,
      "wave_hi_m": 6.95,
      "period_s": 13.5,
      "tide_m": 1.32,
@@ -13258,7 +13169,7 @@
      "wind_dir_deg": 211.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.26,
+       "p_waves": 0.28,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13269,9 +13180,9 @@
     },
     {
      "time_utc": "2026-12-27T02:00Z",
-     "wave_m": 6.33,
+     "wave_m": 6.29,
      "wave_lo_m": 5.58,
-     "wave_hi_m": 6.96,
+     "wave_hi_m": 6.95,
      "period_s": 13.7,
      "tide_m": 0.51,
      "wind_kt": 12.7,
@@ -13279,7 +13190,7 @@
      "wind_dir_deg": 214.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.21,
+       "p_waves": 0.22,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13290,9 +13201,9 @@
     },
     {
      "time_utc": "2026-12-27T03:00Z",
-     "wave_m": 6.36,
-     "wave_lo_m": 5.59,
-     "wave_hi_m": 6.97,
+     "wave_m": 6.31,
+     "wave_lo_m": 5.6,
+     "wave_hi_m": 6.95,
      "period_s": 13.9,
      "tide_m": -0.13,
      "wind_kt": 12.6,
@@ -13300,7 +13211,7 @@
      "wind_dir_deg": 214.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.16,
+       "p_waves": 0.17,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13311,17 +13222,17 @@
     },
     {
      "time_utc": "2026-12-27T04:00Z",
-     "wave_m": 6.28,
-     "wave_lo_m": 5.52,
-     "wave_hi_m": 6.89,
-     "period_s": 13.8,
+     "wave_m": 6.33,
+     "wave_lo_m": 5.62,
+     "wave_hi_m": 6.96,
+     "period_s": 14.1,
      "tide_m": -0.46,
      "wind_kt": 10.6,
      "gust_kt": 26.4,
      "wind_dir_deg": 204.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.15,
+       "p_waves": 0.11,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13332,17 +13243,17 @@
     },
     {
      "time_utc": "2026-12-27T05:00Z",
-     "wave_m": 6.19,
-     "wave_lo_m": 5.45,
-     "wave_hi_m": 6.81,
-     "period_s": 13.7,
+     "wave_m": 6.24,
+     "wave_lo_m": 5.54,
+     "wave_hi_m": 6.87,
+     "period_s": 14.0,
      "tide_m": -0.42,
      "wind_kt": 8.4,
      "gust_kt": 25.1,
      "wind_dir_deg": 181.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.14,
+       "p_waves": 0.11,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13353,17 +13264,17 @@
     },
     {
      "time_utc": "2026-12-27T06:00Z",
-     "wave_m": 6.11,
-     "wave_lo_m": 5.39,
-     "wave_hi_m": 6.73,
-     "period_s": 13.7,
+     "wave_m": 6.15,
+     "wave_lo_m": 5.46,
+     "wave_hi_m": 6.78,
+     "period_s": 13.9,
      "tide_m": -0.02,
      "wind_kt": 8.1,
      "gust_kt": 23.3,
      "wind_dir_deg": 160.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.13,
+       "p_waves": 0.1,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13374,17 +13285,17 @@
     },
     {
      "time_utc": "2026-12-27T07:00Z",
-     "wave_m": 6.03,
-     "wave_lo_m": 5.32,
-     "wave_hi_m": 6.65,
-     "period_s": 13.6,
+     "wave_m": 6.06,
+     "wave_lo_m": 5.38,
+     "wave_hi_m": 6.69,
+     "period_s": 13.8,
      "tide_m": 0.63,
      "wind_kt": 8.2,
      "gust_kt": 21.0,
      "wind_dir_deg": 155.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.12,
+       "p_waves": 0.09,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13395,17 +13306,17 @@
     },
     {
      "time_utc": "2026-12-27T08:00Z",
-     "wave_m": 5.94,
-     "wave_lo_m": 5.25,
-     "wave_hi_m": 6.56,
-     "period_s": 13.5,
+     "wave_m": 5.97,
+     "wave_lo_m": 5.3,
+     "wave_hi_m": 6.6,
+     "period_s": 13.7,
      "tide_m": 1.37,
      "wind_kt": 8.2,
      "gust_kt": 18.5,
      "wind_dir_deg": 158.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.11,
+       "p_waves": 0.09,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13416,17 +13327,17 @@
     },
     {
      "time_utc": "2026-12-27T09:00Z",
-     "wave_m": 5.86,
-     "wave_lo_m": 5.18,
-     "wave_hi_m": 6.48,
-     "period_s": 13.4,
+     "wave_m": 5.88,
+     "wave_lo_m": 5.22,
+     "wave_hi_m": 6.5,
+     "period_s": 13.6,
      "tide_m": 2.05,
      "wind_kt": 8.4,
      "gust_kt": 17.1,
      "wind_dir_deg": 158.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.1,
+       "p_waves": 0.08,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13437,17 +13348,17 @@
     },
     {
      "time_utc": "2026-12-27T10:00Z",
-     "wave_m": 5.78,
-     "wave_lo_m": 5.11,
-     "wave_hi_m": 6.4,
-     "period_s": 13.3,
+     "wave_m": 5.79,
+     "wave_lo_m": 5.14,
+     "wave_hi_m": 6.41,
+     "period_s": 13.5,
      "tide_m": 2.52,
      "wind_kt": 9.0,
      "gust_kt": 18.1,
      "wind_dir_deg": 156.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.09,
+       "p_waves": 0.07,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13458,17 +13369,17 @@
     },
     {
      "time_utc": "2026-12-27T11:00Z",
-     "wave_m": 5.69,
-     "wave_lo_m": 5.04,
+     "wave_m": 5.7,
+     "wave_lo_m": 5.05,
      "wave_hi_m": 6.32,
-     "period_s": 13.3,
+     "period_s": 13.4,
      "tide_m": 2.7,
      "wind_kt": 9.7,
      "gust_kt": 20.2,
      "wind_dir_deg": 151.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.08,
+       "p_waves": 0.07,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13481,15 +13392,15 @@
      "time_utc": "2026-12-27T12:00Z",
      "wave_m": 5.61,
      "wave_lo_m": 4.97,
-     "wave_hi_m": 6.24,
-     "period_s": 13.2,
+     "wave_hi_m": 6.23,
+     "period_s": 13.3,
      "tide_m": 2.56,
      "wind_kt": 10.5,
      "gust_kt": 22.0,
      "wind_dir_deg": 149.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.08,
+       "p_waves": 0.06,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13500,17 +13411,17 @@
     },
     {
      "time_utc": "2026-12-27T13:00Z",
-     "wave_m": 5.53,
-     "wave_lo_m": 4.9,
-     "wave_hi_m": 6.16,
-     "period_s": 13.1,
+     "wave_m": 5.52,
+     "wave_lo_m": 4.89,
+     "wave_hi_m": 6.14,
+     "period_s": 13.2,
      "tide_m": 2.2,
      "wind_kt": 10.8,
      "gust_kt": 22.4,
      "wind_dir_deg": 146.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.07,
+       "p_waves": 0.05,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13521,17 +13432,17 @@
     },
     {
      "time_utc": "2026-12-27T14:00Z",
-     "wave_m": 5.44,
-     "wave_lo_m": 4.83,
-     "wave_hi_m": 6.08,
-     "period_s": 13.0,
+     "wave_m": 5.43,
+     "wave_lo_m": 4.81,
+     "wave_hi_m": 6.05,
+     "period_s": 13.1,
      "tide_m": 1.73,
      "wind_kt": 10.8,
      "gust_kt": 22.2,
      "wind_dir_deg": 144.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.06,
+       "p_waves": 0.05,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13542,17 +13453,17 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 5.36,
-     "wave_lo_m": 4.76,
-     "wave_hi_m": 5.99,
-     "period_s": 12.9,
+     "wave_m": 5.34,
+     "wave_lo_m": 4.73,
+     "wave_hi_m": 5.96,
+     "period_s": 13.0,
      "tide_m": 1.3,
      "wind_kt": 11.2,
      "gust_kt": 22.7,
      "wind_dir_deg": 143.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.05,
+       "p_waves": 0.04,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13563,17 +13474,17 @@
     },
     {
      "time_utc": "2026-12-27T16:00Z",
-     "wave_m": 5.27,
-     "wave_lo_m": 4.68,
-     "wave_hi_m": 5.91,
-     "period_s": 12.8,
+     "wave_m": 5.25,
+     "wave_lo_m": 4.65,
+     "wave_hi_m": 5.87,
+     "period_s": 12.9,
      "tide_m": 1.04,
      "wind_kt": 12.0,
      "gust_kt": 24.3,
      "wind_dir_deg": 144.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.09,
+       "p_waves": 0.03,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13584,17 +13495,17 @@
     },
     {
      "time_utc": "2026-12-27T17:00Z",
-     "wave_m": 5.19,
-     "wave_lo_m": 4.59,
-     "wave_hi_m": 5.82,
-     "period_s": 12.7,
+     "wave_m": 5.16,
+     "wave_lo_m": 4.56,
+     "wave_hi_m": 5.78,
+     "period_s": 12.8,
      "tide_m": 1.04,
      "wind_kt": 12.9,
      "gust_kt": 26.6,
      "wind_dir_deg": 146.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.14,
+       "p_waves": 0.08,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13605,9 +13516,9 @@
     },
     {
      "time_utc": "2026-12-27T18:00Z",
-     "wave_m": 5.11,
-     "wave_lo_m": 4.5,
-     "wave_hi_m": 5.73,
+     "wave_m": 5.08,
+     "wave_lo_m": 4.48,
+     "wave_hi_m": 5.69,
      "period_s": 12.6,
      "tide_m": 1.29,
      "wind_kt": 13.6,
@@ -13615,7 +13526,7 @@
      "wind_dir_deg": 147.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.18,
+       "p_waves": 0.12,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13626,17 +13537,17 @@
     },
     {
      "time_utc": "2026-12-27T19:00Z",
-     "wave_m": 5.02,
-     "wave_lo_m": 4.41,
-     "wave_hi_m": 5.64,
-     "period_s": 12.4,
+     "wave_m": 5.0,
+     "wave_lo_m": 4.39,
+     "wave_hi_m": 5.61,
+     "period_s": 12.5,
      "tide_m": 1.74,
      "wind_kt": 14.3,
      "gust_kt": 30.9,
      "wind_dir_deg": 149.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.22,
+       "p_waves": 0.16,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13647,17 +13558,17 @@
     },
     {
      "time_utc": "2026-12-27T20:00Z",
-     "wave_m": 4.94,
-     "wave_lo_m": 4.32,
-     "wave_hi_m": 5.55,
-     "period_s": 12.3,
+     "wave_m": 4.92,
+     "wave_lo_m": 4.31,
+     "wave_hi_m": 5.52,
+     "period_s": 12.4,
      "tide_m": 2.27,
      "wind_kt": 14.8,
      "gust_kt": 33.0,
      "wind_dir_deg": 150.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.27,
+       "p_waves": 0.21,
        "status": "flat",
        "size": "too big",
        "note": null,
@@ -13668,9 +13579,9 @@
     },
     {
      "time_utc": "2026-12-27T21:00Z",
-     "wave_m": 4.86,
-     "wave_lo_m": 4.24,
-     "wave_hi_m": 5.46,
+     "wave_m": 4.84,
+     "wave_lo_m": 4.22,
+     "wave_hi_m": 5.43,
      "period_s": 12.2,
      "tide_m": 2.72,
      "wind_kt": 15.1,
@@ -13678,10 +13589,10 @@
      "wind_dir_deg": 150.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.31,
-       "status": "maybe",
+       "p_waves": 0.25,
+       "status": "flat",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1716 kJ)",
+       "note": null,
        "tier": "poor"
       }
      },
@@ -13689,9 +13600,9 @@
     },
     {
      "time_utc": "2026-12-27T22:00Z",
-     "wave_m": 4.78,
-     "wave_lo_m": 4.15,
-     "wave_hi_m": 5.37,
+     "wave_m": 4.76,
+     "wave_lo_m": 4.14,
+     "wave_hi_m": 5.34,
      "period_s": 12.1,
      "tide_m": 2.96,
      "wind_kt": 14.4,
@@ -13699,10 +13610,10 @@
      "wind_dir_deg": 147.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.35,
-       "status": "maybe",
+       "p_waves": 0.29,
+       "status": "flat",
        "size": "too big",
-       "note": "windy (14 kt); too much energy (~1624 kJ)",
+       "note": null,
        "tier": "poor"
       }
      },
@@ -13710,20 +13621,20 @@
     },
     {
      "time_utc": "2026-12-27T23:00Z",
-     "wave_m": 4.69,
-     "wave_lo_m": 4.06,
-     "wave_hi_m": 5.29,
-     "period_s": 11.9,
+     "wave_m": 4.68,
+     "wave_lo_m": 4.05,
+     "wave_hi_m": 5.25,
+     "period_s": 12.0,
      "tide_m": 2.91,
      "wind_kt": 13.8,
      "gust_kt": 31.5,
      "wind_dir_deg": 141.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.4,
+       "p_waves": 0.34,
        "status": "maybe",
        "size": "too big",
-       "note": "windy (14 kt); too much energy (~1536 kJ)",
+       "note": "windy (14 kt); too much energy (~1537 kJ)",
        "tier": "poor"
       }
      },
@@ -13731,9 +13642,9 @@
     },
     {
      "time_utc": "2026-12-28T00:00Z",
-     "wave_m": 4.61,
+     "wave_m": 4.6,
      "wave_lo_m": 3.97,
-     "wave_hi_m": 5.2,
+     "wave_hi_m": 5.17,
      "period_s": 11.8,
      "tide_m": 2.55,
      "wind_kt": 13.1,
@@ -13741,10 +13652,10 @@
      "wind_dir_deg": 137.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.44,
+       "p_waves": 0.38,
        "status": "maybe",
        "size": "too big",
-       "note": "windy (13 kt); too much energy (~1451 kJ)",
+       "note": "windy (13 kt); too much energy (~1452 kJ)",
        "tier": "poor"
       }
      },
@@ -13752,9 +13663,9 @@
     },
     {
      "time_utc": "2026-12-28T01:00Z",
-     "wave_m": 4.53,
+     "wave_m": 4.51,
      "wave_lo_m": 3.88,
-     "wave_hi_m": 5.11,
+     "wave_hi_m": 5.08,
      "period_s": 11.7,
      "tide_m": 1.94,
      "wind_kt": 12.7,
@@ -13762,7 +13673,7 @@
      "wind_dir_deg": 137.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.48,
+       "p_waves": 0.42,
        "status": "maybe",
        "size": "too big",
        "note": "windy (13 kt); too much energy (~1370 kJ)",
@@ -13773,9 +13684,9 @@
     },
     {
      "time_utc": "2026-12-28T02:00Z",
-     "wave_m": 4.44,
+     "wave_m": 4.43,
      "wave_lo_m": 3.8,
-     "wave_hi_m": 5.02,
+     "wave_hi_m": 4.99,
      "period_s": 11.6,
      "tide_m": 1.2,
      "wind_kt": 12.3,
@@ -13783,8 +13694,8 @@
      "wind_dir_deg": 141.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.53,
-       "status": "waves",
+       "p_waves": 0.47,
+       "status": "maybe",
        "size": "too big",
        "note": "windy (12 kt); too much energy (~1292 kJ)",
        "tier": "poor"
@@ -13794,9 +13705,9 @@
     },
     {
      "time_utc": "2026-12-28T03:00Z",
-     "wave_m": 4.36,
+     "wave_m": 4.35,
      "wave_lo_m": 3.71,
-     "wave_hi_m": 4.93,
+     "wave_hi_m": 4.9,
      "period_s": 11.4,
      "tide_m": 0.49,
      "wind_kt": 12.1,
@@ -13804,7 +13715,7 @@
      "wind_dir_deg": 143.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.57,
+       "p_waves": 0.51,
        "status": "waves",
        "size": "too big",
        "note": "windy (12 kt); too much energy (~1217 kJ)",
@@ -13812,31 +13723,30 @@
       }
      },
      "swell_dir_deg": 225
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T04:00Z",
-     "wave_m": 4.75,
-     "wave_lo_m": 4.27,
-     "wave_hi_m": 4.94,
-     "period_s": 11.6,
+     "wave_m": 4.27,
+     "wave_lo_m": 3.63,
+     "wave_hi_m": 4.81,
+     "period_s": 11.3,
      "tide_m": -0.03,
      "wind_kt": 12.2,
      "gust_kt": 24.5,
      "wind_dir_deg": 144.0,
      "spots": {
       "lapush": {
-       "p_waves": 0.63,
+       "p_waves": 0.55,
        "status": "waves",
        "size": "too big",
-       "note": "windy (12 kt); too much energy (~1500 kJ)",
+       "note": "windy (12 kt); too much energy (~1145 kJ)",
        "tier": "poor"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 223
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 4.62,
@@ -16018,10 +15928,6 @@
    ],
    "observed": [
     {
-     "time_utc": "2026-12-24T03:00Z",
-     "wave_m": 6.43
-    },
-    {
      "time_utc": "2026-12-24T04:00Z",
      "wave_m": 7.23
     },
@@ -16211,6 +16117,10 @@
     },
     {
      "time_utc": "2026-12-26T03:00Z",
+     "wave_m": 3.7
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
      "wave_m": 3.8
     }
    ],
@@ -16244,10 +16154,10 @@
    },
    "scorecard": {
     "6h": {
-     "n": 4,
-     "mae_model": 0.138,
-     "mae_persistence": 0.212,
-     "bias_m": 0.087,
+     "n": 5,
+     "mae_model": 0.158,
+     "mae_persistence": 0.2,
+     "bias_m": 0.117,
      "in_range": 1.0
     }
    },
@@ -16499,7 +16409,7 @@
       "tier": "poor",
       "wave_ft": 16,
       "period_s": 12,
-      "p_waves": 0.75,
+      "p_waves": 0.72,
       "swell_dir_deg": 206,
       "source": "buoy model"
      },
@@ -16508,7 +16418,7 @@
       "tier": "poor",
       "wave_ft": 18,
       "period_s": 13,
-      "p_waves": 0.44,
+      "p_waves": 0.38,
       "swell_dir_deg": 253,
       "source": "buoy model"
      },
@@ -16966,41 +16876,20 @@
    "station": "46211",
    "name": "Grays Harbor, WA (Westport)",
    "stale": false,
-   "observed_utc": "2026-12-26T03:00Z",
+   "observed_utc": "2026-12-26T04:00Z",
    "now": {
-    "wave_m": 3.2,
-    "wave_ft": 10.5,
-    "period_s": 14.0,
-    "direction_deg": 272
+    "wave_m": 3.0,
+    "wave_ft": 9.8,
+    "period_s": 13.0,
+    "direction_deg": 263
    },
    "hours": [
     {
-     "time_utc": "2026-12-26T03:00Z",
-     "wave_m": 3.2,
-     "wave_lo_m": 3.2,
-     "wave_hi_m": 3.2,
-     "period_s": 14.0,
-     "tide_m": -0.48,
-     "wind_kt": 14.0,
-     "gust_kt": 19.0,
-     "wind_dir_deg": 130.0,
-     "spots": {
-      "westport": {
-       "p_waves": 1.0,
-       "status": "maybe",
-       "size": "too big",
-       "note": "strong east wind (14 kt): can knock the swell down; too much energy (~983 kJ); big tide swing (13 ft) can make it bad",
-       "tier": "poor"
-      }
-     },
-     "swell_dir_deg": 272
-    },
-    {
      "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 3.24,
-     "wave_lo_m": 3.13,
-     "wave_hi_m": 3.37,
-     "period_s": 14.3,
+     "wave_m": 3.0,
+     "wave_lo_m": 3.0,
+     "wave_hi_m": 3.0,
+     "period_s": 13.0,
      "tide_m": -0.6,
      "wind_kt": 15.0,
      "gust_kt": 21.0,
@@ -17010,18 +16899,18 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1051 kJ); big tide swing (13 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~745 kJ); big tide swing (13 ft) can make it bad",
        "tier": "poor"
       }
      },
-     "swell_dir_deg": 250
+     "swell_dir_deg": 263
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 3.29,
-     "wave_lo_m": 3.07,
-     "wave_hi_m": 3.53,
-     "period_s": 14.6,
+     "wave_m": 3.05,
+     "wave_lo_m": 2.94,
+     "wave_hi_m": 3.18,
+     "period_s": 12.6,
      "tide_m": -0.31,
      "wind_kt": 17.0,
      "gust_kt": 23.0,
@@ -17031,7 +16920,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (17 kt): can knock the swell down; too much energy (~1122 kJ); big tide swing (13 ft) can make it bad",
+       "note": "strong east wind (17 kt): can knock the swell down; too much energy (~725 kJ); big tide swing (13 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17039,10 +16928,10 @@
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 3.33,
-     "wave_lo_m": 3.0,
-     "wave_hi_m": 3.7,
-     "period_s": 14.8,
+     "wave_m": 3.09,
+     "wave_lo_m": 2.89,
+     "wave_hi_m": 3.37,
+     "period_s": 12.3,
      "tide_m": 0.25,
      "wind_kt": 17.0,
      "gust_kt": 23.0,
@@ -17052,7 +16941,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (17 kt): can knock the swell down; too much energy (~1196 kJ); big tide swing (13 ft) can make it bad",
+       "note": "strong east wind (17 kt): can knock the swell down; too much energy (~703 kJ); big tide swing (13 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17060,10 +16949,10 @@
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 3.34,
-     "wave_lo_m": 2.96,
-     "wave_hi_m": 3.72,
-     "period_s": 14.6,
+     "wave_m": 3.14,
+     "wave_lo_m": 2.83,
+     "wave_hi_m": 3.55,
+     "period_s": 11.9,
      "tide_m": 0.94,
      "wind_kt": 19.0,
      "gust_kt": 25.0,
@@ -17073,7 +16962,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (19 kt): can knock the swell down; too much energy (~1173 kJ); big tide swing (13 ft) can make it bad",
+       "note": "strong east wind (19 kt): can knock the swell down; too much energy (~681 kJ); big tide swing (13 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17081,10 +16970,10 @@
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 3.35,
-     "wave_lo_m": 2.92,
-     "wave_hi_m": 3.74,
-     "period_s": 14.4,
+     "wave_m": 3.21,
+     "wave_lo_m": 2.84,
+     "wave_hi_m": 3.61,
+     "period_s": 11.8,
      "tide_m": 1.65,
      "wind_kt": 20.0,
      "gust_kt": 27.0,
@@ -17094,7 +16983,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~1149 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~701 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17102,10 +16991,10 @@
     },
     {
      "time_utc": "2026-12-26T09:00Z",
-     "wave_m": 3.36,
-     "wave_lo_m": 2.88,
-     "wave_hi_m": 3.76,
-     "period_s": 14.3,
+     "wave_m": 3.27,
+     "wave_lo_m": 2.84,
+     "wave_hi_m": 3.68,
+     "period_s": 11.7,
      "tide_m": 2.28,
      "wind_kt": 20.0,
      "gust_kt": 29.0,
@@ -17115,7 +17004,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~1126 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~721 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17123,10 +17012,10 @@
     },
     {
      "time_utc": "2026-12-26T10:00Z",
-     "wave_m": 3.5,
-     "wave_lo_m": 3.0,
-     "wave_hi_m": 3.93,
-     "period_s": 14.1,
+     "wave_m": 3.34,
+     "wave_lo_m": 2.85,
+     "wave_hi_m": 3.74,
+     "period_s": 11.6,
      "tide_m": 2.68,
      "wind_kt": 20.0,
      "gust_kt": 30.0,
@@ -17136,7 +17025,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~1187 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~741 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17144,10 +17033,10 @@
     },
     {
      "time_utc": "2026-12-26T11:00Z",
-     "wave_m": 3.64,
-     "wave_lo_m": 3.13,
-     "wave_hi_m": 4.1,
-     "period_s": 13.9,
+     "wave_m": 3.48,
+     "wave_lo_m": 2.97,
+     "wave_hi_m": 3.91,
+     "period_s": 11.6,
      "tide_m": 2.73,
      "wind_kt": 20.0,
      "gust_kt": 30.0,
@@ -17157,7 +17046,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~1247 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong east wind (20 kt): can knock the swell down; too much energy (~805 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17165,10 +17054,10 @@
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 3.78,
-     "wave_lo_m": 3.25,
-     "wave_hi_m": 4.26,
-     "period_s": 13.7,
+     "wave_m": 3.62,
+     "wave_lo_m": 3.1,
+     "wave_hi_m": 4.08,
+     "period_s": 11.6,
      "tide_m": 2.44,
      "wind_kt": 21.0,
      "gust_kt": 30.0,
@@ -17178,7 +17067,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (21 kt); too much energy (~1305 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (21 kt); too much energy (~873 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17186,10 +17075,10 @@
     },
     {
      "time_utc": "2026-12-26T13:00Z",
-     "wave_m": 3.92,
-     "wave_lo_m": 3.38,
-     "wave_hi_m": 4.43,
-     "period_s": 13.5,
+     "wave_m": 3.76,
+     "wave_lo_m": 3.23,
+     "wave_hi_m": 4.25,
+     "period_s": 11.7,
      "tide_m": 1.96,
      "wind_kt": 20.0,
      "gust_kt": 30.0,
@@ -17199,7 +17088,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (20 kt); too much energy (~1361 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (20 kt); too much energy (~943 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17207,10 +17096,10 @@
     },
     {
      "time_utc": "2026-12-26T14:00Z",
-     "wave_m": 4.06,
-     "wave_lo_m": 3.5,
-     "wave_hi_m": 4.6,
-     "period_s": 13.3,
+     "wave_m": 3.91,
+     "wave_lo_m": 3.35,
+     "wave_hi_m": 4.42,
+     "period_s": 11.7,
      "tide_m": 1.47,
      "wind_kt": 20.0,
      "gust_kt": 30.0,
@@ -17220,7 +17109,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (20 kt); too much energy (~1416 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (20 kt); too much energy (~1016 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17228,10 +17117,10 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 4.2,
-     "wave_lo_m": 3.63,
-     "wave_hi_m": 4.77,
-     "period_s": 13.1,
+     "wave_m": 4.05,
+     "wave_lo_m": 3.48,
+     "wave_hi_m": 4.59,
+     "period_s": 11.7,
      "tide_m": 1.09,
      "wind_kt": 19.0,
      "gust_kt": 29.0,
@@ -17241,7 +17130,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (19 kt); too much energy (~1469 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (19 kt); too much energy (~1092 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17249,10 +17138,10 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 4.41,
-     "wave_lo_m": 3.82,
-     "wave_hi_m": 4.97,
-     "period_s": 13.1,
+     "wave_m": 4.19,
+     "wave_lo_m": 3.61,
+     "wave_hi_m": 4.76,
+     "period_s": 11.7,
      "tide_m": 0.99,
      "wind_kt": 19.0,
      "gust_kt": 28.0,
@@ -17262,7 +17151,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (19 kt); too much energy (~1630 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (19 kt); too much energy (~1171 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17270,10 +17159,10 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 4.63,
-     "wave_lo_m": 4.02,
-     "wave_hi_m": 5.18,
-     "period_s": 13.1,
+     "wave_m": 4.44,
+     "wave_lo_m": 3.85,
+     "wave_hi_m": 5.02,
+     "period_s": 11.9,
      "tide_m": 1.22,
      "wind_kt": 19.0,
      "gust_kt": 27.0,
@@ -17283,7 +17172,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (19 kt); too much energy (~1798 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (19 kt); too much energy (~1365 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17291,10 +17180,10 @@
     },
     {
      "time_utc": "2026-12-26T18:00Z",
-     "wave_m": 4.85,
-     "wave_lo_m": 4.21,
-     "wave_hi_m": 5.38,
-     "period_s": 13.1,
+     "wave_m": 4.69,
+     "wave_lo_m": 4.09,
+     "wave_hi_m": 5.27,
+     "period_s": 12.1,
      "tide_m": 1.68,
      "wind_kt": 18.0,
      "gust_kt": 26.0,
@@ -17304,7 +17193,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (18 kt); too much energy (~1976 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (18 kt); too much energy (~1580 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17312,10 +17201,10 @@
     },
     {
      "time_utc": "2026-12-26T19:00Z",
-     "wave_m": 5.07,
-     "wave_lo_m": 4.41,
-     "wave_hi_m": 5.59,
-     "period_s": 13.1,
+     "wave_m": 4.94,
+     "wave_lo_m": 4.33,
+     "wave_hi_m": 5.53,
+     "period_s": 12.3,
      "tide_m": 2.22,
      "wind_kt": 20.0,
      "gust_kt": 27.0,
@@ -17325,7 +17214,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (20 kt): choppy; too much energy (~2162 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (20 kt): choppy; too much energy (~1817 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17333,10 +17222,10 @@
     },
     {
      "time_utc": "2026-12-26T20:00Z",
-     "wave_m": 5.28,
-     "wave_lo_m": 4.6,
+     "wave_m": 5.19,
+     "wave_lo_m": 4.56,
      "wave_hi_m": 5.79,
-     "period_s": 13.1,
+     "period_s": 12.5,
      "tide_m": 2.74,
      "wind_kt": 20.0,
      "gust_kt": 28.0,
@@ -17346,7 +17235,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (20 kt); still choppy from earlier onshore wind; too much energy (~2357 kJ); big tide swing (12 ft) can make it bad",
+       "note": "windy (20 kt); still choppy from earlier onshore wind; too much energy (~2078 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17354,10 +17243,10 @@
     },
     {
      "time_utc": "2026-12-26T21:00Z",
-     "wave_m": 5.5,
+     "wave_m": 5.44,
      "wave_lo_m": 4.8,
-     "wave_hi_m": 5.99,
-     "period_s": 13.1,
+     "wave_hi_m": 6.04,
+     "period_s": 12.8,
      "tide_m": 3.13,
      "wind_kt": 20.0,
      "gust_kt": 29.0,
@@ -17367,7 +17256,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (20 kt): choppy; too much energy (~2561 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (20 kt): choppy; too much energy (~2364 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17375,10 +17264,10 @@
     },
     {
      "time_utc": "2026-12-26T22:00Z",
-     "wave_m": 5.62,
-     "wave_lo_m": 4.94,
-     "wave_hi_m": 6.14,
-     "period_s": 13.2,
+     "wave_m": 5.69,
+     "wave_lo_m": 5.04,
+     "wave_hi_m": 6.3,
+     "period_s": 13.0,
      "tide_m": 3.28,
      "wind_kt": 20.0,
      "gust_kt": 26.0,
@@ -17388,7 +17277,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (20 kt): choppy; too much energy (~2708 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (20 kt): choppy; too much energy (~2676 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17396,10 +17285,10 @@
     },
     {
      "time_utc": "2026-12-26T23:00Z",
-     "wave_m": 5.73,
-     "wave_lo_m": 5.08,
-     "wave_hi_m": 6.28,
-     "period_s": 13.3,
+     "wave_m": 5.78,
+     "wave_lo_m": 5.14,
+     "wave_hi_m": 6.39,
+     "period_s": 13.1,
      "tide_m": 3.06,
      "wind_kt": 20.0,
      "gust_kt": 26.0,
@@ -17409,7 +17298,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (20 kt): choppy; too much energy (~2860 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (20 kt): choppy; too much energy (~2828 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17417,10 +17306,10 @@
     },
     {
      "time_utc": "2026-12-27T00:00Z",
-     "wave_m": 5.85,
-     "wave_lo_m": 5.21,
-     "wave_hi_m": 6.43,
-     "period_s": 13.4,
+     "wave_m": 5.88,
+     "wave_lo_m": 5.24,
+     "wave_hi_m": 6.49,
+     "period_s": 13.3,
      "tide_m": 2.45,
      "wind_kt": 19.0,
      "gust_kt": 25.0,
@@ -17430,7 +17319,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (19 kt): choppy; too much energy (~3019 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (19 kt): choppy; too much energy (~2986 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17438,10 +17327,10 @@
     },
     {
      "time_utc": "2026-12-27T01:00Z",
-     "wave_m": 5.96,
-     "wave_lo_m": 5.35,
-     "wave_hi_m": 6.57,
-     "period_s": 13.5,
+     "wave_m": 5.97,
+     "wave_lo_m": 5.34,
+     "wave_hi_m": 6.58,
+     "period_s": 13.4,
      "tide_m": 1.6,
      "wind_kt": 19.0,
      "gust_kt": 25.0,
@@ -17451,7 +17340,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (19 kt): choppy; too much energy (~3184 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (19 kt): choppy; too much energy (~3150 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17459,9 +17348,9 @@
     },
     {
      "time_utc": "2026-12-27T02:00Z",
-     "wave_m": 6.08,
-     "wave_lo_m": 5.49,
-     "wave_hi_m": 6.72,
+     "wave_m": 6.06,
+     "wave_lo_m": 5.43,
+     "wave_hi_m": 6.67,
      "period_s": 13.6,
      "tide_m": 0.73,
      "wind_kt": 19.0,
@@ -17472,7 +17361,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (19 kt): choppy; too much energy (~3355 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (19 kt): choppy; too much energy (~3321 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17480,9 +17369,9 @@
     },
     {
      "time_utc": "2026-12-27T03:00Z",
-     "wave_m": 6.19,
-     "wave_lo_m": 5.63,
-     "wave_hi_m": 6.86,
+     "wave_m": 6.15,
+     "wave_lo_m": 5.53,
+     "wave_hi_m": 6.77,
      "period_s": 13.7,
      "tide_m": -0.0,
      "wind_kt": 17.0,
@@ -17493,7 +17382,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (17 kt): choppy; too much energy (~3532 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (17 kt): choppy; too much energy (~3498 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17501,10 +17390,10 @@
     },
     {
      "time_utc": "2026-12-27T04:00Z",
-     "wave_m": 6.11,
-     "wave_lo_m": 5.54,
-     "wave_hi_m": 6.76,
-     "period_s": 13.7,
+     "wave_m": 6.25,
+     "wave_lo_m": 5.63,
+     "wave_hi_m": 6.86,
+     "period_s": 13.9,
      "tide_m": -0.43,
      "wind_kt": 17.0,
      "gust_kt": 24.0,
@@ -17514,7 +17403,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (17 kt): choppy; too much energy (~3408 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (17 kt): choppy; too much energy (~3683 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17522,10 +17411,10 @@
     },
     {
      "time_utc": "2026-12-27T05:00Z",
-     "wave_m": 6.02,
-     "wave_lo_m": 5.46,
-     "wave_hi_m": 6.66,
-     "period_s": 13.6,
+     "wave_m": 6.15,
+     "wave_lo_m": 5.54,
+     "wave_hi_m": 6.75,
+     "period_s": 13.8,
      "tide_m": -0.45,
      "wind_kt": 17.0,
      "gust_kt": 24.0,
@@ -17535,7 +17424,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (17 kt): choppy; too much energy (~3287 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (17 kt): choppy; too much energy (~3521 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17543,10 +17432,10 @@
     },
     {
      "time_utc": "2026-12-27T06:00Z",
-     "wave_m": 5.94,
-     "wave_lo_m": 5.37,
-     "wave_hi_m": 6.56,
-     "period_s": 13.5,
+     "wave_m": 6.05,
+     "wave_lo_m": 5.44,
+     "wave_hi_m": 6.63,
+     "period_s": 13.7,
      "tide_m": -0.09,
      "wind_kt": 15.0,
      "gust_kt": 22.0,
@@ -17556,7 +17445,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (15 kt): choppy; too much energy (~3169 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (15 kt): choppy; too much energy (~3365 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17564,10 +17453,10 @@
     },
     {
      "time_utc": "2026-12-27T07:00Z",
-     "wave_m": 5.85,
-     "wave_lo_m": 5.29,
-     "wave_hi_m": 6.45,
-     "period_s": 13.5,
+     "wave_m": 5.94,
+     "wave_lo_m": 5.35,
+     "wave_hi_m": 6.52,
+     "period_s": 13.6,
      "tide_m": 0.49,
      "wind_kt": 15.0,
      "gust_kt": 22.0,
@@ -17577,7 +17466,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (15 kt): choppy; too much energy (~3054 kJ); big tide swing (12 ft) can make it bad",
+       "note": "strong onshore wind (15 kt): choppy; too much energy (~3214 kJ); big tide swing (12 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17585,10 +17474,10 @@
     },
     {
      "time_utc": "2026-12-27T08:00Z",
-     "wave_m": 5.77,
-     "wave_lo_m": 5.2,
-     "wave_hi_m": 6.35,
-     "period_s": 13.4,
+     "wave_m": 5.84,
+     "wave_lo_m": 5.26,
+     "wave_hi_m": 6.41,
+     "period_s": 13.5,
      "tide_m": 1.18,
      "wind_kt": 15.0,
      "gust_kt": 22.0,
@@ -17598,7 +17487,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (15 kt): choppy; too much energy (~2942 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong onshore wind (15 kt): choppy; too much energy (~3067 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17606,10 +17495,10 @@
     },
     {
      "time_utc": "2026-12-27T09:00Z",
-     "wave_m": 5.68,
-     "wave_lo_m": 5.12,
-     "wave_hi_m": 6.25,
-     "period_s": 13.4,
+     "wave_m": 5.74,
+     "wave_lo_m": 5.16,
+     "wave_hi_m": 6.29,
+     "period_s": 13.5,
      "tide_m": 1.87,
      "wind_kt": 14.0,
      "gust_kt": 20.0,
@@ -17619,7 +17508,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (14 kt): choppy; too much energy (~2833 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong onshore wind (14 kt): choppy; too much energy (~2925 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17627,10 +17516,10 @@
     },
     {
      "time_utc": "2026-12-27T10:00Z",
-     "wave_m": 5.6,
-     "wave_lo_m": 5.03,
-     "wave_hi_m": 6.15,
-     "period_s": 13.3,
+     "wave_m": 5.64,
+     "wave_lo_m": 5.07,
+     "wave_hi_m": 6.18,
+     "period_s": 13.4,
      "tide_m": 2.44,
      "wind_kt": 14.0,
      "gust_kt": 20.0,
@@ -17640,7 +17529,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (14 kt): choppy; too much energy (~2726 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong onshore wind (14 kt): choppy; too much energy (~2788 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17648,9 +17537,9 @@
     },
     {
      "time_utc": "2026-12-27T11:00Z",
-     "wave_m": 5.51,
-     "wave_lo_m": 4.95,
-     "wave_hi_m": 6.04,
+     "wave_m": 5.54,
+     "wave_lo_m": 4.98,
+     "wave_hi_m": 6.06,
      "period_s": 13.3,
      "tide_m": 2.76,
      "wind_kt": 14.0,
@@ -17661,7 +17550,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "strong onshore wind (14 kt): choppy; too much energy (~2622 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong onshore wind (14 kt): choppy; too much energy (~2655 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17669,9 +17558,9 @@
     },
     {
      "time_utc": "2026-12-27T12:00Z",
-     "wave_m": 5.43,
-     "wave_lo_m": 4.86,
-     "wave_hi_m": 5.94,
+     "wave_m": 5.44,
+     "wave_lo_m": 4.89,
+     "wave_hi_m": 5.95,
      "period_s": 13.2,
      "tide_m": 2.72,
      "wind_kt": 14.0,
@@ -17682,7 +17571,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2521 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2526 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17690,10 +17579,10 @@
     },
     {
      "time_utc": "2026-12-27T13:00Z",
-     "wave_m": 5.35,
-     "wave_lo_m": 4.78,
+     "wave_m": 5.34,
+     "wave_lo_m": 4.79,
      "wave_hi_m": 5.84,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 2.37,
      "wind_kt": 14.0,
      "gust_kt": 19.0,
@@ -17703,7 +17592,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2423 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2402 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17711,10 +17600,10 @@
     },
     {
      "time_utc": "2026-12-27T14:00Z",
-     "wave_m": 5.26,
-     "wave_lo_m": 4.69,
-     "wave_hi_m": 5.74,
-     "period_s": 13.1,
+     "wave_m": 5.24,
+     "wave_lo_m": 4.7,
+     "wave_hi_m": 5.72,
+     "period_s": 13.0,
      "tide_m": 1.86,
      "wind_kt": 14.0,
      "gust_kt": 19.0,
@@ -17724,7 +17613,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2327 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2283 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17732,10 +17621,10 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 5.18,
+     "wave_m": 5.14,
      "wave_lo_m": 4.61,
-     "wave_hi_m": 5.64,
-     "period_s": 13.0,
+     "wave_hi_m": 5.61,
+     "period_s": 12.9,
      "tide_m": 1.36,
      "wind_kt": 14.0,
      "gust_kt": 20.0,
@@ -17745,7 +17634,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2233 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2167 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17753,9 +17642,9 @@
     },
     {
      "time_utc": "2026-12-27T16:00Z",
-     "wave_m": 5.08,
-     "wave_lo_m": 4.52,
-     "wave_hi_m": 5.54,
+     "wave_m": 5.04,
+     "wave_lo_m": 4.51,
+     "wave_hi_m": 5.5,
      "period_s": 12.9,
      "tide_m": 1.01,
      "wind_kt": 14.0,
@@ -17766,7 +17655,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2119 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2056 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17774,9 +17663,9 @@
     },
     {
      "time_utc": "2026-12-27T17:00Z",
-     "wave_m": 4.98,
+     "wave_m": 4.94,
      "wave_lo_m": 4.42,
-     "wave_hi_m": 5.44,
+     "wave_hi_m": 5.41,
      "period_s": 12.8,
      "tide_m": 0.94,
      "wind_kt": 14.0,
@@ -17787,7 +17676,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~2008 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (14 kt); still choppy from earlier onshore wind; too much energy (~1952 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17795,9 +17684,9 @@
     },
     {
      "time_utc": "2026-12-27T18:00Z",
-     "wave_m": 4.89,
-     "wave_lo_m": 4.33,
-     "wave_hi_m": 5.34,
+     "wave_m": 4.84,
+     "wave_lo_m": 4.32,
+     "wave_hi_m": 5.32,
      "period_s": 12.7,
      "tide_m": 1.18,
      "wind_kt": 15.0,
@@ -17808,7 +17697,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1901 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1852 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17816,9 +17705,9 @@
     },
     {
      "time_utc": "2026-12-27T19:00Z",
-     "wave_m": 4.79,
-     "wave_lo_m": 4.23,
-     "wave_hi_m": 5.24,
+     "wave_m": 4.74,
+     "wave_lo_m": 4.22,
+     "wave_hi_m": 5.23,
      "period_s": 12.6,
      "tide_m": 1.61,
      "wind_kt": 15.0,
@@ -17829,7 +17718,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1799 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1755 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17837,10 +17726,10 @@
     },
     {
      "time_utc": "2026-12-27T20:00Z",
-     "wave_m": 4.69,
-     "wave_lo_m": 4.14,
-     "wave_hi_m": 5.15,
-     "period_s": 12.6,
+     "wave_m": 4.64,
+     "wave_lo_m": 4.13,
+     "wave_hi_m": 5.14,
+     "period_s": 12.5,
      "tide_m": 2.12,
      "wind_kt": 15.0,
      "gust_kt": 21.0,
@@ -17850,7 +17739,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1700 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1661 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17858,8 +17747,8 @@
     },
     {
      "time_utc": "2026-12-27T21:00Z",
-     "wave_m": 4.6,
-     "wave_lo_m": 4.05,
+     "wave_m": 4.55,
+     "wave_lo_m": 4.03,
      "wave_hi_m": 5.05,
      "period_s": 12.5,
      "tide_m": 2.61,
@@ -17871,7 +17760,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1606 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1572 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17879,9 +17768,9 @@
     },
     {
      "time_utc": "2026-12-27T22:00Z",
-     "wave_m": 4.5,
-     "wave_lo_m": 3.95,
-     "wave_hi_m": 4.95,
+     "wave_m": 4.45,
+     "wave_lo_m": 3.93,
+     "wave_hi_m": 4.96,
      "period_s": 12.4,
      "tide_m": 2.96,
      "wind_kt": 15.0,
@@ -17892,7 +17781,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1515 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1485 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17900,9 +17789,9 @@
     },
     {
      "time_utc": "2026-12-27T23:00Z",
-     "wave_m": 4.4,
-     "wave_lo_m": 3.86,
-     "wave_hi_m": 4.85,
+     "wave_m": 4.35,
+     "wave_lo_m": 3.84,
+     "wave_hi_m": 4.88,
      "period_s": 12.3,
      "tide_m": 3.06,
      "wind_kt": 15.0,
@@ -17913,7 +17802,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "too big",
-       "note": "windy (15 kt); too much energy (~1427 kJ); big tide swing (11 ft) can make it bad",
+       "note": "windy (15 kt); too much energy (~1402 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17921,9 +17810,9 @@
     },
     {
      "time_utc": "2026-12-28T00:00Z",
-     "wave_m": 4.31,
-     "wave_lo_m": 3.76,
-     "wave_hi_m": 4.75,
+     "wave_m": 4.25,
+     "wave_lo_m": 3.74,
+     "wave_hi_m": 4.79,
      "period_s": 12.2,
      "tide_m": 2.8,
      "wind_kt": 15.0,
@@ -17934,7 +17823,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1344 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1322 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17942,9 +17831,9 @@
     },
     {
      "time_utc": "2026-12-28T01:00Z",
-     "wave_m": 4.21,
-     "wave_lo_m": 3.67,
-     "wave_hi_m": 4.66,
+     "wave_m": 4.15,
+     "wave_lo_m": 3.64,
+     "wave_hi_m": 4.7,
      "period_s": 12.1,
      "tide_m": 2.2,
      "wind_kt": 15.0,
@@ -17955,7 +17844,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1263 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1245 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17963,10 +17852,10 @@
     },
     {
      "time_utc": "2026-12-28T02:00Z",
-     "wave_m": 4.11,
-     "wave_lo_m": 3.58,
-     "wave_hi_m": 4.56,
-     "period_s": 12.0,
+     "wave_m": 4.05,
+     "wave_lo_m": 3.55,
+     "wave_hi_m": 4.61,
+     "period_s": 12.1,
      "tide_m": 1.42,
      "wind_kt": 15.0,
      "gust_kt": 21.0,
@@ -17976,7 +17865,7 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1187 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1171 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
@@ -17984,10 +17873,10 @@
     },
     {
      "time_utc": "2026-12-28T03:00Z",
-     "wave_m": 4.02,
-     "wave_lo_m": 3.48,
-     "wave_hi_m": 4.46,
-     "period_s": 11.9,
+     "wave_m": 3.95,
+     "wave_lo_m": 3.45,
+     "wave_hi_m": 4.52,
+     "period_s": 12.0,
      "tide_m": 0.65,
      "wind_kt": 15.0,
      "gust_kt": 21.0,
@@ -17997,20 +17886,18 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1113 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1100 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
      "swell_dir_deg": 233
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T04:00Z",
-     "wave_m": 3.8,
-     "wave_lo_m": 3.36,
-     "wave_hi_m": 4.14,
-     "period_s": 12.3,
+     "wave_m": 3.85,
+     "wave_lo_m": 3.35,
+     "wave_hi_m": 4.43,
+     "period_s": 11.9,
      "tide_m": 0.04,
      "wind_kt": 15.0,
      "gust_kt": 21.0,
@@ -18020,13 +17907,14 @@
        "p_waves": 1.0,
        "status": "maybe",
        "size": "too big",
-       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1067 kJ); big tide swing (11 ft) can make it bad",
+       "note": "strong east wind (15 kt): can knock the swell down; too much energy (~1032 kJ); big tide swing (11 ft) can make it bad",
        "tier": "poor"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 232
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 3.78,
@@ -20208,10 +20096,6 @@
    ],
    "observed": [
     {
-     "time_utc": "2026-12-24T03:00Z",
-     "wave_m": 5.55
-    },
-    {
      "time_utc": "2026-12-24T04:00Z",
      "wave_m": 6.15
     },
@@ -20401,7 +20285,11 @@
     },
     {
      "time_utc": "2026-12-26T03:00Z",
-     "wave_m": 3.2
+     "wave_m": 3.15
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 3.0
     }
    ],
    "thresholds_ft": [
@@ -20434,39 +20322,39 @@
    },
    "scorecard": {
     "6h": {
-     "n": 230,
-     "mae_model": 0.287,
-     "mae_persistence": 0.627,
-     "bias_m": -0.13,
-     "in_range": 0.804
+     "n": 231,
+     "mae_model": 0.288,
+     "mae_persistence": 0.626,
+     "bias_m": -0.127,
+     "in_range": 0.801
     },
     "12h": {
-     "n": 225,
+     "n": 226,
      "mae_model": 0.34,
-     "mae_persistence": 0.956,
-     "bias_m": -0.204,
-     "in_range": 0.791
+     "mae_persistence": 0.954,
+     "bias_m": -0.201,
+     "in_range": 0.792
     },
     "24h": {
-     "n": 216,
-     "mae_model": 0.397,
-     "mae_persistence": 1.368,
-     "bias_m": -0.232,
-     "in_range": 0.773
+     "n": 217,
+     "mae_model": 0.398,
+     "mae_persistence": 1.366,
+     "bias_m": -0.229,
+     "in_range": 0.774
     },
     "48h": {
-     "n": 199,
-     "mae_model": 0.502,
-     "mae_persistence": 1.434,
-     "bias_m": -0.236,
-     "in_range": 0.719
+     "n": 200,
+     "mae_model": 0.503,
+     "mae_persistence": 1.442,
+     "bias_m": -0.232,
+     "in_range": 0.72
     }
    },
    "bias_correction_m": {
-    "6h": -0.091,
-    "12h": -0.141,
-    "24h": -0.159,
-    "48h": -0.157
+    "6h": -0.089,
+    "12h": -0.139,
+    "24h": -0.157,
+    "48h": -0.155
    },
    "past_24h": [
     {
@@ -20611,6 +20499,10 @@
     },
     {
      "time_utc": "2026-12-26T03:00Z",
+     "wave_m": 3.4
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
      "wave_m": 3.4
     }
    ],
@@ -20853,8 +20745,8 @@
      {
       "date": "2026-12-26",
       "tier": "poor",
-      "wave_ft": 14,
-      "period_s": 13,
+      "wave_ft": 13,
+      "period_s": 12,
       "p_waves": 1.0,
       "swell_dir_deg": 217,
       "source": "buoy model"
@@ -21322,62 +21214,20 @@
    "station": "46224",
    "name": "Oceanside Offshore, CA (Tamarack)",
    "stale": false,
-   "observed_utc": "2026-12-26T02:00Z",
+   "observed_utc": "2026-12-26T04:00Z",
    "now": {
-    "wave_m": 0.95,
-    "wave_ft": 3.1,
-    "period_s": 14.0,
-    "direction_deg": 266
+    "wave_m": 1.0,
+    "wave_ft": 3.3,
+    "period_s": 14.5,
+    "direction_deg": 268
    },
    "hours": [
     {
-     "time_utc": "2026-12-26T02:00Z",
-     "wave_m": 0.95,
-     "wave_lo_m": 0.95,
-     "wave_hi_m": 0.95,
-     "period_s": 14.0,
-     "tide_m": -0.3,
-     "wind_kt": 0.8,
-     "gust_kt": 5.2,
-     "wind_dir_deg": 225.0,
-     "spots": {
-      "tamarack": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "small",
-       "note": "still choppy from earlier onshore wind",
-       "tier": "poor"
-      }
-     },
-     "swell_dir_deg": 266
-    },
-    {
-     "time_utc": "2026-12-26T03:00Z",
-     "wave_m": 0.96,
-     "wave_lo_m": 0.94,
-     "wave_hi_m": 1.02,
-     "period_s": 14.1,
-     "tide_m": 0.05,
-     "wind_kt": 1.6,
-     "gust_kt": 2.9,
-     "wind_dir_deg": 90.0,
-     "spots": {
-      "tamarack": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "small",
-       "note": "still choppy from earlier onshore wind",
-       "tier": "poor"
-      }
-     },
-     "swell_dir_deg": 288
-    },
-    {
      "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 0.97,
-     "wave_lo_m": 0.94,
-     "wave_hi_m": 1.09,
-     "period_s": 14.1,
+     "wave_m": 1.0,
+     "wave_lo_m": 1.0,
+     "wave_hi_m": 1.0,
+     "period_s": 14.5,
      "tide_m": 0.45,
      "wind_kt": 2.5,
      "gust_kt": 3.5,
@@ -21391,14 +21241,14 @@
        "tier": "poor"
       }
      },
-     "swell_dir_deg": 288
+     "swell_dir_deg": 268
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 0.98,
-     "wave_lo_m": 0.93,
-     "wave_hi_m": 1.15,
-     "period_s": 14.2,
+     "wave_m": 0.99,
+     "wave_lo_m": 0.97,
+     "wave_hi_m": 1.04,
+     "period_s": 14.4,
      "tide_m": 0.82,
      "wind_kt": 3.6,
      "gust_kt": 5.8,
@@ -21416,17 +21266,17 @@
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 1.01,
-     "wave_lo_m": 0.93,
-     "wave_hi_m": 1.16,
-     "period_s": 14.2,
+     "wave_m": 0.98,
+     "wave_lo_m": 0.94,
+     "wave_hi_m": 1.08,
+     "period_s": 14.4,
      "tide_m": 1.08,
      "wind_kt": 4.4,
      "gust_kt": 8.0,
      "wind_dir_deg": 41.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
        "note": "still choppy from earlier onshore wind",
@@ -21437,9 +21287,9 @@
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 1.05,
-     "wave_lo_m": 0.93,
-     "wave_hi_m": 1.16,
+     "wave_m": 0.97,
+     "wave_lo_m": 0.92,
+     "wave_hi_m": 1.11,
      "period_s": 14.3,
      "tide_m": 1.19,
      "wind_kt": 5.1,
@@ -21447,7 +21297,7 @@
      "wind_dir_deg": 40.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -21458,17 +21308,17 @@
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 1.08,
-     "wave_lo_m": 0.93,
-     "wave_hi_m": 1.17,
-     "period_s": 14.3,
+     "wave_m": 1.0,
+     "wave_lo_m": 0.91,
+     "wave_hi_m": 1.12,
+     "period_s": 14.6,
      "tide_m": 1.14,
      "wind_kt": 5.5,
      "gust_kt": 10.9,
      "wind_dir_deg": 42.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -21479,17 +21329,17 @@
     },
     {
      "time_utc": "2026-12-26T09:00Z",
-     "wave_m": 1.06,
-     "wave_lo_m": 0.92,
-     "wave_hi_m": 1.16,
-     "period_s": 14.3,
+     "wave_m": 1.02,
+     "wave_lo_m": 0.9,
+     "wave_hi_m": 1.12,
+     "period_s": 14.9,
      "tide_m": 0.98,
      "wind_kt": 5.8,
      "gust_kt": 11.7,
      "wind_dir_deg": 42.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -21500,20 +21350,20 @@
     },
     {
      "time_utc": "2026-12-26T10:00Z",
-     "wave_m": 1.05,
-     "wave_lo_m": 0.91,
-     "wave_hi_m": 1.15,
-     "period_s": 14.3,
+     "wave_m": 1.04,
+     "wave_lo_m": 0.9,
+     "wave_hi_m": 1.13,
+     "period_s": 15.1,
      "tide_m": 0.79,
      "wind_kt": 5.7,
      "gust_kt": 11.7,
      "wind_dir_deg": 41.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21522,19 +21372,19 @@
     {
      "time_utc": "2026-12-26T11:00Z",
      "wave_m": 1.03,
-     "wave_lo_m": 0.91,
-     "wave_hi_m": 1.14,
-     "period_s": 14.3,
+     "wave_lo_m": 0.9,
+     "wave_hi_m": 1.12,
+     "period_s": 15.2,
      "tide_m": 0.63,
      "wind_kt": 5.5,
      "gust_kt": 10.9,
      "wind_dir_deg": 39.0,
      "spots": {
       "tamarack": {
-       "p_waves": 0.99,
+       "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21542,10 +21392,10 @@
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 1.01,
-     "wave_lo_m": 0.9,
-     "wave_hi_m": 1.13,
-     "period_s": 14.3,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.89,
+     "wave_hi_m": 1.12,
+     "period_s": 15.3,
      "tide_m": 0.6,
      "wind_kt": 5.3,
      "gust_kt": 10.3,
@@ -21555,7 +21405,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21563,10 +21413,10 @@
     },
     {
      "time_utc": "2026-12-26T13:00Z",
-     "wave_m": 0.99,
+     "wave_m": 1.02,
      "wave_lo_m": 0.89,
-     "wave_hi_m": 1.12,
-     "period_s": 14.3,
+     "wave_hi_m": 1.11,
+     "period_s": 15.3,
      "tide_m": 0.7,
      "wind_kt": 5.1,
      "gust_kt": 9.7,
@@ -21576,7 +21426,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21584,10 +21434,10 @@
     },
     {
      "time_utc": "2026-12-26T14:00Z",
-     "wave_m": 0.97,
-     "wave_lo_m": 0.88,
+     "wave_m": 1.02,
+     "wave_lo_m": 0.89,
      "wave_hi_m": 1.11,
-     "period_s": 14.3,
+     "period_s": 15.4,
      "tide_m": 0.95,
      "wind_kt": 5.2,
      "gust_kt": 9.1,
@@ -21597,7 +21447,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21605,10 +21455,10 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 0.98,
-     "wave_lo_m": 0.87,
-     "wave_hi_m": 1.13,
-     "period_s": 14.3,
+     "wave_m": 1.01,
+     "wave_lo_m": 0.89,
+     "wave_hi_m": 1.11,
+     "period_s": 15.5,
      "tide_m": 1.29,
      "wind_kt": 4.8,
      "gust_kt": 8.6,
@@ -21618,7 +21468,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21626,10 +21476,10 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 0.99,
-     "wave_lo_m": 0.86,
-     "wave_hi_m": 1.15,
-     "period_s": 14.3,
+     "wave_m": 1.0,
+     "wave_lo_m": 0.89,
+     "wave_hi_m": 1.1,
+     "period_s": 15.5,
      "tide_m": 1.63,
      "wind_kt": 4.0,
      "gust_kt": 8.2,
@@ -21639,7 +21489,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21647,10 +21497,10 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 0.99,
-     "wave_lo_m": 0.85,
-     "wave_hi_m": 1.17,
-     "period_s": 14.3,
+     "wave_m": 1.01,
+     "wave_lo_m": 0.88,
+     "wave_hi_m": 1.12,
+     "period_s": 15.4,
      "tide_m": 1.89,
      "wind_kt": 2.9,
      "gust_kt": 7.8,
@@ -21660,7 +21510,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21668,10 +21518,10 @@
     },
     {
      "time_utc": "2026-12-26T18:00Z",
-     "wave_m": 1.0,
-     "wave_lo_m": 0.84,
-     "wave_hi_m": 1.19,
-     "period_s": 14.3,
+     "wave_m": 1.01,
+     "wave_lo_m": 0.88,
+     "wave_hi_m": 1.14,
+     "period_s": 15.4,
      "tide_m": 1.99,
      "wind_kt": 1.7,
      "gust_kt": 7.8,
@@ -21681,7 +21531,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21689,10 +21539,10 @@
     },
     {
      "time_utc": "2026-12-26T19:00Z",
-     "wave_m": 1.01,
-     "wave_lo_m": 0.83,
-     "wave_hi_m": 1.21,
-     "period_s": 14.3,
+     "wave_m": 1.02,
+     "wave_lo_m": 0.87,
+     "wave_hi_m": 1.17,
+     "period_s": 15.3,
      "tide_m": 1.89,
      "wind_kt": 1.0,
      "gust_kt": 8.6,
@@ -21702,7 +21552,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21711,9 +21561,9 @@
     {
      "time_utc": "2026-12-26T20:00Z",
      "wave_m": 1.02,
-     "wave_lo_m": 0.81,
-     "wave_hi_m": 1.23,
-     "period_s": 14.3,
+     "wave_lo_m": 0.86,
+     "wave_hi_m": 1.19,
+     "period_s": 15.2,
      "tide_m": 1.59,
      "wind_kt": 2.6,
      "gust_kt": 9.9,
@@ -21723,7 +21573,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21731,10 +21581,10 @@
     },
     {
      "time_utc": "2026-12-26T21:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.81,
-     "wave_hi_m": 1.23,
-     "period_s": 14.3,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.85,
+     "wave_hi_m": 1.21,
+     "period_s": 15.1,
      "tide_m": 1.14,
      "wind_kt": 4.1,
      "gust_kt": 10.9,
@@ -21744,7 +21594,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21752,10 +21602,10 @@
     },
     {
      "time_utc": "2026-12-26T22:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.8,
+     "wave_m": 1.04,
+     "wave_lo_m": 0.85,
      "wave_hi_m": 1.23,
-     "period_s": 14.3,
+     "period_s": 15.0,
      "tide_m": 0.62,
      "wind_kt": 4.3,
      "gust_kt": 11.5,
@@ -21765,7 +21615,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "small",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "small"
       }
      },
@@ -21773,10 +21623,10 @@
     },
     {
      "time_utc": "2026-12-26T23:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.24,
-     "period_s": 14.2,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.84,
+     "wave_hi_m": 1.23,
+     "period_s": 15.0,
      "tide_m": 0.13,
      "wind_kt": 3.9,
      "gust_kt": 11.9,
@@ -21794,10 +21644,10 @@
     },
     {
      "time_utc": "2026-12-27T00:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.79,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.84,
      "wave_hi_m": 1.24,
-     "period_s": 14.2,
+     "period_s": 14.9,
      "tide_m": -0.23,
      "wind_kt": 3.3,
      "gust_kt": 11.1,
@@ -21816,9 +21666,9 @@
     {
      "time_utc": "2026-12-27T01:00Z",
      "wave_m": 1.03,
-     "wave_lo_m": 0.78,
+     "wave_lo_m": 0.83,
      "wave_hi_m": 1.24,
-     "period_s": 14.1,
+     "period_s": 14.8,
      "tide_m": -0.4,
      "wind_kt": 2.3,
      "gust_kt": 8.2,
@@ -21837,9 +21687,9 @@
     {
      "time_utc": "2026-12-27T02:00Z",
      "wave_m": 1.03,
-     "wave_lo_m": 0.78,
+     "wave_lo_m": 0.83,
      "wave_hi_m": 1.24,
-     "period_s": 14.1,
+     "period_s": 14.7,
      "tide_m": -0.36,
      "wind_kt": 0.8,
      "gust_kt": 4.3,
@@ -21857,10 +21707,10 @@
     },
     {
      "time_utc": "2026-12-27T03:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.23,
-     "period_s": 14.1,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.25,
+     "period_s": 14.6,
      "tide_m": -0.13,
      "wind_kt": 0.6,
      "gust_kt": 1.7,
@@ -21878,10 +21728,10 @@
     },
     {
      "time_utc": "2026-12-27T04:00Z",
-     "wave_m": 1.01,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.22,
-     "period_s": 14.1,
+     "wave_m": 1.02,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.25,
+     "period_s": 14.5,
      "tide_m": 0.21,
      "wind_kt": 1.2,
      "gust_kt": 1.6,
@@ -21899,10 +21749,10 @@
     },
     {
      "time_utc": "2026-12-27T05:00Z",
-     "wave_m": 1.0,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.21,
-     "period_s": 14.0,
+     "wave_m": 1.02,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.24,
+     "period_s": 14.6,
      "tide_m": 0.6,
      "wind_kt": 1.6,
      "gust_kt": 2.5,
@@ -21920,10 +21770,10 @@
     },
     {
      "time_utc": "2026-12-27T06:00Z",
-     "wave_m": 1.0,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.2,
-     "period_s": 14.0,
+     "wave_m": 1.01,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.23,
+     "period_s": 14.6,
      "tide_m": 0.94,
      "wind_kt": 2.1,
      "gust_kt": 3.9,
@@ -21941,10 +21791,10 @@
     },
     {
      "time_utc": "2026-12-27T07:00Z",
-     "wave_m": 0.99,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.18,
-     "period_s": 14.0,
+     "wave_m": 1.0,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.22,
+     "period_s": 14.6,
      "tide_m": 1.15,
      "wind_kt": 3.0,
      "gust_kt": 5.2,
@@ -21962,10 +21812,10 @@
     },
     {
      "time_utc": "2026-12-27T08:00Z",
-     "wave_m": 0.98,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.17,
-     "period_s": 14.0,
+     "wave_m": 0.99,
+     "wave_lo_m": 0.82,
+     "wave_hi_m": 1.21,
+     "period_s": 14.7,
      "tide_m": 1.22,
      "wind_kt": 3.9,
      "gust_kt": 6.8,
@@ -21983,10 +21833,10 @@
     },
     {
      "time_utc": "2026-12-27T09:00Z",
-     "wave_m": 0.97,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.16,
-     "period_s": 14.0,
+     "wave_m": 0.99,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.2,
+     "period_s": 14.7,
      "tide_m": 1.15,
      "wind_kt": 4.6,
      "gust_kt": 8.0,
@@ -22004,10 +21854,10 @@
     },
     {
      "time_utc": "2026-12-27T10:00Z",
-     "wave_m": 0.96,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.15,
-     "period_s": 14.0,
+     "wave_m": 0.98,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.19,
+     "period_s": 14.8,
      "tide_m": 0.98,
      "wind_kt": 4.7,
      "gust_kt": 8.2,
@@ -22025,10 +21875,10 @@
     },
     {
      "time_utc": "2026-12-27T11:00Z",
-     "wave_m": 0.95,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.14,
-     "period_s": 14.0,
+     "wave_m": 0.97,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.19,
+     "period_s": 14.8,
      "tide_m": 0.79,
      "wind_kt": 4.6,
      "gust_kt": 8.0,
@@ -22046,10 +21896,10 @@
     },
     {
      "time_utc": "2026-12-27T12:00Z",
-     "wave_m": 0.95,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.13,
-     "period_s": 13.9,
+     "wave_m": 0.96,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.18,
+     "period_s": 14.8,
      "tide_m": 0.65,
      "wind_kt": 4.5,
      "gust_kt": 8.0,
@@ -22067,10 +21917,10 @@
     },
     {
      "time_utc": "2026-12-27T13:00Z",
-     "wave_m": 0.94,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.12,
-     "period_s": 13.9,
+     "wave_m": 0.95,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.17,
+     "period_s": 14.9,
      "tide_m": 0.61,
      "wind_kt": 4.8,
      "gust_kt": 8.7,
@@ -22088,10 +21938,10 @@
     },
     {
      "time_utc": "2026-12-27T14:00Z",
-     "wave_m": 0.93,
-     "wave_lo_m": 0.79,
-     "wave_hi_m": 1.11,
-     "period_s": 13.9,
+     "wave_m": 0.95,
+     "wave_lo_m": 0.84,
+     "wave_hi_m": 1.16,
+     "period_s": 14.9,
      "tide_m": 0.71,
      "wind_kt": 5.6,
      "gust_kt": 9.9,
@@ -22109,10 +21959,10 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 0.95,
-     "wave_lo_m": 0.81,
-     "wave_hi_m": 1.13,
-     "period_s": 14.0,
+     "wave_m": 0.94,
+     "wave_lo_m": 0.84,
+     "wave_hi_m": 1.15,
+     "period_s": 15.0,
      "tide_m": 0.93,
      "wind_kt": 5.6,
      "gust_kt": 10.3,
@@ -22130,10 +21980,10 @@
     },
     {
      "time_utc": "2026-12-27T16:00Z",
-     "wave_m": 0.97,
-     "wave_lo_m": 0.82,
-     "wave_hi_m": 1.15,
-     "period_s": 14.1,
+     "wave_m": 0.93,
+     "wave_lo_m": 0.84,
+     "wave_hi_m": 1.14,
+     "period_s": 15.0,
      "tide_m": 1.22,
      "wind_kt": 4.7,
      "gust_kt": 9.5,
@@ -22151,10 +22001,10 @@
     },
     {
      "time_utc": "2026-12-27T17:00Z",
-     "wave_m": 0.98,
-     "wave_lo_m": 0.84,
-     "wave_hi_m": 1.17,
-     "period_s": 14.1,
+     "wave_m": 0.95,
+     "wave_lo_m": 0.85,
+     "wave_hi_m": 1.16,
+     "period_s": 15.0,
      "tide_m": 1.52,
      "wind_kt": 3.0,
      "gust_kt": 8.2,
@@ -22172,10 +22022,10 @@
     },
     {
      "time_utc": "2026-12-27T18:00Z",
-     "wave_m": 1.0,
-     "wave_lo_m": 0.85,
+     "wave_m": 0.97,
+     "wave_lo_m": 0.87,
      "wave_hi_m": 1.19,
-     "period_s": 14.2,
+     "period_s": 15.0,
      "tide_m": 1.73,
      "wind_kt": 1.6,
      "gust_kt": 7.4,
@@ -22193,10 +22043,10 @@
     },
     {
      "time_utc": "2026-12-27T19:00Z",
-     "wave_m": 1.02,
-     "wave_lo_m": 0.87,
+     "wave_m": 0.99,
+     "wave_lo_m": 0.88,
      "wave_hi_m": 1.21,
-     "period_s": 14.3,
+     "period_s": 15.0,
      "tide_m": 1.79,
      "wind_kt": 1.1,
      "gust_kt": 8.0,
@@ -22214,10 +22064,10 @@
     },
     {
      "time_utc": "2026-12-27T20:00Z",
-     "wave_m": 1.04,
-     "wave_lo_m": 0.88,
+     "wave_m": 1.01,
+     "wave_lo_m": 0.89,
      "wave_hi_m": 1.23,
-     "period_s": 14.4,
+     "period_s": 15.0,
      "tide_m": 1.68,
      "wind_kt": 2.1,
      "gust_kt": 9.1,
@@ -22235,10 +22085,10 @@
     },
     {
      "time_utc": "2026-12-27T21:00Z",
-     "wave_m": 1.05,
-     "wave_lo_m": 0.9,
-     "wave_hi_m": 1.25,
-     "period_s": 14.4,
+     "wave_m": 1.03,
+     "wave_lo_m": 0.91,
+     "wave_hi_m": 1.26,
+     "period_s": 15.0,
      "tide_m": 1.39,
      "wind_kt": 2.9,
      "gust_kt": 9.7,
@@ -22256,10 +22106,10 @@
     },
     {
      "time_utc": "2026-12-27T22:00Z",
-     "wave_m": 1.07,
-     "wave_lo_m": 0.91,
-     "wave_hi_m": 1.27,
-     "period_s": 14.5,
+     "wave_m": 1.05,
+     "wave_lo_m": 0.92,
+     "wave_hi_m": 1.28,
+     "period_s": 15.0,
      "tide_m": 0.99,
      "wind_kt": 2.7,
      "gust_kt": 9.3,
@@ -22277,10 +22127,10 @@
     },
     {
      "time_utc": "2026-12-27T23:00Z",
-     "wave_m": 1.09,
-     "wave_lo_m": 0.92,
-     "wave_hi_m": 1.29,
-     "period_s": 14.6,
+     "wave_m": 1.07,
+     "wave_lo_m": 0.93,
+     "wave_hi_m": 1.31,
+     "period_s": 15.0,
      "tide_m": 0.54,
      "wind_kt": 2.4,
      "gust_kt": 8.6,
@@ -22298,10 +22148,10 @@
     },
     {
      "time_utc": "2026-12-28T00:00Z",
-     "wave_m": 1.11,
-     "wave_lo_m": 0.94,
-     "wave_hi_m": 1.31,
-     "period_s": 14.7,
+     "wave_m": 1.09,
+     "wave_lo_m": 0.95,
+     "wave_hi_m": 1.33,
+     "period_s": 15.0,
      "tide_m": 0.14,
      "wind_kt": 2.0,
      "gust_kt": 7.6,
@@ -22319,10 +22169,10 @@
     },
     {
      "time_utc": "2026-12-28T01:00Z",
-     "wave_m": 1.13,
-     "wave_lo_m": 0.95,
-     "wave_hi_m": 1.33,
-     "period_s": 14.7,
+     "wave_m": 1.11,
+     "wave_lo_m": 0.96,
+     "wave_hi_m": 1.35,
+     "period_s": 15.0,
      "tide_m": -0.14,
      "wind_kt": 1.2,
      "gust_kt": 6.2,
@@ -22341,9 +22191,9 @@
     {
      "time_utc": "2026-12-28T02:00Z",
      "wave_m": 1.14,
-     "wave_lo_m": 0.97,
-     "wave_hi_m": 1.35,
-     "period_s": 14.8,
+     "wave_lo_m": 0.98,
+     "wave_hi_m": 1.38,
+     "period_s": 15.0,
      "tide_m": -0.25,
      "wind_kt": 1.0,
      "gust_kt": 4.5,
@@ -22358,15 +22208,13 @@
       }
      },
      "swell_dir_deg": 284
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T03:00Z",
-     "wave_m": 1.04,
-     "wave_lo_m": 0.95,
-     "wave_hi_m": 1.3,
-     "period_s": 13.8,
+     "wave_m": 1.16,
+     "wave_lo_m": 0.99,
+     "wave_hi_m": 1.4,
+     "period_s": 15.0,
      "tide_m": -0.17,
      "wind_kt": 1.9,
      "gust_kt": 3.7,
@@ -22380,15 +22228,14 @@
        "tier": "small"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 284
     },
     {
      "time_utc": "2026-12-28T04:00Z",
-     "wave_m": 1.05,
-     "wave_lo_m": 0.96,
-     "wave_hi_m": 1.29,
-     "period_s": 13.7,
+     "wave_m": 1.18,
+     "wave_lo_m": 1.0,
+     "wave_hi_m": 1.43,
+     "period_s": 14.9,
      "tide_m": 0.07,
      "wind_kt": 2.6,
      "gust_kt": 4.3,
@@ -22402,9 +22249,10 @@
        "tier": "small"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 284
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 1.04,
@@ -24586,14 +24434,6 @@
    ],
    "observed": [
     {
-     "time_utc": "2026-12-24T02:00Z",
-     "wave_m": 0.8
-    },
-    {
-     "time_utc": "2026-12-24T03:00Z",
-     "wave_m": 0.7
-    },
-    {
      "time_utc": "2026-12-24T04:00Z",
      "wave_m": 0.7
     },
@@ -24780,6 +24620,14 @@
     {
      "time_utc": "2026-12-26T02:00Z",
      "wave_m": 0.95
+    },
+    {
+     "time_utc": "2026-12-26T03:00Z",
+     "wave_m": 0.95
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 1.0
     }
    ],
    "thresholds_ft": [
@@ -24812,45 +24660,41 @@
    },
    "scorecard": {
     "6h": {
-     "n": 223,
+     "n": 224,
      "mae_model": 0.107,
      "mae_persistence": 0.177,
      "bias_m": -0.014,
-     "in_range": 0.686
+     "in_range": 0.688
     },
     "12h": {
-     "n": 219,
+     "n": 220,
      "mae_model": 0.109,
      "mae_persistence": 0.27,
      "bias_m": 0.012,
-     "in_range": 0.712
-    },
-    "24h": {
-     "n": 210,
-     "mae_model": 0.12,
-     "mae_persistence": 0.429,
-     "bias_m": 0.017,
      "in_range": 0.714
     },
+    "24h": {
+     "n": 212,
+     "mae_model": 0.12,
+     "mae_persistence": 0.428,
+     "bias_m": 0.016,
+     "in_range": 0.717
+    },
     "48h": {
-     "n": 190,
+     "n": 192,
      "mae_model": 0.112,
-     "mae_persistence": 0.569,
-     "bias_m": 0.029,
-     "in_range": 0.874
+     "mae_persistence": 0.566,
+     "bias_m": 0.028,
+     "in_range": 0.875
     }
    },
    "bias_correction_m": {
     "6h": -0.01,
     "12h": 0.008,
-    "24h": 0.012,
-    "48h": 0.019
+    "24h": 0.011,
+    "48h": 0.018
    },
    "past_24h": [
-    {
-     "time_utc": "2026-12-24T04:00Z",
-     "wave_m": 0.74
-    },
     {
      "time_utc": "2026-12-24T05:00Z",
      "wave_m": 0.71
@@ -25010,6 +24854,14 @@
     {
      "time_utc": "2026-12-26T02:00Z",
      "wave_m": 0.9
+    },
+    {
+     "time_utc": "2026-12-26T03:00Z",
+     "wave_m": 0.93
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 0.96
     }
    ],
    "outlook": [
@@ -25252,7 +25104,7 @@
       "date": "2026-12-26",
       "tier": "small",
       "wave_ft": 3,
-      "period_s": 14,
+      "period_s": 16,
       "p_waves": 1.0,
       "swell_dir_deg": 286,
       "source": "buoy model"
@@ -25261,7 +25113,7 @@
       "date": "2026-12-27",
       "tier": "small",
       "wave_ft": 3,
-      "period_s": 14,
+      "period_s": 15,
       "p_waves": 1.0,
       "swell_dir_deg": 285,
       "source": "buoy model"
@@ -25720,41 +25572,20 @@
    "station": "46258",
    "name": "Mission Bay West, CA (Pacific Beach)",
    "stale": false,
-   "observed_utc": "2026-12-26T03:00Z",
+   "observed_utc": "2026-12-26T04:00Z",
    "now": {
     "wave_m": 1.7,
     "wave_ft": 5.6,
-    "period_s": 16.0,
+    "period_s": 17.0,
     "direction_deg": 285
    },
    "hours": [
     {
-     "time_utc": "2026-12-26T03:00Z",
+     "time_utc": "2026-12-26T04:00Z",
      "wave_m": 1.7,
      "wave_lo_m": 1.7,
      "wave_hi_m": 1.7,
-     "period_s": 16.0,
-     "tide_m": 0.05,
-     "wind_kt": 1.9,
-     "gust_kt": 9.7,
-     "wind_dir_deg": 360.0,
-     "spots": {
-      "pb_pier": {
-       "p_waves": 1.0,
-       "status": "waves",
-       "size": "good size",
-       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
-       "tier": "poor"
-      }
-     },
-     "swell_dir_deg": 285
-    },
-    {
-     "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 1.71,
-     "wave_lo_m": 1.68,
-     "wave_hi_m": 1.77,
-     "period_s": 16.2,
+     "period_s": 17.0,
      "tide_m": 0.45,
      "wind_kt": 2.1,
      "gust_kt": 8.4,
@@ -25768,14 +25599,14 @@
        "tier": "poor"
       }
      },
-     "swell_dir_deg": 288
+     "swell_dir_deg": 285
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 1.71,
-     "wave_lo_m": 1.65,
-     "wave_hi_m": 1.84,
-     "period_s": 16.4,
+     "wave_m": 1.7,
+     "wave_lo_m": 1.67,
+     "wave_hi_m": 1.77,
+     "period_s": 17.0,
      "tide_m": 0.82,
      "wind_kt": 2.8,
      "gust_kt": 7.2,
@@ -25793,10 +25624,10 @@
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.63,
-     "wave_hi_m": 1.91,
-     "period_s": 16.6,
+     "wave_m": 1.71,
+     "wave_lo_m": 1.65,
+     "wave_hi_m": 1.85,
+     "period_s": 17.0,
      "tide_m": 1.08,
      "wind_kt": 3.7,
      "gust_kt": 6.8,
@@ -25814,10 +25645,10 @@
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.61,
-     "wave_hi_m": 1.91,
-     "period_s": 16.6,
+     "wave_m": 1.71,
+     "wave_lo_m": 1.62,
+     "wave_hi_m": 1.92,
+     "period_s": 17.0,
      "tide_m": 1.19,
      "wind_kt": 4.5,
      "gust_kt": 7.6,
@@ -25835,10 +25666,10 @@
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 1.77,
+     "wave_m": 1.74,
      "wave_lo_m": 1.59,
-     "wave_hi_m": 1.9,
-     "period_s": 16.6,
+     "wave_hi_m": 1.93,
+     "period_s": 17.0,
      "tide_m": 1.14,
      "wind_kt": 4.9,
      "gust_kt": 8.9,
@@ -25856,10 +25687,10 @@
     },
     {
      "time_utc": "2026-12-26T09:00Z",
-     "wave_m": 1.79,
+     "wave_m": 1.76,
      "wave_lo_m": 1.57,
-     "wave_hi_m": 1.89,
-     "period_s": 16.6,
+     "wave_hi_m": 1.94,
+     "period_s": 17.0,
      "tide_m": 0.98,
      "wind_kt": 5.2,
      "gust_kt": 10.1,
@@ -25878,9 +25709,9 @@
     {
      "time_utc": "2026-12-26T10:00Z",
      "wave_m": 1.79,
-     "wave_lo_m": 1.58,
-     "wave_hi_m": 1.91,
-     "period_s": 16.6,
+     "wave_lo_m": 1.55,
+     "wave_hi_m": 1.95,
+     "period_s": 17.0,
      "tide_m": 0.79,
      "wind_kt": 5.2,
      "gust_kt": 10.5,
@@ -25898,10 +25729,10 @@
     },
     {
      "time_utc": "2026-12-26T11:00Z",
-     "wave_m": 1.79,
-     "wave_lo_m": 1.58,
-     "wave_hi_m": 1.94,
-     "period_s": 16.6,
+     "wave_m": 1.78,
+     "wave_lo_m": 1.55,
+     "wave_hi_m": 1.96,
+     "period_s": 16.9,
      "tide_m": 0.63,
      "wind_kt": 5.4,
      "gust_kt": 10.3,
@@ -25919,10 +25750,10 @@
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 1.79,
-     "wave_lo_m": 1.58,
+     "wave_m": 1.77,
+     "wave_lo_m": 1.56,
      "wave_hi_m": 1.96,
-     "period_s": 16.6,
+     "period_s": 16.9,
      "tide_m": 0.6,
      "wind_kt": 5.5,
      "gust_kt": 10.3,
@@ -25940,10 +25771,10 @@
     },
     {
      "time_utc": "2026-12-26T13:00Z",
-     "wave_m": 1.79,
-     "wave_lo_m": 1.59,
-     "wave_hi_m": 1.98,
-     "period_s": 16.6,
+     "wave_m": 1.77,
+     "wave_lo_m": 1.57,
+     "wave_hi_m": 1.97,
+     "period_s": 16.8,
      "tide_m": 0.7,
      "wind_kt": 5.6,
      "gust_kt": 10.3,
@@ -25961,10 +25792,10 @@
     },
     {
      "time_utc": "2026-12-26T14:00Z",
-     "wave_m": 1.79,
-     "wave_lo_m": 1.59,
-     "wave_hi_m": 2.0,
-     "period_s": 16.6,
+     "wave_m": 1.76,
+     "wave_lo_m": 1.57,
+     "wave_hi_m": 1.97,
+     "period_s": 16.8,
      "tide_m": 0.95,
      "wind_kt": 5.5,
      "gust_kt": 10.1,
@@ -25982,10 +25813,10 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 1.79,
-     "wave_lo_m": 1.59,
-     "wave_hi_m": 2.02,
-     "period_s": 16.6,
+     "wave_m": 1.75,
+     "wave_lo_m": 1.58,
+     "wave_hi_m": 1.98,
+     "period_s": 16.8,
      "tide_m": 1.29,
      "wind_kt": 5.1,
      "gust_kt": 9.9,
@@ -26003,10 +25834,10 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 1.79,
+     "wave_m": 1.74,
      "wave_lo_m": 1.58,
-     "wave_hi_m": 2.01,
-     "period_s": 16.5,
+     "wave_hi_m": 1.98,
+     "period_s": 16.7,
      "tide_m": 1.63,
      "wind_kt": 4.1,
      "gust_kt": 9.7,
@@ -26024,10 +25855,10 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 1.78,
+     "wave_m": 1.74,
      "wave_lo_m": 1.57,
-     "wave_hi_m": 1.99,
-     "period_s": 16.4,
+     "wave_hi_m": 1.97,
+     "period_s": 16.6,
      "tide_m": 1.89,
      "wind_kt": 3.1,
      "gust_kt": 9.3,
@@ -26045,10 +25876,10 @@
     },
     {
      "time_utc": "2026-12-26T18:00Z",
-     "wave_m": 1.78,
-     "wave_lo_m": 1.56,
-     "wave_hi_m": 1.97,
-     "period_s": 16.2,
+     "wave_m": 1.73,
+     "wave_lo_m": 1.55,
+     "wave_hi_m": 1.96,
+     "period_s": 16.5,
      "tide_m": 1.99,
      "wind_kt": 2.4,
      "gust_kt": 8.9,
@@ -26066,10 +25897,10 @@
     },
     {
      "time_utc": "2026-12-26T19:00Z",
-     "wave_m": 1.78,
-     "wave_lo_m": 1.55,
-     "wave_hi_m": 1.96,
-     "period_s": 16.1,
+     "wave_m": 1.73,
+     "wave_lo_m": 1.54,
+     "wave_hi_m": 1.94,
+     "period_s": 16.4,
      "tide_m": 1.89,
      "wind_kt": 1.5,
      "gust_kt": 8.4,
@@ -26087,10 +25918,10 @@
     },
     {
      "time_utc": "2026-12-26T20:00Z",
-     "wave_m": 1.77,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.94,
-     "period_s": 16.0,
+     "wave_m": 1.72,
+     "wave_lo_m": 1.52,
+     "wave_hi_m": 1.93,
+     "period_s": 16.3,
      "tide_m": 1.59,
      "wind_kt": 0.5,
      "gust_kt": 7.8,
@@ -26108,10 +25939,10 @@
     },
     {
      "time_utc": "2026-12-26T21:00Z",
-     "wave_m": 1.77,
-     "wave_lo_m": 1.53,
+     "wave_m": 1.72,
+     "wave_lo_m": 1.51,
      "wave_hi_m": 1.92,
-     "period_s": 15.8,
+     "period_s": 16.2,
      "tide_m": 1.14,
      "wind_kt": 1.6,
      "gust_kt": 7.6,
@@ -26129,10 +25960,10 @@
     },
     {
      "time_utc": "2026-12-26T22:00Z",
-     "wave_m": 1.76,
-     "wave_lo_m": 1.53,
+     "wave_m": 1.72,
+     "wave_lo_m": 1.49,
      "wave_hi_m": 1.9,
-     "period_s": 15.8,
+     "period_s": 16.1,
      "tide_m": 0.62,
      "wind_kt": 2.8,
      "gust_kt": 8.6,
@@ -26150,10 +25981,10 @@
     },
     {
      "time_utc": "2026-12-26T23:00Z",
-     "wave_m": 1.76,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.88,
-     "period_s": 15.7,
+     "wave_m": 1.7,
+     "wave_lo_m": 1.49,
+     "wave_hi_m": 1.89,
+     "period_s": 16.0,
      "tide_m": 0.13,
      "wind_kt": 3.6,
      "gust_kt": 9.7,
@@ -26171,10 +26002,10 @@
     },
     {
      "time_utc": "2026-12-27T00:00Z",
-     "wave_m": 1.76,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.86,
-     "period_s": 15.7,
+     "wave_m": 1.69,
+     "wave_lo_m": 1.48,
+     "wave_hi_m": 1.87,
+     "period_s": 15.9,
      "tide_m": -0.23,
      "wind_kt": 4.0,
      "gust_kt": 10.1,
@@ -26192,10 +26023,10 @@
     },
     {
      "time_utc": "2026-12-27T01:00Z",
-     "wave_m": 1.75,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.84,
-     "period_s": 15.6,
+     "wave_m": 1.68,
+     "wave_lo_m": 1.48,
+     "wave_hi_m": 1.85,
+     "period_s": 15.9,
      "tide_m": -0.4,
      "wind_kt": 3.6,
      "gust_kt": 8.2,
@@ -26213,10 +26044,10 @@
     },
     {
      "time_utc": "2026-12-27T02:00Z",
-     "wave_m": 1.75,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.82,
-     "period_s": 15.6,
+     "wave_m": 1.66,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.84,
+     "period_s": 15.8,
      "tide_m": -0.36,
      "wind_kt": 2.6,
      "gust_kt": 5.2,
@@ -26234,10 +26065,10 @@
     },
     {
      "time_utc": "2026-12-27T03:00Z",
-     "wave_m": 1.75,
-     "wave_lo_m": 1.55,
-     "wave_hi_m": 1.8,
-     "period_s": 15.5,
+     "wave_m": 1.65,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.82,
+     "period_s": 15.7,
      "tide_m": -0.13,
      "wind_kt": 2.1,
      "gust_kt": 3.3,
@@ -26255,10 +26086,10 @@
     },
     {
      "time_utc": "2026-12-27T04:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.55,
+     "wave_m": 1.64,
+     "wave_lo_m": 1.46,
      "wave_hi_m": 1.81,
-     "period_s": 15.5,
+     "period_s": 15.7,
      "tide_m": 0.21,
      "wind_kt": 1.6,
      "gust_kt": 3.1,
@@ -26276,10 +26107,10 @@
     },
     {
      "time_utc": "2026-12-27T05:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.54,
+     "wave_m": 1.64,
+     "wave_lo_m": 1.46,
      "wave_hi_m": 1.82,
-     "period_s": 15.4,
+     "period_s": 15.6,
      "tide_m": 0.6,
      "wind_kt": 1.6,
      "gust_kt": 3.9,
@@ -26297,10 +26128,10 @@
     },
     {
      "time_utc": "2026-12-27T06:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.54,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.46,
      "wave_hi_m": 1.83,
-     "period_s": 15.3,
+     "period_s": 15.6,
      "tide_m": 0.94,
      "wind_kt": 2.2,
      "gust_kt": 4.5,
@@ -26318,10 +26149,10 @@
     },
     {
      "time_utc": "2026-12-27T07:00Z",
-     "wave_m": 1.73,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.85,
-     "period_s": 15.3,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.46,
+     "wave_hi_m": 1.84,
+     "period_s": 15.5,
      "tide_m": 1.15,
      "wind_kt": 2.3,
      "gust_kt": 4.7,
@@ -26339,10 +26170,10 @@
     },
     {
      "time_utc": "2026-12-27T08:00Z",
-     "wave_m": 1.73,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.86,
-     "period_s": 15.2,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.85,
+     "period_s": 15.5,
      "tide_m": 1.22,
      "wind_kt": 2.4,
      "gust_kt": 4.7,
@@ -26360,10 +26191,10 @@
     },
     {
      "time_utc": "2026-12-27T09:00Z",
-     "wave_m": 1.73,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.87,
-     "period_s": 15.1,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.86,
+     "period_s": 15.4,
      "tide_m": 1.15,
      "wind_kt": 2.2,
      "gust_kt": 4.9,
@@ -26381,10 +26212,10 @@
     },
     {
      "time_utc": "2026-12-27T10:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.88,
-     "period_s": 15.1,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.87,
+     "period_s": 15.4,
      "tide_m": 0.98,
      "wind_kt": 2.3,
      "gust_kt": 5.2,
@@ -26402,10 +26233,10 @@
     },
     {
      "time_utc": "2026-12-27T11:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.89,
-     "period_s": 15.0,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.88,
+     "period_s": 15.3,
      "tide_m": 0.79,
      "wind_kt": 2.6,
      "gust_kt": 5.6,
@@ -26415,7 +26246,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26423,10 +26254,10 @@
     },
     {
      "time_utc": "2026-12-27T12:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.9,
-     "period_s": 14.9,
+     "wave_m": 1.63,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.89,
+     "period_s": 15.3,
      "tide_m": 0.65,
      "wind_kt": 3.0,
      "gust_kt": 6.2,
@@ -26436,7 +26267,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26444,10 +26275,10 @@
     },
     {
      "time_utc": "2026-12-27T13:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.52,
-     "wave_hi_m": 1.92,
-     "period_s": 14.9,
+     "wave_m": 1.62,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.9,
+     "period_s": 15.2,
      "tide_m": 0.61,
      "wind_kt": 3.5,
      "gust_kt": 6.8,
@@ -26457,7 +26288,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26465,10 +26296,10 @@
     },
     {
      "time_utc": "2026-12-27T14:00Z",
-     "wave_m": 1.71,
-     "wave_lo_m": 1.52,
-     "wave_hi_m": 1.93,
-     "period_s": 14.8,
+     "wave_m": 1.62,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.91,
+     "period_s": 15.2,
      "tide_m": 0.71,
      "wind_kt": 4.0,
      "gust_kt": 7.4,
@@ -26478,7 +26309,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26486,10 +26317,10 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 1.71,
-     "wave_lo_m": 1.52,
-     "wave_hi_m": 1.94,
-     "period_s": 14.7,
+     "wave_m": 1.62,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.92,
+     "period_s": 15.1,
      "tide_m": 0.93,
      "wind_kt": 4.2,
      "gust_kt": 8.0,
@@ -26499,7 +26330,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26507,10 +26338,10 @@
     },
     {
      "time_utc": "2026-12-27T16:00Z",
-     "wave_m": 1.71,
-     "wave_lo_m": 1.53,
-     "wave_hi_m": 1.95,
-     "period_s": 14.7,
+     "wave_m": 1.62,
+     "wave_lo_m": 1.47,
+     "wave_hi_m": 1.93,
+     "period_s": 15.1,
      "tide_m": 1.22,
      "wind_kt": 3.7,
      "gust_kt": 8.4,
@@ -26520,7 +26351,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26528,10 +26359,10 @@
     },
     {
      "time_utc": "2026-12-27T17:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.96,
-     "period_s": 14.7,
+     "wave_m": 1.64,
+     "wave_lo_m": 1.49,
+     "wave_hi_m": 1.94,
+     "period_s": 15.1,
      "tide_m": 1.52,
      "wind_kt": 3.3,
      "gust_kt": 8.7,
@@ -26541,7 +26372,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26549,10 +26380,10 @@
     },
     {
      "time_utc": "2026-12-27T18:00Z",
-     "wave_m": 1.72,
-     "wave_lo_m": 1.54,
-     "wave_hi_m": 1.97,
-     "period_s": 14.8,
+     "wave_m": 1.65,
+     "wave_lo_m": 1.5,
+     "wave_hi_m": 1.95,
+     "period_s": 15.1,
      "tide_m": 1.73,
      "wind_kt": 3.3,
      "gust_kt": 9.3,
@@ -26562,7 +26393,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26570,10 +26401,10 @@
     },
     {
      "time_utc": "2026-12-27T19:00Z",
-     "wave_m": 1.73,
-     "wave_lo_m": 1.55,
-     "wave_hi_m": 1.97,
-     "period_s": 14.8,
+     "wave_m": 1.67,
+     "wave_lo_m": 1.52,
+     "wave_hi_m": 1.96,
+     "period_s": 15.1,
      "tide_m": 1.79,
      "wind_kt": 3.5,
      "gust_kt": 10.3,
@@ -26583,7 +26414,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26591,10 +26422,10 @@
     },
     {
      "time_utc": "2026-12-27T20:00Z",
-     "wave_m": 1.73,
-     "wave_lo_m": 1.56,
-     "wave_hi_m": 1.98,
-     "period_s": 14.8,
+     "wave_m": 1.69,
+     "wave_lo_m": 1.53,
+     "wave_hi_m": 1.97,
+     "period_s": 15.1,
      "tide_m": 1.68,
      "wind_kt": 3.7,
      "gust_kt": 11.7,
@@ -26604,7 +26435,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": null,
+       "note": "very long period (15 s+): watch out, it's not always good",
        "tier": "good"
       }
      },
@@ -26612,10 +26443,10 @@
     },
     {
      "time_utc": "2026-12-27T21:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.57,
+     "wave_m": 1.7,
+     "wave_lo_m": 1.55,
      "wave_hi_m": 1.99,
-     "period_s": 14.8,
+     "period_s": 15.1,
      "tide_m": 1.39,
      "wind_kt": 4.3,
      "gust_kt": 12.4,
@@ -26625,7 +26456,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "gusty onshore wind (gusts 12 kt): choppy",
+       "note": "very long period (15 s+): watch out, it's not always good; gusty onshore wind (gusts 12 kt): choppy",
        "tier": "poor"
       }
      },
@@ -26633,10 +26464,10 @@
     },
     {
      "time_utc": "2026-12-27T22:00Z",
-     "wave_m": 1.74,
-     "wave_lo_m": 1.58,
+     "wave_m": 1.72,
+     "wave_lo_m": 1.56,
      "wave_hi_m": 2.0,
-     "period_s": 14.8,
+     "period_s": 15.1,
      "tide_m": 0.99,
      "wind_kt": 4.4,
      "gust_kt": 12.6,
@@ -26646,7 +26477,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "gusty onshore wind (gusts 13 kt): choppy",
+       "note": "very long period (15 s+): watch out, it's not always good; gusty onshore wind (gusts 13 kt): choppy",
        "tier": "poor"
       }
      },
@@ -26654,10 +26485,10 @@
     },
     {
      "time_utc": "2026-12-27T23:00Z",
-     "wave_m": 1.75,
+     "wave_m": 1.73,
      "wave_lo_m": 1.58,
      "wave_hi_m": 2.01,
-     "period_s": 14.8,
+     "period_s": 15.1,
      "tide_m": 0.54,
      "wind_kt": 4.6,
      "gust_kt": 12.2,
@@ -26667,7 +26498,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "gusty onshore wind (gusts 12 kt): choppy",
+       "note": "very long period (15 s+): watch out, it's not always good; gusty onshore wind (gusts 12 kt): choppy",
        "tier": "poor"
       }
      },
@@ -26678,7 +26509,7 @@
      "wave_m": 1.75,
      "wave_lo_m": 1.59,
      "wave_hi_m": 2.02,
-     "period_s": 14.9,
+     "period_s": 15.1,
      "tide_m": 0.14,
      "wind_kt": 4.1,
      "gust_kt": 11.3,
@@ -26688,7 +26519,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "still choppy from earlier onshore wind",
+       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
        "tier": "poor"
       }
      },
@@ -26696,10 +26527,10 @@
     },
     {
      "time_utc": "2026-12-28T01:00Z",
-     "wave_m": 1.76,
-     "wave_lo_m": 1.6,
+     "wave_m": 1.77,
+     "wave_lo_m": 1.61,
      "wave_hi_m": 2.03,
-     "period_s": 14.9,
+     "period_s": 15.1,
      "tide_m": -0.14,
      "wind_kt": 3.3,
      "gust_kt": 8.7,
@@ -26709,7 +26540,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "still choppy from earlier onshore wind",
+       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
        "tier": "poor"
       }
      },
@@ -26717,10 +26548,10 @@
     },
     {
      "time_utc": "2026-12-28T02:00Z",
-     "wave_m": 1.76,
-     "wave_lo_m": 1.61,
+     "wave_m": 1.78,
+     "wave_lo_m": 1.62,
      "wave_hi_m": 2.04,
-     "period_s": 14.9,
+     "period_s": 15.1,
      "tide_m": -0.25,
      "wind_kt": 2.4,
      "gust_kt": 5.6,
@@ -26730,7 +26561,7 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "still choppy from earlier onshore wind",
+       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
        "tier": "poor"
       }
      },
@@ -26738,10 +26569,10 @@
     },
     {
      "time_utc": "2026-12-28T03:00Z",
-     "wave_m": 1.77,
-     "wave_lo_m": 1.62,
+     "wave_m": 1.8,
+     "wave_lo_m": 1.64,
      "wave_hi_m": 2.05,
-     "period_s": 14.9,
+     "period_s": 15.1,
      "tide_m": -0.17,
      "wind_kt": 2.3,
      "gust_kt": 3.9,
@@ -26751,20 +26582,18 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "still choppy from earlier onshore wind",
+       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
        "tier": "poor"
       }
      },
      "swell_dir_deg": 284
-    }
-   ],
-   "hours_ext": [
+    },
     {
      "time_utc": "2026-12-28T04:00Z",
-     "wave_m": 1.86,
-     "wave_lo_m": 1.63,
-     "wave_hi_m": 1.99,
-     "period_s": 14.4,
+     "wave_m": 1.82,
+     "wave_lo_m": 1.65,
+     "wave_hi_m": 2.06,
+     "period_s": 15.1,
      "tide_m": 0.07,
      "wind_kt": 2.9,
      "gust_kt": 4.7,
@@ -26774,13 +26603,14 @@
        "p_waves": 1.0,
        "status": "waves",
        "size": "good size",
-       "note": "still choppy from earlier onshore wind",
+       "note": "very long period (15 s+): watch out, it's not always good; still choppy from earlier onshore wind",
        "tier": "poor"
       }
      },
-     "src": "outlook",
      "swell_dir_deg": 284
-    },
+    }
+   ],
+   "hours_ext": [
     {
      "time_utc": "2026-12-28T05:00Z",
      "wave_m": 1.87,
@@ -28962,10 +28792,6 @@
    ],
    "observed": [
     {
-     "time_utc": "2026-12-24T03:00Z",
-     "wave_m": 0.8
-    },
-    {
      "time_utc": "2026-12-24T04:00Z",
      "wave_m": 0.8
     },
@@ -29156,6 +28982,10 @@
     {
      "time_utc": "2026-12-26T03:00Z",
      "wave_m": 1.7
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 1.7
     }
    ],
    "thresholds_ft": [
@@ -29188,45 +29018,41 @@
    },
    "scorecard": {
     "6h": {
-     "n": 222,
-     "mae_model": 0.187,
+     "n": 223,
+     "mae_model": 0.186,
      "mae_persistence": 0.236,
-     "bias_m": 0.087,
-     "in_range": 0.55
+     "bias_m": 0.086,
+     "in_range": 0.552
     },
     "12h": {
-     "n": 217,
-     "mae_model": 0.245,
-     "mae_persistence": 0.389,
-     "bias_m": 0.174,
-     "in_range": 0.447
+     "n": 218,
+     "mae_model": 0.244,
+     "mae_persistence": 0.391,
+     "bias_m": 0.173,
+     "in_range": 0.45
     },
     "24h": {
-     "n": 208,
-     "mae_model": 0.266,
-     "mae_persistence": 0.609,
-     "bias_m": 0.184,
-     "in_range": 0.442
+     "n": 209,
+     "mae_model": 0.265,
+     "mae_persistence": 0.611,
+     "bias_m": 0.183,
+     "in_range": 0.445
     },
     "48h": {
-     "n": 189,
-     "mae_model": 0.236,
-     "mae_persistence": 0.791,
-     "bias_m": 0.156,
-     "in_range": 0.429
+     "n": 190,
+     "mae_model": 0.235,
+     "mae_persistence": 0.792,
+     "bias_m": 0.155,
+     "in_range": 0.432
     }
    },
    "bias_correction_m": {
-    "6h": 0.06,
+    "6h": 0.059,
     "12h": 0.119,
     "24h": 0.124,
     "48h": 0.102
    },
    "past_24h": [
-    {
-     "time_utc": "2026-12-24T04:00Z",
-     "wave_m": 1.09
-    },
     {
      "time_utc": "2026-12-24T05:00Z",
      "wave_m": 1.1
@@ -29382,6 +29208,10 @@
     {
      "time_utc": "2026-12-26T03:00Z",
      "wave_m": 1.75
+    },
+    {
+     "time_utc": "2026-12-26T04:00Z",
+     "wave_m": 1.72
     }
    ],
    "outlook": [
@@ -29632,7 +29462,7 @@
      {
       "date": "2026-12-27",
       "tier": "good",
-      "wave_ft": 6,
+      "wave_ft": 5,
       "period_s": 15,
       "p_waves": 1.0,
       "swell_dir_deg": 285,
@@ -30097,7 +29927,7 @@
     "wave_m": 0.8,
     "wave_ft": 2.6,
     "period_s": 13.0,
-    "direction_deg": 296
+    "direction_deg": 298
    },
    "hours": [
     {
@@ -30119,13 +29949,13 @@
        "tier": "poor"
       }
      },
-     "swell_dir_deg": 296
+     "swell_dir_deg": 298
     },
     {
      "time_utc": "2026-12-26T04:00Z",
-     "wave_m": 0.81,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 0.85,
+     "wave_m": 0.82,
+     "wave_lo_m": 0.79,
+     "wave_hi_m": 0.86,
      "period_s": 13.2,
      "tide_m": 0.45,
      "wind_kt": 2.1,
@@ -30144,9 +29974,9 @@
     },
     {
      "time_utc": "2026-12-26T05:00Z",
-     "wave_m": 0.81,
-     "wave_lo_m": 0.77,
-     "wave_hi_m": 0.9,
+     "wave_m": 0.84,
+     "wave_lo_m": 0.78,
+     "wave_hi_m": 0.91,
      "period_s": 13.4,
      "tide_m": 0.82,
      "wind_kt": 2.8,
@@ -30165,10 +29995,10 @@
     },
     {
      "time_utc": "2026-12-26T06:00Z",
-     "wave_m": 0.82,
-     "wave_lo_m": 0.75,
-     "wave_hi_m": 0.96,
-     "period_s": 13.5,
+     "wave_m": 0.85,
+     "wave_lo_m": 0.77,
+     "wave_hi_m": 0.97,
+     "period_s": 13.6,
      "tide_m": 1.08,
      "wind_kt": 3.7,
      "gust_kt": 6.8,
@@ -30186,9 +30016,9 @@
     },
     {
      "time_utc": "2026-12-26T07:00Z",
-     "wave_m": 0.84,
-     "wave_lo_m": 0.76,
-     "wave_hi_m": 0.97,
+     "wave_m": 0.86,
+     "wave_lo_m": 0.77,
+     "wave_hi_m": 0.98,
      "period_s": 13.7,
      "tide_m": 1.19,
      "wind_kt": 4.5,
@@ -30207,9 +30037,9 @@
     },
     {
      "time_utc": "2026-12-26T08:00Z",
-     "wave_m": 0.86,
-     "wave_lo_m": 0.76,
-     "wave_hi_m": 0.98,
+     "wave_m": 0.87,
+     "wave_lo_m": 0.77,
+     "wave_hi_m": 1.0,
      "period_s": 13.9,
      "tide_m": 1.14,
      "wind_kt": 4.9,
@@ -30217,7 +30047,7 @@
      "wind_dir_deg": 81.0,
      "spots": {
       "scripps": {
-       "p_waves": 0.97,
+       "p_waves": 0.98,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -30230,15 +30060,15 @@
      "time_utc": "2026-12-26T09:00Z",
      "wave_m": 0.88,
      "wave_lo_m": 0.77,
-     "wave_hi_m": 1.0,
-     "period_s": 14.0,
+     "wave_hi_m": 1.02,
+     "period_s": 14.1,
      "tide_m": 0.98,
      "wind_kt": 5.2,
      "gust_kt": 10.1,
      "wind_dir_deg": 75.0,
      "spots": {
       "scripps": {
-       "p_waves": 0.97,
+       "p_waves": 0.98,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -30249,17 +30079,17 @@
     },
     {
      "time_utc": "2026-12-26T10:00Z",
-     "wave_m": 0.88,
-     "wave_lo_m": 0.77,
-     "wave_hi_m": 1.01,
-     "period_s": 14.0,
+     "wave_m": 0.89,
+     "wave_lo_m": 0.78,
+     "wave_hi_m": 1.03,
+     "period_s": 14.1,
      "tide_m": 0.79,
      "wind_kt": 5.2,
      "gust_kt": 10.5,
      "wind_dir_deg": 63.0,
      "spots": {
       "scripps": {
-       "p_waves": 0.97,
+       "p_waves": 0.98,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -30270,10 +30100,10 @@
     },
     {
      "time_utc": "2026-12-26T11:00Z",
-     "wave_m": 0.89,
+     "wave_m": 0.9,
      "wave_lo_m": 0.78,
-     "wave_hi_m": 1.03,
-     "period_s": 14.0,
+     "wave_hi_m": 1.04,
+     "period_s": 14.1,
      "tide_m": 0.63,
      "wind_kt": 5.4,
      "gust_kt": 10.3,
@@ -30291,9 +30121,9 @@
     },
     {
      "time_utc": "2026-12-26T12:00Z",
-     "wave_m": 0.9,
+     "wave_m": 0.91,
      "wave_lo_m": 0.78,
-     "wave_hi_m": 1.04,
+     "wave_hi_m": 1.06,
      "period_s": 14.0,
      "tide_m": 0.6,
      "wind_kt": 5.5,
@@ -30314,7 +30144,7 @@
      "time_utc": "2026-12-26T13:00Z",
      "wave_m": 0.91,
      "wave_lo_m": 0.78,
-     "wave_hi_m": 1.06,
+     "wave_hi_m": 1.07,
      "period_s": 14.0,
      "tide_m": 0.7,
      "wind_kt": 5.6,
@@ -30322,7 +30152,7 @@
      "wind_dir_deg": 44.0,
      "spots": {
       "scripps": {
-       "p_waves": 0.98,
+       "p_waves": 0.99,
        "status": "waves",
        "size": "small",
        "note": null,
@@ -30334,7 +30164,7 @@
     {
      "time_utc": "2026-12-26T14:00Z",
      "wave_m": 0.92,
-     "wave_lo_m": 0.78,
+     "wave_lo_m": 0.79,
      "wave_hi_m": 1.08,
      "period_s": 14.0,
      "tide_m": 0.95,
@@ -30354,9 +30184,9 @@
     },
     {
      "time_utc": "2026-12-26T15:00Z",
-     "wave_m": 0.92,
+     "wave_m": 0.93,
      "wave_lo_m": 0.79,
-     "wave_hi_m": 1.09,
+     "wave_hi_m": 1.1,
      "period_s": 14.0,
      "tide_m": 1.29,
      "wind_kt": 5.1,
@@ -30375,7 +30205,7 @@
     },
     {
      "time_utc": "2026-12-26T16:00Z",
-     "wave_m": 0.92,
+     "wave_m": 0.93,
      "wave_lo_m": 0.79,
      "wave_hi_m": 1.09,
      "period_s": 14.1,
@@ -30396,7 +30226,7 @@
     },
     {
      "time_utc": "2026-12-26T17:00Z",
-     "wave_m": 0.92,
+     "wave_m": 0.93,
      "wave_lo_m": 0.8,
      "wave_hi_m": 1.09,
      "period_s": 14.2,
@@ -30545,7 +30375,7 @@
      "time_utc": "2026-12-27T00:00Z",
      "wave_m": 0.9,
      "wave_lo_m": 0.8,
-     "wave_hi_m": 1.05,
+     "wave_hi_m": 1.04,
      "period_s": 13.9,
      "tide_m": -0.23,
      "wind_kt": 4.0,
@@ -30586,8 +30416,8 @@
     {
      "time_utc": "2026-12-27T02:00Z",
      "wave_m": 0.89,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.02,
+     "wave_lo_m": 0.79,
+     "wave_hi_m": 1.01,
      "period_s": 13.4,
      "tide_m": -0.36,
      "wind_kt": 2.6,
@@ -30609,7 +30439,7 @@
      "wave_m": 0.89,
      "wave_lo_m": 0.78,
      "wave_hi_m": 1.0,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": -0.13,
      "wind_kt": 2.1,
      "gust_kt": 3.3,
@@ -30629,8 +30459,8 @@
      "time_utc": "2026-12-27T04:00Z",
      "wave_m": 0.89,
      "wave_lo_m": 0.78,
-     "wave_hi_m": 1.02,
-     "period_s": 13.2,
+     "wave_hi_m": 1.01,
+     "period_s": 13.1,
      "tide_m": 0.21,
      "wind_kt": 1.6,
      "gust_kt": 3.1,
@@ -30651,7 +30481,7 @@
      "wave_m": 0.9,
      "wave_lo_m": 0.78,
      "wave_hi_m": 1.03,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.6,
      "wind_kt": 1.6,
      "gust_kt": 3.9,
@@ -30670,9 +30500,9 @@
     {
      "time_utc": "2026-12-27T06:00Z",
      "wave_m": 0.9,
-     "wave_lo_m": 0.78,
-     "wave_hi_m": 1.05,
-     "period_s": 13.2,
+     "wave_lo_m": 0.79,
+     "wave_hi_m": 1.04,
+     "period_s": 13.1,
      "tide_m": 0.94,
      "wind_kt": 2.2,
      "gust_kt": 4.5,
@@ -30693,7 +30523,7 @@
      "wave_m": 0.91,
      "wave_lo_m": 0.79,
      "wave_hi_m": 1.06,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 1.15,
      "wind_kt": 2.3,
      "gust_kt": 4.7,
@@ -30714,7 +30544,7 @@
      "wave_m": 0.91,
      "wave_lo_m": 0.79,
      "wave_hi_m": 1.07,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 1.22,
      "wind_kt": 2.4,
      "gust_kt": 4.7,
@@ -30735,7 +30565,7 @@
      "wave_m": 0.92,
      "wave_lo_m": 0.79,
      "wave_hi_m": 1.09,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 1.15,
      "wind_kt": 2.2,
      "gust_kt": 4.9,
@@ -30756,7 +30586,7 @@
      "wave_m": 0.93,
      "wave_lo_m": 0.79,
      "wave_hi_m": 1.1,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.98,
      "wind_kt": 2.3,
      "gust_kt": 5.2,
@@ -30776,8 +30606,8 @@
      "time_utc": "2026-12-27T11:00Z",
      "wave_m": 0.93,
      "wave_lo_m": 0.8,
-     "wave_hi_m": 1.12,
-     "period_s": 13.2,
+     "wave_hi_m": 1.11,
+     "period_s": 13.1,
      "tide_m": 0.79,
      "wind_kt": 2.6,
      "gust_kt": 5.6,
@@ -30798,7 +30628,7 @@
      "wave_m": 0.94,
      "wave_lo_m": 0.8,
      "wave_hi_m": 1.13,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.65,
      "wind_kt": 3.0,
      "gust_kt": 6.2,
@@ -30819,7 +30649,7 @@
      "wave_m": 0.94,
      "wave_lo_m": 0.8,
      "wave_hi_m": 1.14,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.61,
      "wind_kt": 3.5,
      "gust_kt": 6.8,
@@ -30840,7 +30670,7 @@
      "wave_m": 0.95,
      "wave_lo_m": 0.8,
      "wave_hi_m": 1.16,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.71,
      "wind_kt": 4.0,
      "gust_kt": 7.4,
@@ -30858,10 +30688,10 @@
     },
     {
      "time_utc": "2026-12-27T15:00Z",
-     "wave_m": 0.96,
+     "wave_m": 0.95,
      "wave_lo_m": 0.81,
      "wave_hi_m": 1.17,
-     "period_s": 13.2,
+     "period_s": 13.1,
      "tide_m": 0.93,
      "wind_kt": 4.2,
      "gust_kt": 8.0,
@@ -30880,7 +30710,7 @@
     {
      "time_utc": "2026-12-27T16:00Z",
      "wave_m": 0.96,
-     "wave_lo_m": 0.81,
+     "wave_lo_m": 0.82,
      "wave_hi_m": 1.18,
      "period_s": 13.1,
      "tide_m": 1.22,
@@ -30901,9 +30731,9 @@
     {
      "time_utc": "2026-12-27T17:00Z",
      "wave_m": 0.97,
-     "wave_lo_m": 0.82,
-     "wave_hi_m": 1.19,
-     "period_s": 13.1,
+     "wave_lo_m": 0.83,
+     "wave_hi_m": 1.18,
+     "period_s": 13.0,
      "tide_m": 1.52,
      "wind_kt": 3.3,
      "gust_kt": 8.7,
@@ -31112,7 +30942,7 @@
      "time_utc": "2026-12-28T03:00Z",
      "wave_m": 1.06,
      "wave_lo_m": 0.92,
-     "wave_hi_m": 1.25,
+     "wave_hi_m": 1.26,
      "period_s": 12.5,
      "tide_m": -0.17,
      "wind_kt": 2.3,
@@ -33595,10 +33425,6 @@
     "48h": 0.076
    },
    "past_24h": [
-    {
-     "time_utc": "2026-12-24T04:00Z",
-     "wave_m": 0.85
-    },
     {
      "time_utc": "2026-12-24T05:00Z",
      "wave_m": 0.83
