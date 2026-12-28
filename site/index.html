@@ -93,6 +93,8 @@
          font-size: 13px; line-height: 1.25; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
   .tag.up { top: -50px; } .tag.down { top: -10px; } .tag.mid { top: -20px; }
   .tag.left { left: auto; right: 12px; }
+  .tag.drop { top: 38px; left: auto; right: -14px; }   /* hangs below its dot on a line, where dots are close together */
+  .tag.drop::before { content: ""; position: absolute; right: 11px; bottom: 100%; width: 2px; height: 33px; background: #fff; }
   .tag b { display: block; }
   .tag span { display: flex; align-items: center; gap: 4px; }
   .tag svg, .facts svg, #windnote svg { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; }
@@ -158,7 +160,7 @@
   .hrs { width: 100%; border-collapse: collapse; font-size: 13px; }
   .hrs td { padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: left; color: var(--text-primary); white-space: nowrap; }
   .hrs td:last-child { text-align: right; color: var(--text-secondary); }
-  .hrs tr.top td { background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .hrs tr.bestrow td { background: color-mix(in srgb, var(--good) 12%, transparent); }
   .hrs .pill { font-size: 11px; padding: 1px 7px; }
   .hrs td.swc { padding-right: 6px; }
   .hrs .sw { display: inline; white-space: nowrap; }
@@ -534,7 +536,7 @@ function renderDay(data, key, date) {
     const sp = h.spots[key], w = windFor(h, key), ft = h.wave_m * FT;
     const wind = w.wind_kt == null ? "–" : `${Math.round(w.wind_kt)} kt ${w.wind_dir_deg == null ? "" : compass(w.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
-    return `<tr class="${inBest(h) ? "top" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
+    return `<tr class="${inBest(h) ? "bestrow" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
   el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
     <div class="best ${best ? "" : "none"}">${bestText}</div>
@@ -599,14 +601,15 @@ function render(data) {
 // ---- Map: the first screen ----
 // side: where the label sits by its dot, so neighbors don't cover each other.
 const PLACES = {
-  elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "left mid" },
+  elwha: { at: [48.151, -123.566], label: "Elwha", side: "down" }, crescent: { at: [48.163, -123.722], label: "Crescent", side: "drop" },
+  twin: { at: [48.166, -123.948], label: "Twin", side: "left mid" },
   jordan: { at: [48.421, -124.056], label: "Jordan River", side: "up" }, sombrio: { at: [48.502, -124.300], label: "Sombrio", side: "left up" },
   hobuck: { at: [48.330, -124.667], label: "Neah Bay", side: "left down" }, lapush: { at: [47.902, -124.634], label: "La Push", side: "left down" },
   westport: { at: [46.905, -124.128], label: "Westport" },
   tamarack: { at: [33.147, -117.346], label: "Tamarack" }, scripps: { at: [32.867, -117.257], label: "Scripps", side: "up" }, pb_pier: { at: [32.796, -117.258], label: "PB Pier" },
 };
 const REGIONS = {
-  north: { label: "Washington & BC", spots: ["elwha", "crescent", "jordan", "sombrio", "hobuck", "lapush", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
+  north: { label: "Washington & BC", spots: ["elwha", "crescent", "twin", "jordan", "sombrio", "hobuck", "lapush", "westport"], bounds: [[45.9, -127.9], [49.7, -119.1]] },
   south: { label: "San Diego", spots: ["tamarack", "scripps", "pb_pier"], bounds: [[32.31, -118.59], [33.79, -116.41]] },
 };
 let map = null, pins = {}, region = "north", picked = null, mapData = null, moved = false;   // moved: they touched the map, so stop re-framing it

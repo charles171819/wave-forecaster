@@ -107,3 +107,10 @@ def test_verify_score_and_correction():
     corr = verify.correction({"24h": sc})
     assert 0 < corr[24] < 0.2 and corr[6] == 0.0  # shrunk; no data at 6 h
     assert verify.correction({"24h": dict(sc, n=10)})[24] == 0.0  # too few
+
+
+def test_twin_rivers_works_on_the_dec_27_swell():
+    from waveforecaster.spots import SPOTS, size_label
+    twin = SPOTS["twin"]
+    assert twin.has_waves(0.65, 13.0, 300) and size_label(0.65, twin, 13.0) == "good size"
+    assert not twin.has_waves(1.0, 14.0, 240)

@@ -80,6 +80,22 @@ SPOTS: dict[str, Spot] = {
         notes=["Beach break. Biggest at high tide; with a lot of swell at high tide "
                "the biggest sets close out."],
     ),
+    # Charlie (Dec 27): really good, probably after noon, when the buoy read 2.0-2.3 ft, 12-14 s, ~300 deg.
+    # So it's rated good from 2 ft. That's one session; period and direction are borrowed from Elwha
+    # and Crescent. All of it is a guess until more sessions tune it.
+    "twin": Spot(
+        key="twin",
+        name="Twin Rivers",
+        station="46267",    # nearest buoy, ~17 miles further into the strait
+        kind="point",
+        min_period_s=7.0,
+        min_height_m=0.5,
+        good_height_m=0.6,
+        swell_dir_range=(270, 360),
+        offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
+        notes=["River mouth west of Joyce. Surf guides say low to mid tide is best. The size and "
+               "direction limits are a first guess until your sessions tune them."],
+    ),
     "jordan": Spot(
         key="jordan",
         name="Jordan River",
