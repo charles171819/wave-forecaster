@@ -267,6 +267,9 @@ function swellArrow(deg, key, data, withText = true) {
   return `<span class="sw ${cls}" title="${tip}"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path transform="rotate(${(deg + 180) % 360})" d="M0,-7 L5,1 L1.6,1 L1.6,7 L-1.6,7 L-1.6,1 L-5,1 Z"/></svg>${withText === "short" ? `${deg}°` : withText ? `${deg}° ${compass(deg)}` : ""}</span>`;
 }
 
+// Today's rating covers the whole day. Anything that looks ahead uses what's left of it.
+const tierLeft = d => d.left_tier || d.tier;
+
 // The single best spot-day in the next week: highest rating, then most likely, then soonest.
 function bestBet(data) {
   const today = ymd(new Date().toISOString());
@@ -274,8 +277,8 @@ function bestBet(data) {
   Object.keys(data.spots).forEach(key => {
     const b = data.buoys[data.spots[key].station]; if (!b) return;
     (b.days[key] || []).slice(0, 8).forEach(d => {
-      if (d.date < today || !["good", "small"].includes(d.tier)) return;
-      const score = [RANK[d.tier], d.p_waves ?? 0.5, -Date.parse(d.date)];
+      if (d.date < today || !["good", "small"].includes(tierLeft(d))) return;
+      const score = [RANK[tierLeft(d)], d.p_waves ?? 0.5, -Date.parse(d.date)];
       if (!best || score[0] > best.score[0] || (score[0] === best.score[0] && (score[1] > best.score[1] + 0.05 ||
           (Math.abs(score[1] - best.score[1]) <= 0.05 && score[2] > best.score[2])))) best = { key, d, score };
     });
@@ -288,7 +291,7 @@ function bestBet(data) {
   const day = localDate(d.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
   return `<a class="bestbet" href="#${key}" data-key="${key}" data-date="${d.date}"><div class="lbl">Best bet this week</div>
     <div class="big">${s.name} · ${day}</div>
-    <div class="meta"><span class="pill t-${d.tier}">${TIER[d.tier]}</span>${when ? `<span>${when}</span>` : ""}<span>${d.wave_ft} ft @ ${d.period_s} s</span>${swellArrow(d.swell_dir_deg, key, data)}${d.p_waves == null ? "" : `<span>${pct(d.p_waves)} chance of waves</span>`}</div></a>`;
+    <div class="meta"><span class="pill t-${tierLeft(d)}">${TIER[tierLeft(d)]}</span>${when ? `<span>${when}</span>` : ""}<span>${d.wave_ft} ft @ ${d.period_s} s</span>${swellArrow(d.swell_dir_deg, key, data)}${d.p_waves == null ? "" : `<span>${pct(d.p_waves)} chance of waves</span>`}</div></a>`;
 }
 
 const timeRange = w => `${hourLabel(w.start.time_utc)}–${hourLabel(new Date(new Date(w.end.time_utc).getTime() + 3600e3).toISOString())}`;
@@ -296,7 +299,7 @@ const timeRange = w => `${hourLabel(w.start.time_utc)}–${hourLabel(new Date(ne
 // The first day rated good, skipping today once its daylight is over.
 function nextGoodDay(buoy, key) {
   const now = new Date().toISOString(), today = ymd(now), dark = hourNum(now) > DAY_TO;
-  return (buoy.days[key] || []).find(d => d.tier === "good" && (dark ? d.date > today : d.date >= today));
+  return (buoy.days[key] || []).find(d => tierLeft(d) === "good" && (dark ? d.date > today : d.date >= today));
 }
 
 function nextGoodText(data, key) {
@@ -521,7 +524,7 @@ function tideChart(b, date, best) {
 
 function renderDay(data, key, date) {
   const s = data.spots[key], b = data.buoys[s.station];
-  const rows = [...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === date);
+  const rows = [...(b.hours_past || []), ...b.hours, ...(b.hours_ext || [])].filter(h => ymd(h.time_utc) === date);
   const el = document.getElementById(`dv-${key}`); if (!el) return;
   document.querySelectorAll(`details.spot[data-key="${key}"] .d`).forEach(d => d.classList.toggle("sel", d.dataset.date === date));
   const title = localDate(date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
