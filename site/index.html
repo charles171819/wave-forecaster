@@ -388,7 +388,7 @@ function deep(data, key) {
     <div class="chart-wrap"><svg id="chart-${key}" role="img" aria-label="Observed and forecast wave height"></svg><div class="tip" id="tip-${key}"></div></div>
     <div class="legend"><span><i style="background:var(--observed)"></i>Observed</span><span><i style="background:var(--series-1)"></i>Forecast</span><span><i style="background:var(--band)"></i>80% range</span><span><i style="background:none;border-top:2px dashed var(--series-1);height:0;width:14px;vertical-align:3px"></i>Forecast made 24 h earlier</span><span>Gray dashed: thresholds</span></div>
     ${scoreText(b)}
-    <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.</div>
+    <div class="note">${s.notes.join(" ")} Waves = buoy ${s.min_ft} ft+ with ${s.min_period_s}+ s period; good at ${s.good_ft} ft+.${s.good_by_chance ? " A day can rate good while the size shown is smaller, because the forecast often runs low on good days." : ""}</div>
   </div>`;
 }
 

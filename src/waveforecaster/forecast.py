@@ -64,6 +64,9 @@ def predict(station: str, row: pd.Series, ec: pd.DataFrame | None = None,
         for key in (s.key for s in spots_for(station)):
             clf = _load(station, f"xgb_waves_{key}_{hz}h.json", xgb.XGBClassifier)
             rec[f"p_{key}"] = float(clf.predict_proba(X)[0, 1])
+            if SPOTS[key].good_chance is not None:
+                clf = _load(station, f"xgb_good_{key}_{hz}h.json", xgb.XGBClassifier)
+                rec[f"g_{key}"] = float(clf.predict_proba(X)[0, 1])
         out.append(rec)
     return pd.DataFrame(out)
 
@@ -126,12 +129,15 @@ def count_earlier_today(days: list[dict], buoy: dict, key: str) -> None:
     day = next((d for d in days if d["date"] == str(today)), None)
     if day is None:
         return
-    best, h = _held([h for _, h in past] + [h for t, h in daylight(buoy["hours"]) if t.date() == today], key)
-    if best > RANK[day["tier"]]:
-        day.update(left_tier=day["tier"], tier=next(k for k, v in RANK.items() if v == best),
-                   wave_ft=round(h["wave_m"] * M_TO_FT), period_s=round(h["period_s"]),
-                   p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=h.get("swell_dir_deg"),
-                   source="buoy model")
+    ahead = [h for t, h in daylight(buoy["hours"]) if t.date() == today]
+    best, h = _held([h for _, h in past] + ahead, key)
+    name = {v: k for k, v in RANK.items()}
+    left = name[_held(ahead, key)[0]] if ahead else "flat"  # daylight is over
+    day.update(tier=name[best], wave_ft=round(h["wave_m"] * M_TO_FT), period_s=round(h["period_s"]),
+               p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=h.get("swell_dir_deg"),
+               source="buoy model")
+    if left != day["tier"]:
+        day["left_tier"] = left
 
 
 def spot_days(buoy: dict, key: str) -> list[dict]:
@@ -184,6 +190,17 @@ def status(p: float) -> str:
     return "waves" if p >= WAVES_P else "maybe" if p >= MAYBE_P else "flat"
 
 
+def by_chance(st: str, size: str, g: float | None, cutoff: float | None) -> tuple[str, str]:
+    """Status and size from the chance of a good hour, where the spot has a cut-off for it.
+
+    The median size is a cautious guess that rarely reaches "good" on the days that turn out good."""
+    if cutoff is None or g is None or np.isnan(g):
+        return st, size
+    if g >= cutoff:
+        return "waves", size if size == "big" else "good size"
+    return st, "small" if size in ("good size", "big") else size
+
+
 def wind_at(winds: pd.DataFrame | None, t: pd.Timestamp) -> tuple:
     """Wind speed, direction and gusts at hour `t`."""
     w = winds.loc[t] if winds is not None and t in winds.index else None
@@ -193,7 +210,8 @@ def wind_at(winds: pd.DataFrame | None, t: pd.Timestamp) -> tuple:
     return kt, direction, gust
 
 
-def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=None) -> list[dict]:
+def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=None,
+                 outlook_rows: bool = False) -> list[dict]:
     """One record per hour: waves, wind, tide and each spot's rating.
 
     `spot_winds` maps a spot key to its own wind, for spots far from the station's wind point."""
@@ -215,7 +233,8 @@ def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=
             leftover = (wind.leftover_chop(spot_wind, t, *limits)
                         and not wind.strong_onshore(wind_kt, wind_dir, gust_kt, *limits))
             p = float(np.clip(g[f"p_{spot.key}"], 0, 1))
-            st = status(p)
+            st, size = by_chance(status(p), size_label(g["mid"], spot, g["period"]), g.get(f"g_{spot.key}"),
+                                 spot.good_chance_outlook if outlook_rows else spot.good_chance)
             # Strong east wind blowing out of the strait kills the swell: downgrade a level.
             if wind.strong_east(wind_kt, wind_dir):
                 st = {"waves": "maybe", "maybe": "flat"}.get(st, st)
@@ -223,8 +242,7 @@ def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=
                 "p_waves": round(p, 2), "status": st,
                 # If waves are likely but the median size is under the threshold, call it small.
                 "size": too_big(spot, g["mid"], g["period"],
-                                (lambda z: "small" if z == "flat" and st == "waves" else z)(
-                                    size_label(g["mid"], spot, g["period"]))),
+                                "small" if size == "flat" and st == "waves" else size),
                 "note": "; ".join(n for n in (tide_note(spot, g["mid"], tide_m),
                                               period_note(g["period"]),
                                               wind.wind_note(wind_kt, wind_dir, gust_kt, *limits),
@@ -278,7 +296,8 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
     obs_p = float(recent_p.median()) if len(recent_p) else float(row.get("t_dominant_period_s", np.nan))
     obs_dir = float(np.rad2deg(np.arctan2(row["t_wave_dir_deg_sin"], row["t_wave_dir_deg_cos"])) % 360)
     zero = {"h": 0, "lo": obs_h, "mid": obs_h, "hi": obs_h, "period": obs_p,
-            **{f"p_{s.key}": float(s.has_waves(obs_h, obs_p, obs_dir)) for s in spots}}
+            **{f"p_{s.key}": float(s.has_waves(obs_h, obs_p, obs_dir)) for s in spots},
+            **{f"g_{s.key}": float(s.is_good(obs_h, obs_p, obs_dir)) for s in spots if s.good_chance is not None}}
     grid = pd.concat([pd.DataFrame([zero]), preds]).set_index("h")
     grid = grid.reindex(range(0, max(HORIZONS) + 1)).interpolate()
     grid.index = [now_hour + pd.Timedelta(hours=h) for h in grid.index]
@@ -359,7 +378,7 @@ def outlook_hours(station: str, om: pd.DataFrame | None, after: pd.Timestamp, sp
     for s in spots:  # outlook may lack a classifier: fall back to the rule on the median
         if f"p_{s.key}" not in grid:
             grid[f"p_{s.key}"] = s.has_waves(grid["mid"], grid["period"], 300).astype(float)
-    recs = hour_records(grid, spots, tide, winds, tide_range, spot_winds)
+    recs = hour_records(grid, spots, tide, winds, tide_range, spot_winds, outlook_rows=True)
     for r in recs:
         r["src"] = "outlook"
     return recs
@@ -390,6 +409,9 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
                 possible = bool(s.has_waves(best["hi"], best["period"], 300))
                 st = "waves" if likely else "maybe" if possible else "flat"
             size = size_label(best["mid"], s, best["period"])
+            if f"g_{s.key}" in g:  # two hours in a row, like the hourly days
+                best_g = float(g[f"g_{s.key}"].rolling(2, min_periods=1).min().max())
+                st, size = by_chance(st, size, best_g, s.good_chance_outlook)
             rec["spots"][s.key] = {"status": st,
                                    "size": too_big(s, best["mid"], best["period"],
                                                    "small" if st == "waves" and size == "flat" else size),
@@ -477,6 +499,7 @@ def build() -> dict:
                       "min_ft": round(s.min_height_m * M_TO_FT),
                       "good_ft": round(s.good_height_m * M_TO_FT),
                       "min_period_s": s.min_period_s,
+                      "good_by_chance": s.good_chance is not None,
                       "high_tide_best": k in HIGH_TIDE_BEST,
                       "dir_range": list(s.swell_dir_range) if s.swell_dir_range else None}
                   for k, s in SPOTS.items()},

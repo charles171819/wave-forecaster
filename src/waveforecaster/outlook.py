@@ -153,6 +153,16 @@ def train(station: str, buoy_hourly: pd.DataFrame, models_dir, om: pd.DataFrame 
         metrics[f"{spot.key}_mean_prob"] = round(float(prob.mean()), 3)
         metrics[f"{spot.key}_accuracy"] = round(float(((prob > 0.5) == yte).mean()), 3)
         clf.save_model(models_dir / f"outlook_waves_{spot.key}.json")
+        if spot.good_chance_outlook is not None:
+            def good(d):
+                return spot.is_good(d["wave_height_m"], d["dominant_period_s"], d["wave_dir"]).astype(int)
+            gclf = xgb.XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=4,
+                                     subsample=0.8, colsample_bytree=0.8, n_jobs=-1)
+            gclf.fit(ctr[cols], good(ctr))
+            called, gte = gclf.predict_proba(cte[cols])[:, 1] >= spot.good_chance_outlook, good(cte)
+            metrics[f"{spot.key}_good_caught"] = round(float(called[gte == 1].mean()), 3)
+            metrics[f"{spot.key}_good_right"] = round(float(gte[called].mean()), 3)
+            gclf.save_model(models_dir / f"outlook_good_{spot.key}.json")
     hmodel.save_model(models_dir / "outlook_wvht.json")
     pmodel.save_model(models_dir / "outlook_period.json")
     (models_dir / "outlook_features.json").write_text(json.dumps(cols))
@@ -171,9 +181,10 @@ def predict(station: str, models_dir, om: pd.DataFrame) -> pd.DataFrame:
     from .spots import spots_for
 
     for spot in spots_for(station):
-        path = models_dir / f"outlook_waves_{spot.key}.json"
-        if path.exists():
-            clf = xgb.XGBClassifier()
-            clf.load_model(path)
-            out[f"p_{spot.key}"] = clf.predict_proba(X)[:, 1]
+        for name, col in (("waves", f"p_{spot.key}"), ("good", f"g_{spot.key}")):
+            path = models_dir / f"outlook_{name}_{spot.key}.json"
+            if path.exists() and (name == "waves" or spot.good_chance_outlook is not None):
+                clf = xgb.XGBClassifier()
+                clf.load_model(path)
+                out[col] = clf.predict_proba(X)[:, 1]
     return out

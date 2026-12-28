@@ -39,6 +39,10 @@ class Spot:
     max_wind_kt: float = 10.0       # sustained wind that ruins it, unless offshore
     max_gust_kt: float = 12.0       # onshore gusts that ruin it
     chop_is_poor: bool = False      # open coast: short-period swell still breaks, just messy
+    # Call it good once the modelled chance of a good hour reaches this. None: go by the median size,
+    # which runs low on big days. Picked on Jul 2023-Dec 2024, checked on 2025 onward.
+    good_chance: float | None = None
+    good_chance_outlook: float | None = None    # same, past the 2-day buoy model
     notes: list[str] = field(default_factory=list)
 
     def has_waves(self, height, period, direction=None) -> np.ndarray:
@@ -51,6 +55,12 @@ class Spot:
             ok &= (d >= lo) & (d < hi)
         return ok
 
+    def is_good(self, height, period, direction=None) -> np.ndarray:
+        """Vectorised rule: True where the spot should be properly good (before wind)."""
+        return (self.has_waves(height, period, direction)
+                & (np.asarray(height, float) >= self.good_height_m)
+                & (np.asarray(period, float) >= self.good_period_s))
+
 
 SPOTS: dict[str, Spot] = {
     "elwha": Spot(
@@ -62,6 +72,8 @@ SPOTS: dict[str, Spot] = {
         min_height_m=0.6,
         good_height_m=0.9,
         swell_dir_range=(270, 360),
+        good_chance=0.25,
+        good_chance_outlook=0.25,
         offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
         notes=["Point break. Only works with swell from 270° or higher."],
     ),
@@ -74,6 +86,8 @@ SPOTS: dict[str, Spot] = {
         swell_dir_range=(270, 360),  # Charlie Dec 13: 3 ft from 255° did not work
         min_height_m=0.6,
         good_height_m=0.9,
+        good_chance=0.25,
+        good_chance_outlook=0.25,
         tide_notes=True,
         big_height_m=1.0,   # session 2026-12-05: big sets closed out at ~3.3 ft, high tide
         offshore_dir_range=(135, 225),
@@ -91,6 +105,7 @@ SPOTS: dict[str, Spot] = {
         min_period_s=7.0,
         min_height_m=0.5,
         good_height_m=0.6,
+        good_chance=0.3,    # not in the outlook: there it added more false alarms than good days
         swell_dir_range=(270, 360),
         offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
         notes=["River mouth west of Joyce. Surf guides say low to mid tide is best. The size and "

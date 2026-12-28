@@ -162,6 +162,9 @@ NOAA tides + ECMWF wind (NWS backup)───► spot rules (spots.py) ◄──
 | Scripps Pier | beach | 46254 | ≥ 1.6 ft, ≥ 8 s, nearshore buoy (first guess) |
 | Sombrio | beach | 46087 | under 7 ft = not worth it, ≥ 7 ft = small, ≥ 8 ft and ≥ 10 s = good; swell from 265° to 315° only |
 
+Elwha, Crescent and Twin rate good once the modelled chance of a good hour reaches 25–30%,
+because the median height runs low on big days. Other spots go by the median height.
+
 Rules live in [`spots.py`](src/waveforecaster/spots.py) and are checked against a
 session log ([`data/sessions.csv`](data/sessions.csv)).
 
