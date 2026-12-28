@@ -152,6 +152,7 @@ NOAA tides + ECMWF wind (NWS backup)───► spot rules (spots.py) ◄──
 |---|---|---|---|
 | Elwha River mouth | point | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ |
 | Crescent Beach | beach | 46267 | ≥ 2 ft, ≥ 7 s period, swell from 270°+ (tide notes: biggest at high tide, big swell + high tide closes out) |
+| Twin Rivers | point | 46267 | ≥ 1.6 ft, ≥ 7 s period, swell from 270°+, good from 2 ft (first guess from one session) |
 | Jordan River | point | 46087 | ≥ 8 ft, ≥ 9 s period |
 | Neah Bay (Hobuck Beach) | beach | 46087 | ≥ 3 ft, ≥ 8 s, any direction; poor from 7 kt of wind unless offshore; "too big" over ~500 kJ (size and wind limits are first guesses) |
 | La Push (First Beach) | beach | 46041 | ≥ 3 ft, ≥ 8 s, south swell only (160–235°); "too big" over ~500 kJ (size and direction limits are first guesses) |

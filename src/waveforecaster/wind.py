@@ -16,6 +16,7 @@ import requests
 # NWS forecast grid cells near each target buoy's spots (same keys as POINTS).
 GRIDPOINTS = {
     "46267": "SEW/91,102",  # Port Angeles / Elwha / Crescent
+    "twin": "SEW/79,105",   # Twin Rivers, west of Joyce
     "46087": "SEW/61,118",  # Neah Bay, across the strait from Sombrio and Jordan River
     "46041": "SEW/55,97",   # First Beach, La Push
     "hobuck": "SEW/58,118",  # Hobuck Beach, on the open coast
@@ -49,6 +50,7 @@ def _expand(values: list[dict], scale: float = 1.0) -> pd.Series:
 # (by its key) too far from the others to share their wind.
 POINTS = {
     "46267": (48.16, -123.68),  # between Elwha and Crescent
+    "twin": (48.17, -123.95),   # Twin Rivers, west of Joyce
     "46087": (48.45, -124.20),  # Jordan River / Sombrio side of the strait
     "46041": (47.90, -124.64),  # First Beach, La Push
     "hobuck": (48.33, -124.68),  # Hobuck Beach, on the open coast
