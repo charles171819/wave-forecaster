@@ -33,7 +33,7 @@ def find_good(forecast: dict, today: date) -> list[dict]:
         for key, days in b["days"].items():
             for d in days:
                 day = date.fromisoformat(d["date"])
-                if d["tier"] != "good" or day < today:
+                if d.get("left_tier", d["tier"]) != "good" or day < today:
                     continue
                 confirmed = d["source"] == "buoy model"
                 if not confirmed and day > today + timedelta(days=OUTLOOK_DAYS):

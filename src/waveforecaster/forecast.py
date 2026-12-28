@@ -104,6 +104,36 @@ STALE_AFTER_H = 6   # hours without a wave reading before we stop trusting the b
 HIGH_TIDE_BEST = {"crescent", "westport"}   # Charlie: both are best around high tide
 
 
+def _held(hs: list[dict], key: str) -> tuple[int, dict]:
+    """Best level reached by two hours in a row (or the single hour if only one), and when."""
+    ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
+    held = [min(a, b) for a, b in zip(ranks, ranks[1:])] or ranks
+    best = max(held)
+    return best, hs[held.index(best)]
+
+
+def count_earlier_today(days: list[dict], buoy: dict, key: str) -> None:
+    """Rate today by the whole day, so a great morning still shows as good in the evening.
+
+    What the rest of the day looks like stays in "left_tier", for anything that looks ahead."""
+    def daylight(rows):
+        return [(t, h) for h in rows
+                if 7 <= (t := pd.Timestamp(h["time_utc"]).tz_convert(LOCAL_TZ)).hour <= 17]
+    past = daylight(buoy.get("hours_past", []))
+    if not past:
+        return
+    today = past[0][0].date()
+    day = next((d for d in days if d["date"] == str(today)), None)
+    if day is None:
+        return
+    best, h = _held([h for _, h in past] + [h for t, h in daylight(buoy["hours"]) if t.date() == today], key)
+    if best > RANK[day["tier"]]:
+        day.update(left_tier=day["tier"], tier=next(k for k, v in RANK.items() if v == best),
+                   wave_ft=round(h["wave_m"] * M_TO_FT), period_s=round(h["period_s"]),
+                   p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=h.get("swell_dir_deg"),
+                   source="buoy model")
+
+
 def spot_days(buoy: dict, key: str) -> list[dict]:
     """Best tier per local day from the hourly ratings (model ~2 days, outlook hours to day 7),
     then the daily outlook for days beyond that.
@@ -126,12 +156,7 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
             by_day.setdefault(d, []).append(h)
     days: dict = {}
     for d, hs in by_day.items():
-        ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
-        # best level reached by two consecutive hours (or the single hour if only one)
-        held = [min(a, b) for a, b in zip(ranks, ranks[1:])] or ranks
-        best_rank = max(held)
-        i = held.index(best_rank)
-        h = hs[i]
+        best_rank, h = _held(hs, key)
         tr = next(k for k, v in RANK.items() if v == best_rank)
         # chance of waves: best probability held for 2 daylight hours in a row
         ps = [h["spots"][key].get("p_waves") for h in hs]
@@ -150,7 +175,9 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
                                                            height_m=o["wave_m"]),
                            "wave_ft": round(o["wave_m"] * M_TO_FT), "period_s": round(o["period_s"]),
                            "source": "outlook"}
-    return [days[d] for d in sorted(days)]
+    out = [days[d] for d in sorted(days)]
+    count_earlier_today(out, buoy, key)
+    return out
 
 
 def status(p: float) -> str:
@@ -215,6 +242,25 @@ def hour_records(grid: pd.DataFrame, spots, tide, winds, tide_range, spot_winds=
     return hours
 
 
+def earlier_today(obs: pd.DataFrame, now_hour: pd.Timestamp, spots, tide, winds, tide_range,
+                  spot_winds=None) -> list[dict]:
+    """Hourly records for today's hours before `now_hour`, rated from what the buoy measured."""
+    start = pd.Timestamp.now(tz=LOCAL_TZ).normalize().tz_convert("UTC") + pd.Timedelta(hours=5)
+    period = obs["dominant_period_s"].rolling(3, min_periods=1).median()
+    direction = np.rad2deg(np.arctan2(obs["wave_dir_deg_sin"], obs["wave_dir_deg_cos"])) % 360
+    seen = pd.DataFrame({"mid": obs["wave_height_m"], "period": period, "dir": direction})
+    seen = seen[(seen.index >= start) & (seen.index < now_hour)].dropna()
+    if seen.empty:
+        return []
+    grid = seen.assign(lo=seen["mid"], hi=seen["mid"],
+                       **{f"p_{s.key}": s.has_waves(seen["mid"], seen["period"], seen["dir"]).astype(float)
+                          for s in spots})
+    recs = hour_records(grid, spots, tide, winds, tide_range, spot_winds)
+    for r, d in zip(recs, seen["dir"]):
+        r["swell_dir_deg"] = int(round(d)) % 360
+    return recs
+
+
 def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
                   winds: pd.DataFrame | None = None, om: pd.DataFrame | None = None,
                   tide_range: dict | None = None, spot_winds: dict | None = None) -> dict:
@@ -268,6 +314,8 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
             hours_ext = [h for h in allh if pd.Timestamp(h["time_utc"]) > cut]
             raw = []
 
+    past = [] if stale else earlier_today(hourly[station], now_hour, spots, tide, winds, tide_range, spot_winds)
+
     recent = hourly[station]["wave_height_m"].loc[now_hour - pd.Timedelta(hours=48):now_hour].dropna()
     metrics = json.loads((REPO_ROOT / "reports" / f"metrics_{station}.json").read_text())["horizons"]
     return {
@@ -277,6 +325,7 @@ def buoy_forecast(station: str, hourly: dict, tide: pd.Series | None,
         "now": {"wave_m": round(obs_h, 2), "wave_ft": round(obs_h * M_TO_FT, 1),
                 "period_s": None if np.isnan(obs_p) else obs_p, "direction_deg": round(obs_dir)},
         "hours": hours,
+        "hours_past": past,  # today so far, as measured
         # Hourly beyond the 48 h buoy model, from the ECMWF-based outlook (days 3-7).
         "hours_ext": hours_ext,
         "observed": [{"time_utc": t.strftime("%Y-%m-%dT%H:%MZ"), "wave_m": round(v, 2)}
