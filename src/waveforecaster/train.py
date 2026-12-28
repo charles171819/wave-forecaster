@@ -132,7 +132,7 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
         # Per-spot "will there be waves?" classifiers, labelled by each spot's rules.
         pdata = data.dropna(subset=[f"y_period_{hz}h", f"y_dir_{hz}h"])
         ptrain, ptest = pdata[pdata.index < TEST_START], pdata[pdata.index >= TEST_START]
-        spot_models = {}
+        spot_models, good_models = {}, {}
         for spot in spots:
             def label(d):
                 return spot.has_waves(d[y_col], d[f"y_period_{hz}h"], d[f"y_dir_{hz}h"]).astype(int)
@@ -151,6 +151,18 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             r[f"{spot.key}_accuracy"] = round(float(((prob > 0.5) == yte).mean()), 3)
             r[f"{spot.key}_accuracy_persistence"] = round(float((now_lab == yte).mean()), 3)
             spot_models[spot.key] = clf
+            if spot.good_chance is not None:
+                def good(d):
+                    return spot.is_good(d[y_col], d[f"y_period_{hz}h"], d[f"y_dir_{hz}h"]).astype(int)
+                gclf = xgb.XGBClassifier(n_estimators=200, learning_rate=0.08, max_depth=5,
+                                         tree_method="hist", n_jobs=-1)
+                gclf.fit(ptrain[feats_all], good(ptrain))
+                gprob, gte = gclf.predict_proba(ptest[feats_all])[:, 1], good(ptest)
+                called = gprob >= spot.good_chance
+                r[f"{spot.key}_good_auc"] = round(float(roc_auc_score(gte, gprob)), 3) if len(np.unique(gte)) > 1 else None
+                r[f"{spot.key}_good_caught"] = round(float(called[gte == 1].mean()), 3)
+                r[f"{spot.key}_good_right"] = round(float(gte[called].mean()), 3)
+                good_models[spot.key] = gclf
 
         # Dominant period forecast (median), shown in the forecast output.
         per_model = xgb.XGBRegressor(objective="reg:absoluteerror", n_estimators=200,
@@ -173,6 +185,8 @@ def run(df: pd.DataFrame | None = None, save: bool = True, target: str = TARGET_
             per_model.save_model(models_dir / f"xgb_period_{hz}h.json")
             for key, clf in spot_models.items():
                 clf.save_model(models_dir / f"xgb_waves_{key}_{hz}h.json")
+            for key, clf in good_models.items():
+                clf.save_model(models_dir / f"xgb_good_{key}_{hz}h.json")
             if hz == 24:
                 imp = pd.Series(model.feature_importances_, index=feats_all).sort_values(ascending=False)
                 results["top_features_24h"] = imp.head(10).round(4).to_dict()

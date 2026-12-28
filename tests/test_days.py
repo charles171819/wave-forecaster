@@ -29,3 +29,22 @@ def test_one_good_hour_or_night_hours_do_not_count():
     days = _today("small")
     count_earlier_today(days, {"hours_past": _hours(["good", "good", "good", "small"], 5), "hours": _hours(["small"], 9)}, "elwha")
     assert days[0]["tier"] == "small" and "left_tier" not in days[0]
+
+
+def test_good_goes_by_chance_where_the_spot_says_so():
+    from waveforecaster.forecast import by_chance
+    from waveforecaster.spots import SPOTS
+    elwha, jordan = SPOTS["elwha"], SPOTS["jordan"]
+    cut = elwha.good_chance
+    assert by_chance("maybe", "small", 0.3, cut) == ("waves", "good size")
+    assert by_chance("waves", "good size", 0.1, cut) == ("waves", "small")
+    assert by_chance("flat", "flat", 0.0, cut) == ("flat", "flat")
+    assert by_chance("waves", "good size", None, cut) == ("waves", "good size")
+    assert by_chance("waves", "small", 0.9, jordan.good_chance) == ("waves", "small")
+    assert elwha.is_good(1.0, 14, 300) and not elwha.is_good(0.7, 14, 300) and not elwha.is_good(1.0, 8, 300)
+
+
+def test_a_day_that_is_over_is_not_ahead():
+    days = _today("good")  # the outlook can still call today good after dark
+    count_earlier_today(days, {"hours_past": _hours(["good"] * 11, 7), "hours": _hours(["good"], 18)}, "elwha")
+    assert (days[0]["tier"], days[0]["left_tier"], days[0]["wave_ft"]) == ("good", "flat", 3)
