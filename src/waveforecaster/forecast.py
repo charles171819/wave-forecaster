@@ -107,6 +107,11 @@ STALE_AFTER_H = 6   # hours without a wave reading before we stop trusting the b
 HIGH_TIDE_BEST = {"crescent", "westport"}   # Charlie: both are best around high tide
 
 
+def swell_dir(h: dict, key: str) -> int | None:
+    """The swell direction this spot is rated on: its own where it has one, else the station's."""
+    return h["spots"][key].get("swell_dir_deg", h.get("swell_dir_deg"))
+
+
 def _held(hs: list[dict], key: str) -> tuple[int, dict]:
     """Best level reached by two hours in a row (or the single hour if only one), and when."""
     ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
@@ -134,7 +139,7 @@ def count_earlier_today(days: list[dict], buoy: dict, key: str) -> None:
     name = {v: k for k, v in RANK.items()}
     left = name[_held(ahead, key)[0]] if ahead else "flat"  # daylight is over
     day.update(tier=name[best], wave_ft=round(h["wave_m"] * M_TO_FT), period_s=round(h["period_s"]),
-               p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=h.get("swell_dir_deg"),
+               p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=swell_dir(h, key),
                source="buoy model")
     if left != day["tier"]:
         day["left_tier"] = left
@@ -171,14 +176,16 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
                    "period_s": round(h["period_s"]),
                    "p_waves": None if p_day is None else round(p_day, 2),
-                   "swell_dir_deg": h.get("swell_dir_deg"),
+                   "swell_dir_deg": swell_dir(h, key),
                    "source": "outlook" if d not in model_days or h.get("src") == "outlook" else "buoy model"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
             continue
         sp = o["spots"][key]
-        days[o["date"]] = {"date": o["date"], "tier": tier(sp["status"], sp["size"], spot=SPOTS[key],
-                                                           height_m=o["wave_m"]),
+        t = tier(sp["status"], sp["size"], spot=SPOTS[key], height_m=o["wave_m"])
+        if t != "flat" and SPOTS[key].wrong_coast_swell(o.get("coast_dir_deg")):
+            t = "poor"
+        days[o["date"]] = {"date": o["date"], "tier": t,
                            "wave_ft": round(o["wave_m"] * M_TO_FT), "period_s": round(o["period_s"]),
                            "source": "outlook"}
     out = [days[d] for d in sorted(days)]
@@ -395,7 +402,9 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
         if d < today:
             continue
         best = g.loc[g["mid"].idxmax()]
-        rec = {"date": str(d), "wave_m": round(float(best["mid"]), 2),
+        coast = pd.to_numeric(om["wave_direction"], errors="coerce").get(best.name.tz_convert("UTC"))
+        rec = {"date": str(d), "coast_dir_deg": None if pd.isna(coast) else int(round(coast)) % 360,
+               "wave_m": round(float(best["mid"]), 2),
                "wave_lo_m": round(float(best["lo"]), 2), "wave_hi_m": round(float(best["hi"]), 2),
                "period_s": round(float(best["period"]), 1),
                "best_hour_local": best.name.strftime("%-I %p").lower(), "spots": {}}
@@ -429,16 +438,26 @@ def add_swell_dir(buoy: dict, om: pd.DataFrame | None) -> None:
         d = pd.to_numeric(om["wave_direction"], errors="coerce")
         d.index = pd.to_datetime(d.index, utc=True)
         d = d.dropna()
+
+    def coast(h):
+        if d is None or not len(d):
+            return None
+        t = pd.Timestamp(h["time_utc"])
+        j = d.index.get_indexer([t], method="nearest")[0]
+        return int(round(float(d.iloc[j]))) % 360 if abs(d.index[j] - t) <= pd.Timedelta(hours=2) else None
+
     now_dir = None if buoy.get("stale") else (buoy.get("now") or {}).get("direction_deg")
     for i, h in enumerate(buoy["hours"] + buoy.get("hours_ext", [])):
-        v = None
-        if i == 0 and now_dir is not None:
-            v = now_dir
-        elif d is not None and len(d):
-            j = d.index.get_indexer([pd.Timestamp(h["time_utc"])], method="nearest")[0]
-            if abs(d.index[j] - pd.Timestamp(h["time_utc"])) <= pd.Timedelta(hours=2):
-                v = d.iloc[j]
-        h["swell_dir_deg"] = None if v is None or pd.isna(v) else int(round(float(v)))
+        h["swell_dir_deg"] = now_dir if i == 0 and now_dir is not None else coast(h)
+    for h in buoy.get("hours_past", []) + buoy["hours"] + buoy.get("hours_ext", []):
+        for key, sp in h["spots"].items():
+            if SPOTS[key].coast_dir_range is None or (v := coast(h)) is None:
+                continue
+            sp["swell_dir_deg"] = v
+            if sp["tier"] != "flat" and SPOTS[key].wrong_coast_swell(v):
+                sp["tier"] = "poor"
+                sp["note"] = "; ".join(filter(None, [f"swell from {v}° on the coast misses this spot",
+                                                     sp.get("note")]))
 
 
 def build() -> dict:
