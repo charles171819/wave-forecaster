@@ -31,7 +31,7 @@ class Spot:
     min_period_s: float = 9.0       # below this it is mostly wind chop, not swell
     good_period_s: float = 10.0     # shorter-period swell stays "small" however big the buoy reads
     swell_dir_range: tuple[float, float] | None = None  # degrees, [lo, hi)
-    # Same, for ECMWF's swell direction out on the coast. The 46267 buoy reads ~300 deg on nearly any
+    # Same, for the swell direction out on the coast. The 46267 buoy reads ~300 deg on nearly any
     # swell, because waves bend on their way down the strait, so its own direction can't tell them apart.
     coast_dir_range: tuple[float, float] | None = None
     tide_notes: bool = False        # beach break: high tide = bigger, but closes out when big
@@ -117,7 +117,7 @@ SPOTS: dict[str, Spot] = {
         good_height_m=0.6,
         good_chance=0.3,    # not in the outlook: there it added more false alarms than good days
         swell_dir_range=(270, 360),
-        coast_dir_range=(270, 360),     # Charlie Dec 31: needs 270 deg, 253 deg wasn't working
+        coast_dir_range=(270, 360),     # Charlie Dec 31: needs 270 deg
         offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
         notes=["River mouth west of Joyce. Only works with swell from 270° or higher out on the coast. "
                "Surf guides say low to mid tide is best. The size limits are a first guess until your "

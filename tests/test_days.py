@@ -1,4 +1,5 @@
 """Today's rating covers the whole day, not only the hours still left."""
+import numpy as np
 import pandas as pd
 
 from waveforecaster.alerts import find_good
@@ -67,3 +68,17 @@ def test_twin_needs_270_swell_out_on_the_coast():
         b = buoy()
         add_swell_dir(b, source)
         assert spot_days(b, "twin")[0]["tier"] == "good"
+
+
+def test_coast_direction_follows_the_coast_buoy():
+    from waveforecaster.forecast import coast_direction
+    t = pd.date_range("2027-01-01 00:00", periods=72, freq="h", tz="UTC")
+    om = pd.DataFrame({"wave_direction": 260.0}, index=t)
+    rad = np.deg2rad(284)
+    seen = pd.DataFrame({"dominant_period_s": 15.0, "wave_dir_deg_sin": np.sin(rad), "wave_dir_deg_cos": np.cos(rad)},
+                        index=t[:12])
+    d = coast_direction(om, seen, 14)
+    assert round(d.iloc[11]) == 284 and 274 < d.iloc[18] < 284 and abs(d.iloc[-1] - 274) < 0.5
+    assert (coast_direction(om, None, 14) == 274).all()
+    assert (coast_direction(om, seen.assign(dominant_period_s=5.0), 14) == 274).all()  # wind chop: ignored
+    assert coast_direction(om.assign(wave_direction=355.0), None, 14).iloc[0] == 9
