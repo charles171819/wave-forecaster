@@ -337,6 +337,9 @@ const pct = p => `${Math.round(p * 10) * 10}%`;   // round to 10s: the model isn
 const windFor = (h, key) => "wind_kt" in h.spots[key] ? h.spots[key] : h;
 
 // "Now" = the forecast hour closest to the current time (buoys can report late).
+// Swell direction a spot is rated on: its own (out on the coast) where it has one, else the hour's.
+const swellFor = (h, key) => h.spots[key].swell_dir_deg ?? h.swell_dir_deg;
+
 function nowHour(b) {
   const t = Date.now();
   return b.hours.reduce((a, h) => Math.abs(new Date(h.time_utc) - t) < Math.abs(new Date(a.time_utc) - t) ? h : a);
@@ -354,7 +357,7 @@ function quick(data, key) {
   return `${photo}<div class="row1"><span class="name">${s.name}<span class="chev">›</span></span><span class="pill t-${now}">${TIER[now]} now</span></div>
     ${b.stale ? `<div class="stale">Buoy ${b.station} wave sensor offline since ${fmt(b.observed_utc, { weekday: "short", hour: "numeric" })}: forecast uses the ECMWF wave model only, so it's less certain.</div>` : ""}
     ${nextGoodText(data, key)}
-    <div class="next">${[nextText(b, key), !b.stale && b.now && b.now.direction_deg != null ? `Swell ${swellArrow(b.now.direction_deg, key, data)}` : ""].filter(Boolean).join(" · ")}</div><div class="week">${week}</div>`;
+    <div class="next">${[nextText(b, key), !b.stale && b.now && b.now.direction_deg != null ? `Swell ${swellArrow(b.hours[0].spots[key].swell_dir_deg ?? b.now.direction_deg, key, data)}` : ""].filter(Boolean).join(" · ")}</div><div class="week">${week}</div>`;
 }
 
 function deep(data, key) {
@@ -539,7 +542,7 @@ function renderDay(data, key, date) {
     const sp = h.spots[key], w = windFor(h, key), ft = h.wave_m * FT;
     const wind = w.wind_kt == null ? "–" : `${Math.round(w.wind_kt)} kt ${w.wind_dir_deg == null ? "" : compass(w.wind_dir_deg)}`;
     const tide = h.tide_m == null ? "" : `${(h.tide_m * FT).toFixed(1)} ft`;
-    return `<tr class="${inBest(h) ? "bestrow" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(h.swell_dir_deg, key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
+    return `<tr class="${inBest(h) ? "bestrow" : ""}"><td>${hourLabel(h.time_utc)}</td><td><span class="pill t-${sp.tier}">${TIER[sp.tier]}</span>${sp.p_waves == null ? "" : `<span class="pct">${pct(sp.p_waves)}</span>`}</td><td>${ft.toFixed(1)} ft · ${Math.round(h.period_s)} s</td><td class="swc">${swellArrow(swellFor(h, key), key, data, "short")}</td><td>${wind}</td><td>${tide}</td></tr>`;
   }).join("");
   el.innerHTML = `<h3>${title}${fromOutlook ? ' <span class="src">· from the ECMWF outlook, less certain</span>' : ""}</h3>
     <div class="best ${best ? "" : "none"}">${bestText}</div>
@@ -669,8 +672,8 @@ function drawPins(data) {
   Object.keys(PLACES).filter(k => data.spots[k]).forEach(key => {
     const h = nowHour(data.buoys[data.spots[key].station]), tier = h.spots[key].tier, w = windFor(h, key), place = PLACES[key];
     const wind = w.wind_kt == null ? "" : `<span>${WIND_ICON}${headingArrow(w.wind_dir_deg)}${Math.round(w.wind_kt)} kt</span>`;
-    const swell = h.swell_dir_deg == null ? "" : `<span>${SWELL_ICON}${headingArrow(h.swell_dir_deg)}${h.swell_dir_deg}°</span>`;
-    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`) + (h.swell_dir_deg == null ? "" : `, swell from ${compass(h.swell_dir_deg)}`);
+    const swell = swellFor(h, key) == null ? "" : `<span>${SWELL_ICON}${headingArrow(swellFor(h, key))}${swellFor(h, key)}°</span>`;
+    const title = `${data.spots[key].name}: ${TIER[tier]} now` + (w.wind_kt == null ? "" : `, wind ${windText(w)}`) + (swellFor(h, key) == null ? "" : `, swell from ${compass(swellFor(h, key))}`);
     pins[key] = L.marker(place.at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: `spotpin p-${tier}${key === picked ? " sel" : ""}`, iconSize: [0, 0],
       html: `<div class="tag ${place.side || ""}"><b>${place.label} · ${TIER[tier]}</b>${wind}${swell}</div>` }) })
       .on("click", () => pick(key)).addTo(map);
@@ -693,7 +696,7 @@ function pick(key) {
   el.innerHTML = `<div class="row1"><span class="name">${mapData.spots[key].name}</span><span class="pill t-${tier}">${TIER[tier]} now</span></div>
     ${nextGoodText(mapData, key)}
     ${w.wind_kt == null ? "" : `<div class="facts">Wind ${headingArrow(w.wind_dir_deg)} ${windText(w)} (${hourLabel(h.time_utc)} forecast)</div>`}
-    ${h.swell_dir_deg == null ? "" : `<div class="facts">Swell ${headingArrow(h.swell_dir_deg)} from ${compass(h.swell_dir_deg)} (${h.swell_dir_deg}°), ${Math.round(h.wave_m * FT)} ft @ ${Math.round(h.period_s)} s at the buoy</div>`}
+    ${swellFor(h, key) == null ? "" : `<div class="facts">Swell ${headingArrow(swellFor(h, key))} from ${compass(swellFor(h, key))} (${swellFor(h, key)}°), ${Math.round(h.wave_m * FT)} ft @ ${Math.round(h.period_s)} s at the buoy</div>`}
     <div class="acts"><a class="btn main" href="#${key}">Full forecast</a><button class="btn" type="button">Close</button></div>`;
   el.querySelector("button").addEventListener("click", () => pick(null));
 }

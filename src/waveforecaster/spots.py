@@ -31,6 +31,9 @@ class Spot:
     min_period_s: float = 9.0       # below this it is mostly wind chop, not swell
     good_period_s: float = 10.0     # shorter-period swell stays "small" however big the buoy reads
     swell_dir_range: tuple[float, float] | None = None  # degrees, [lo, hi)
+    # Same, for the swell direction out on the coast. The 46267 buoy reads ~300 deg on nearly any
+    # swell, because waves bend on their way down the strait, so its own direction can't tell them apart.
+    coast_dir_range: tuple[float, float] | None = None
     tide_notes: bool = False        # beach break: high tide = bigger, but closes out when big
     big_height_m: float | None = None
     max_energy_kj: float | None = None          # above this it's too much for the spot
@@ -54,6 +57,13 @@ class Spot:
             d = np.asarray(direction, float) % 360
             ok &= (d >= lo) & (d < hi)
         return ok
+
+    def wrong_coast_swell(self, direction) -> bool:
+        """True where the swell out on the coast comes from a direction that misses this spot."""
+        if self.coast_dir_range is None or direction is None or np.isnan(direction):
+            return False
+        lo, hi = self.coast_dir_range
+        return not lo <= direction % 360 < hi
 
     def is_good(self, height, period, direction=None) -> np.ndarray:
         """Vectorised rule: True where the spot should be properly good (before wind)."""
@@ -107,9 +117,11 @@ SPOTS: dict[str, Spot] = {
         good_height_m=0.6,
         good_chance=0.3,    # not in the outlook: there it added more false alarms than good days
         swell_dir_range=(270, 360),
+        coast_dir_range=(270, 360),     # Charlie Dec 31: needs 270 deg
         offshore_dir_range=(135, 225),  # faces north: southerly wind is offshore
-        notes=["River mouth west of Joyce. Surf guides say low to mid tide is best. The size and "
-               "direction limits are a first guess until your sessions tune them."],
+        notes=["River mouth west of Joyce. Only works with swell from 270° or higher out on the coast. "
+               "Surf guides say low to mid tide is best. The size limits are a first guess until your "
+               "sessions tune them."],
     ),
     "jordan": Spot(
         key="jordan",

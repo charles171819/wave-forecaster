@@ -1,4 +1,5 @@
 """Today's rating covers the whole day, not only the hours still left."""
+import numpy as np
 import pandas as pd
 
 from waveforecaster.alerts import find_good
@@ -48,3 +49,36 @@ def test_a_day_that_is_over_is_not_ahead():
     days = _today("good")  # the outlook can still call today good after dark
     count_earlier_today(days, {"hours_past": _hours(["good"] * 11, 7), "hours": _hours(["good"], 18)}, "elwha")
     assert (days[0]["tier"], days[0]["left_tier"], days[0]["wave_ft"]) == ("good", "flat", 3)
+
+
+def test_twin_needs_270_swell_out_on_the_coast():
+    from waveforecaster.forecast import add_swell_dir, spot_days
+    t0 = pd.Timestamp("2026-12-31 08:00", tz=LOCAL_TZ).tz_convert("UTC")
+    def buoy():
+        return {"now": {"direction_deg": 300}, "hours_past": [], "hours": [
+            {"time_utc": (t0 + pd.Timedelta(hours=i)).strftime("%Y-%m-%dT%H:%MZ"), "wave_m": 0.7, "period_s": 13.0,
+             "spots": {k: {"tier": "good", "p_waves": 1.0} for k in ("twin", "elwha")}} for i in range(4)]}
+    def om(deg):
+        return pd.DataFrame({"wave_direction": deg}, index=pd.date_range(t0, periods=4, freq="h"))
+    b = buoy()
+    add_swell_dir(b, om(253))   # the buoy itself still reads 300
+    assert spot_days(b, "twin")[0]["tier"] == "poor" and spot_days(b, "twin")[0]["swell_dir_deg"] == 253
+    assert spot_days(b, "elwha")[0]["tier"] == "good" and b["hours"][0]["swell_dir_deg"] == 300
+    for source in (om(270), None):  # no coast direction: keep the buoy-based rating
+        b = buoy()
+        add_swell_dir(b, source)
+        assert spot_days(b, "twin")[0]["tier"] == "good"
+
+
+def test_coast_direction_follows_the_coast_buoy():
+    from waveforecaster.forecast import coast_direction
+    t = pd.date_range("2027-01-01 00:00", periods=72, freq="h", tz="UTC")
+    om = pd.DataFrame({"wave_direction": 260.0}, index=t)
+    rad = np.deg2rad(284)
+    seen = pd.DataFrame({"dominant_period_s": 15.0, "wave_dir_deg_sin": np.sin(rad), "wave_dir_deg_cos": np.cos(rad)},
+                        index=t[:12])
+    d = coast_direction(om, seen, 14)
+    assert round(d.iloc[11]) == 284 and 274 < d.iloc[18] < 284 and abs(d.iloc[-1] - 274) < 0.5
+    assert (coast_direction(om, None, 14) == 274).all()
+    assert (coast_direction(om, seen.assign(dominant_period_s=5.0), 14) == 274).all()  # wind chop: ignored
+    assert coast_direction(om.assign(wave_direction=355.0), None, 14).iloc[0] == 9

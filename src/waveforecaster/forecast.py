@@ -107,6 +107,11 @@ STALE_AFTER_H = 6   # hours without a wave reading before we stop trusting the b
 HIGH_TIDE_BEST = {"crescent", "westport"}   # Charlie: both are best around high tide
 
 
+def swell_dir(h: dict, key: str) -> int | None:
+    """The swell direction this spot is rated on: its own where it has one, else the station's."""
+    return h["spots"][key].get("swell_dir_deg", h.get("swell_dir_deg"))
+
+
 def _held(hs: list[dict], key: str) -> tuple[int, dict]:
     """Best level reached by two hours in a row (or the single hour if only one), and when."""
     ranks = [RANK[h["spots"][key]["tier"]] for h in hs]
@@ -134,7 +139,7 @@ def count_earlier_today(days: list[dict], buoy: dict, key: str) -> None:
     name = {v: k for k, v in RANK.items()}
     left = name[_held(ahead, key)[0]] if ahead else "flat"  # daylight is over
     day.update(tier=name[best], wave_ft=round(h["wave_m"] * M_TO_FT), period_s=round(h["period_s"]),
-               p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=h.get("swell_dir_deg"),
+               p_waves=h["spots"][key].get("p_waves"), swell_dir_deg=swell_dir(h, key),
                source="buoy model")
     if left != day["tier"]:
         day["left_tier"] = left
@@ -171,14 +176,16 @@ def spot_days(buoy: dict, key: str) -> list[dict]:
         days[d] = {"date": d, "tier": tr, "wave_ft": round(h["wave_m"] * M_TO_FT),
                    "period_s": round(h["period_s"]),
                    "p_waves": None if p_day is None else round(p_day, 2),
-                   "swell_dir_deg": h.get("swell_dir_deg"),
+                   "swell_dir_deg": swell_dir(h, key),
                    "source": "outlook" if d not in model_days or h.get("src") == "outlook" else "buoy model"}
     for o in buoy.get("outlook", []):
         if o["date"] in days:
             continue
         sp = o["spots"][key]
-        days[o["date"]] = {"date": o["date"], "tier": tier(sp["status"], sp["size"], spot=SPOTS[key],
-                                                           height_m=o["wave_m"]),
+        t = tier(sp["status"], sp["size"], spot=SPOTS[key], height_m=o["wave_m"])
+        if t != "flat" and SPOTS[key].wrong_coast_swell(o.get("coast_dir_deg")):
+            t = "poor"
+        days[o["date"]] = {"date": o["date"], "tier": t,
                            "wave_ft": round(o["wave_m"] * M_TO_FT), "period_s": round(o["period_s"]),
                            "source": "outlook"}
     out = [days[d] for d in sorted(days)]
@@ -395,7 +402,9 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
         if d < today:
             continue
         best = g.loc[g["mid"].idxmax()]
-        rec = {"date": str(d), "wave_m": round(float(best["mid"]), 2),
+        coast = pd.to_numeric(om["wave_direction"], errors="coerce").get(best.name.tz_convert("UTC"))
+        rec = {"date": str(d), "coast_dir_deg": None if pd.isna(coast) else int(round(coast)) % 360,
+               "wave_m": round(float(best["mid"]), 2),
                "wave_lo_m": round(float(best["lo"]), 2), "wave_hi_m": round(float(best["hi"]), 2),
                "period_s": round(float(best["period"]), 1),
                "best_hour_local": best.name.strftime("%-I %p").lower(), "spots": {}}
@@ -421,24 +430,64 @@ def daily_outlook(station: str, spots, om: pd.DataFrame) -> list[dict]:
     return out
 
 
-def add_swell_dir(buoy: dict, om: pd.DataFrame | None) -> None:
+# ECMWF's swell direction reads this many degrees south of what buoy 46041 measures, by forecast point
+# (median for Oct-Mar swell since March 2024; it is within a few degrees of that every winter).
+COAST_TURN = {(48.5, -125.0): 14, (47.4, -124.8): 8}
+
+
+def coast_direction(om: pd.DataFrame | None, measured: pd.DataFrame | None = None,
+                    turn: float = 0) -> pd.Series | None:
+    """Hourly swell direction out on the coast: what the coast buoy measured where there is a reading,
+    then ECMWF turned by its usual error, blended from the last few hours' actual error.
+
+    On Oct 2025-Dec 2026 this misses by 9 deg at 3 h and 11 at 24 h, against 18 for plain ECMWF."""
+    if om is None or "wave_direction" not in om:
+        return None
+    ec = pd.to_numeric(om["wave_direction"], errors="coerce")
+    ec.index = pd.to_datetime(ec.index, utc=True)
+    ec = ec.dropna()
+    out = ec + turn
+    if measured is not None and len(ec):
+        m = measured[(measured["dominant_period_s"] >= 9) & measured["wave_dir_deg_sin"].notna()]  # swell only
+        seen = np.rad2deg(np.arctan2(m["wave_dir_deg_sin"], m["wave_dir_deg_cos"])).reindex(ec.index)
+        off = ((seen - ec + 180) % 360 - 180).rolling("6h", min_periods=1).median()
+        if off.notna().any():
+            last = off.last_valid_index()
+            age = np.clip((ec.index - last) / pd.Timedelta(hours=1), 0, None)
+            past = off.where(ec.index <= last).fillna(turn)
+            latest = float(off[last])
+            out = ec + np.where(ec.index <= last, past, turn + np.exp(-age / 12) * (latest - turn))
+    return out % 360
+
+
+def add_swell_dir(buoy: dict, om: pd.DataFrame | None, measured: pd.DataFrame | None = None,
+                  turn: float = 0) -> None:
     """Swell direction (deg, coming from) for every hour: the buoy's reading for the current hour,
-    ECMWF's offshore wave direction after that (the buoy-height model doesn't predict direction)."""
-    d = None
-    if om is not None and "wave_direction" in om:
-        d = pd.to_numeric(om["wave_direction"], errors="coerce")
-        d.index = pd.to_datetime(d.index, utc=True)
-        d = d.dropna()
+    the direction out on the coast after that (the buoy-height model doesn't predict direction)."""
+    d = coast_direction(om, measured, turn)
+    for o in buoy.get("outlook", []):
+        if o.get("coast_dir_deg") is not None:
+            o["coast_dir_deg"] = round(o["coast_dir_deg"] + turn) % 360
+
+    def coast(h):
+        if d is None or not len(d):
+            return None
+        t = pd.Timestamp(h["time_utc"])
+        j = d.index.get_indexer([t], method="nearest")[0]
+        return int(round(float(d.iloc[j]))) % 360 if abs(d.index[j] - t) <= pd.Timedelta(hours=2) else None
+
     now_dir = None if buoy.get("stale") else (buoy.get("now") or {}).get("direction_deg")
     for i, h in enumerate(buoy["hours"] + buoy.get("hours_ext", [])):
-        v = None
-        if i == 0 and now_dir is not None:
-            v = now_dir
-        elif d is not None and len(d):
-            j = d.index.get_indexer([pd.Timestamp(h["time_utc"])], method="nearest")[0]
-            if abs(d.index[j] - pd.Timestamp(h["time_utc"])) <= pd.Timedelta(hours=2):
-                v = d.iloc[j]
-        h["swell_dir_deg"] = None if v is None or pd.isna(v) else int(round(float(v)))
+        h["swell_dir_deg"] = now_dir if i == 0 and now_dir is not None else coast(h)
+    for h in buoy.get("hours_past", []) + buoy["hours"] + buoy.get("hours_ext", []):
+        for key, sp in h["spots"].items():
+            if SPOTS[key].coast_dir_range is None or (v := coast(h)) is None:
+                continue
+            sp["swell_dir_deg"] = v
+            if sp["tier"] != "flat" and SPOTS[key].wrong_coast_swell(v):
+                sp["tier"] = "poor"
+                sp["note"] = "; ".join(filter(None, [f"swell from {v}° on the coast misses this spot",
+                                                     sp.get("note")]))
 
 
 def build() -> dict:
@@ -479,7 +528,9 @@ def build() -> dict:
                     spot_winds[spot.key] = None
         buoys[station] = buoy_forecast(station, hourly, tides_by.get(station), winds,
                                        om_by.get(OUTLOOK_POINTS[station]), range_by.get(station), spot_winds)
-        add_swell_dir(buoys[station], om_by.get(OUTLOOK_POINTS[station]))
+        point = OUTLOOK_POINTS[station]
+        add_swell_dir(buoys[station], om_by.get(point),
+                      hourly.get("46041") if point in COAST_TURN else None, COAST_TURN.get(point, 0))
         for spot in spots_for(station):
             buoys[station].setdefault("days", {})[spot.key] = spot_days(buoys[station], spot.key)
         tc = tides_by.get(station)
